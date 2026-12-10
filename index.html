@@ -45,7 +45,7 @@ input{font:inherit;font-size:15px;padding:10px 12px;border-radius:14px;border:2p
 .bdg{position:absolute;top:2px;left:calc(50% + 10px);min-width:20px;height:20px;border-radius:10px;background:#ff4d5e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #fff;box-shadow:0 2px 6px rgba(255,60,80,.45);line-height:1}.app{position:relative}
 #emb{position:relative}#embX[data-n]:not([data-n="0"])::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#ff4d5e;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid #fff;line-height:1}
 
-.xx{position:sticky;top:0;float:right;z-index:3;width:34px;height:34px;margin:-4px -4px 4px 8px;border-radius:50%;border:0;background:rgba(120,80,70,.14);color:#6b3f3a;font-size:16px;font-weight:800;line-height:1;display:grid;place-items:center}
+.xx{position:sticky;top:0;float:right;z-index:3;width:34px;height:34px;margin:-4px -4px 4px 8px;border-radius:50%;border:0;background:rgba(120,80,70,.14);color:transparent;font-size:0;padding:0}.xx::before,.xx::after,#gq::before,#gq::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2.4px;border-radius:2px;background:#6b3f3a;transform:translate(-50%,-50%) rotate(45deg)}.xx::after,#gq::after{transform:translate(-50%,-50%) rotate(-45deg)}
 button,.pill,.app{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{transition:transform .08s,filter .08s}button:active:not(:disabled){transform:scale(.94);filter:brightness(.93)}
 .ch,.btn{min-height:38px}
@@ -53,7 +53,7 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 <canvas id="cv"></canvas>
 <div id="top"><div class="trow"><div class="pill hp" id="lvp"><span id="lvt">Lv.1</span><div class="pbar"><i id="lvb"></i></div></div><button class="pill hp" id="who">…</button></div><div class="trow"><div class="pill hp">💰 <span id="coins">0</span></div><div class="pill hp" id="swp">💗 <span id="swt">0</span><div class="pbar"><i id="swb"></i></div></div><button class="pill hp" id="bld" style="display:none;width:auto;padding:0 10px">🔨 装修</button></div><div class="trow" id="jchips"></div><div id="seeds"></div></div>
 <div id="dock"><button class="dk" id="emb"><b>📱</b><i>手机</i></button><button class="dk" id="cbt"><b>💬</b><i>聊天</i></button><button class="dk" id="qk"><b>💞</b><i>互动</i></button><button class="dk" id="gob"><b>📍</b><i>去TA</i></button><button class="dk" id="gdb"><b>🧭</b><i>指南</i></button><button class="dk" id="gear"><b>⚙️</b><i>设置</i></button></div><div id="em"></div><div id="cm"></div><div id="rq"></div><div id="js"><div id="kn"></div></div><button id="act"></button>
-<div id="dp"></div><div id="ov"><div id="box"></div></div><div id="gm"><canvas id="gc"></canvas><button id="gq">✕</button><button id="gh">?</button><div id="gres"></div><div id="gst"></div></div><div id="pgb"></div><div id="toast"></div>
+<div id="dp"></div><div id="ov"><div id="box"></div></div><div id="gm"><canvas id="gc"></canvas><button id="gq"></button><button id="gh">?</button><div id="gres"></div><div id="gst"></div></div><div id="pgb"></div><div id="toast"></div>
 <script>
 /* 茉温 Firebase adapter — only active outside the Claude runtime (e.g. GitHub Pages).
    Provides the same claude.use("user"|"db"|"room"|"downloads") API on top of Firebase. */
@@ -468,7 +468,7 @@ MM=null;if(sc=="w"&&!editing){var mw=92,mh=Math.round(mw*WY/WX),mx=W-mw-10,my=10
 g.font="11px serif";g.textAlign="center";[[300,300,"🏡"],[380,870,"🌱"],[1100,470,"🍢"],[750,1545,"🎣"]].concat(SH.map(function(h){return[h.x,h.y,h.e]})).forEach(function(m){g.fillText(m[2],mx+(m[0]-X0)*sx,my+(m[1]-Y0)*sy+4)});
 g.strokeStyle="rgba(255,255,255,.95)";g.lineWidth=1.4;g.strokeRect(mx+(cam.x-X0)*sx,my+(cam.y-Y0)*sy,vw*sx,vh*sy);if(partner&&PL&&(partner.s||"w")=="w")g.fillText(partner.ga||"💗",mx+(Q.x-X0)*sx,my+(Q.y-Y0)*sy+4);
 g.fillStyle="#ff5a7a";g.beginPath();g.arc(mx+(P.x-X0)*sx,my+(P.y-Y0)*sy,3.5,0,7);g.fill();g.strokeStyle="#fff";g.lineWidth=1.5;g.stroke();
-g.font="13px serif";g.fillStyle="#000";g.fillText("📍",mx+mw-9,my+mh-5);if(camFree){g.fillStyle="rgba(255,138,160,.95)";g.beginPath();g.roundRect(mx,my+mh+4,mw,26,13);g.fill();g.fillStyle="#fff";g.font="bold 13px sans-serif";g.fillText("📍 回到自己",mx+mw/2,my+mh+22)}else{g.fillStyle="rgba(80,50,40,.85)";g.font="bold 10px sans-serif";g.fillText("拖动看地图",mx+mw/2,my+mh+16)}}
+g.fillStyle="rgba(80,50,40,.85)";g.font="bold 10px sans-serif";g.fillText("拖动看地图",mx+mw/2,my+mh+16)}
 var a=$("act"),txt=cur&&!editing?label(cur):"";a.style.display=txt?"block":"none";if(a.textContent!=txt)a.textContent=txt;a.dataset.k=cur||"";requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 /* ---- 操作 ---- */
@@ -484,7 +484,7 @@ addEventListener("keydown",function(e){keys[e.key]=1});addEventListener("keyup",
 var js=$("js"),kn=$("kn"),jid=null;function jm(e){var r=js.getBoundingClientRect(),x=e.clientX-r.left-60,y=e.clientY-r.top-60,l=Math.hypot(x,y),m=Math.min(l,50);if(l>0){x=x/l*m;y=y/l*m}kn.style.transform="translate("+x+"px,"+y+"px)";vx=x/50;vy=y/50}
 js.onpointerdown=function(e){jid=e.pointerId;js.setPointerCapture(jid);jm(e)};js.onpointermove=function(e){if(e.pointerId==jid)jm(e)};js.onpointerup=js.onpointercancel=function(){jid=null;vx=vy=0;kn.style.transform=""};
 function toW(e){return{x:e.clientX/Z+cam.x,y:e.clientY/Z+cam.y}}
-cv.onpointerdown=function(e){if($("ov").style.display=="flex")return;var w=toW(e);if(!edit&&MM&&sc=="w"&&e.clientX>=MM.x&&e.clientX<=MM.x+MM.w&&e.clientY>=MM.y&&e.clientY<=MM.y+MM.h+(camFree?32:0)){if(camFree&&e.clientY>MM.y+MM.h||e.clientX>MM.x+MM.w-34&&e.clientY>MM.y+MM.h-30){camFree=null;return}cap(e);mmDrag=true;mmSet(e);return}
+cv.onpointerdown=function(e){if($("ov").style.display=="flex")return;var w=toW(e);if(!edit&&MM&&sc=="w"&&e.clientX>=MM.x&&e.clientX<=MM.x+MM.w&&e.clientY>=MM.y&&e.clientY<=MM.y+MM.h){cap(e);mmDrag=true;mmSet(e);return}
 if(edit&&sc=="h"){cap(e);var hit=-1;for(var i=S.deco.length-1;i>=0;i--){var d=S.deco[i];if(Math.abs(w.x-d.x)<28&&Math.abs(w.y-(d.y-16))<28){hit=i;break}}
 if(hit>=0){selD=hit;drag=hit;return dp()}
 if(selI&&(S.inv[selI]||0)>0&&w.x>30&&w.x<RW-30&&w.y>70&&w.y<880){S.inv[selI]--;S.deco.push({id:selI,x:Math.round(w.x),y:Math.round(w.y)});selD=S.deco.length-1;save(["inv","deco"])}else selD=-1;return dp()}
