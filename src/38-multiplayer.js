@@ -16,7 +16,9 @@ async function enter(code){CODE=code;first=true;seen={};persist();if(unsub)unsub
 if(roomL){try{nr=await roomL.join("c-"+code);nr.presence({lk:LK}).catch(function(){});setTimeout(function(){toast("点地面走路 · 拖动看地图 · 点房子和商店进入 🌱")},800)}catch(e){nr=null}}}
 setInterval(function(){var on=!!(CODE&&partner&&PL),d="";if(S.anniv){var dd=Math.floor((Date.now()-new Date(S.anniv).getTime())/864e5)+1;if(dd>0)d="第"+dd+"天"}window.WHOT=CODE?(on?pName()+" "+(partner.st||"在线")+" "+(WXE[partner.w]||""):"等 "+pName()+" 上线…"):"单人模式";$("who").textContent="📅 "+(d||(CODE?"我们":"单人"));$("who").classList.toggle("on",on);var pb=$("pgb");if(partner&&partner.ga&&!G){pb.textContent="💗 TA 正在玩 "+partner.ga+(partner.gn?" "+partner.gn:"");pb.style.display="block"}else pb.style.display="none";var pgx=partner&&partner.ga||"";if(pgx&&pgx!=window.LPG)toast("TA 在玩 "+pgx+(partner.gn?" "+partner.gn:"")+"，要不要一起？");window.LPG=pgx},1000);
 $("who").onclick=function(){toast(window.WHOT||"")};
-function pName(){if(PL&&PL.n)return String(PL.n);for(var k in S.players)if(k!=uid&&S.players[k]&&S.players[k].n)return String(S.players[k].n);return"TA"}
+function nick(){try{return localStorage.getItem("kgnick_"+CODE)||""}catch(x){return""}}
+function setNick(){var v=prompt("给TA起个备注名（只有你自己看得到，留空恢复原名）",nick());if(v===null)return;try{v=v.trim().slice(0,12);if(v)localStorage.setItem("kgnick_"+CODE,v);else localStorage.removeItem("kgnick_"+CODE)}catch(x){}toast(v?"备注已保存：":"已恢复原名")}
+function pName(){var rn=nick();if(rn)return rn;if(PL&&PL.n)return String(PL.n);for(var k in S.players)if(k!=uid&&S.players[k]&&S.players[k].n)return String(S.players[k].n);return"TA"}
 function myStatus(){if(ovMode=="game")return"在玩灯笼游戏🏮";if(edit&&sc=="h")return"在装修小家🔨";if(fishing)return"在钓鱼🎣";if(sc=="h")return"在家里🏡";for(var i=0;i<S.plots.length;i++){var q=plotPos(i);if(near(P,q,80))return"在田里🌱"}if(near(P,DOCK,110))return"在河边🎣";for(var si=0;si<SH.length;si++){var sh0=SH[si];if(near(P,{x:sh0.x,y:sh0.y+50},105))return"在"+sh0.n+sh0.e}var zn=zoneAt(P.x,P.y,sc);return"在"+zn+(P.m?"逛逛🚶":"待着☁️")}
 function goPartner(){if(!partner)return toast("TA 现在不在线");if(G)return;closeOv();var ps=partner.s=="h"?"h":"w";if(sc!=ps)setScene(ps);P.x=partner.x+(ps=="w"?-46:-40);P.y=partner.y;tgt=null;camFree=null;toast("📍 到 TA 身边啦")}
 function bigMsg(t){var d=document.createElement("div");d.className="big";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2900)}
@@ -34,7 +36,7 @@ document.addEventListener("pointerdown",function(e){if(em.style.display=="flex"&
 function say(e){snd("pop");myBub={e:e,t:performance.now()};sendEv("emo",{e:e})}
 function tell(){}
 function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-function wxNow(){var r=(hash((uid||"x")+":"+Math.floor(Date.now()/480000))%1000)/1000;return r<.45?"sun":r<.72?"cloud":r<.92?"rain":"storm"}
+function wxNow(){var r=(hash((CODE||uid||"x")+":"+Math.floor(Date.now()/480000))%1000)/1000;return r<.45?"sun":r<.72?"cloud":r<.92?"rain":"storm"}
 function updTint(){MYW=wxNow();var d=new Date(),h=d.getHours()+d.getMinutes()/60,T=[[0,25,30,80,.4],[5,25,30,80,.4],[7,255,235,200,0],[17,255,235,200,0],[18.5,255,150,100,.2],[21,25,30,80,.4],[24,25,30,80,.4]];for(var i=1;i<T.length;i++)if(h<=T[i][0]){var a=T[i-1],b=T[i],f=(h-a[0])/(b[0]-a[0]);TN=[1,2,3,4].map(function(k){return a[k]+(b[k]-a[k])*f});TN[0]=Math.round(TN[0]);TN[1]=Math.round(TN[1]);TN[2]=Math.round(TN[2]);return}}
 updTint();setInterval(updTint,30000);
 function jobLeft(j){return Math.ceil((j.t+j.ms-Date.now())/1000)}

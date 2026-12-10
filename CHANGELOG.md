@@ -2,6 +2,17 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v64
+
+- Weather is now shared: both partners in the same home see the same weather (derived from the room code).
+- Added a private nickname for your partner (settings, "set nickname"); stored only on your device and shown instead of their name.
+- Moved the top-right shop rows slightly so no shop overlaps a road.
+
+## v63
+
+- Fixed the cinema standing on a walkway: it now sits in the bottom shop row of the plaza, and the fountain moved to the free slot above it.
+- Settings: the button row now wraps, so "copy problem report" and the other buttons are no longer cut off.
+
 ## v62
 
 - Moved the cinema away from the neighbouring stalls (and the plaza fountain down) so the amusement plaza is less crowded.
