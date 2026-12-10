@@ -40,6 +40,11 @@ input{font:inherit;font-size:15px;padding:10px 12px;border-radius:14px;border:2p
 #jchips{flex-wrap:wrap;max-width:calc(100vw - 140px)}.pill.ac{padding:4px 9px;font-size:11.5px;white-space:nowrap;box-shadow:0 2px 8px rgba(255,127,110,.2)}.pill.ac.dn{background:#fff3b0}
 .bdg{position:absolute;top:2px;left:calc(50% + 10px);min-width:20px;height:20px;border-radius:10px;background:#ff4d5e;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;padding:0 5px;border:2px solid #fff;box-shadow:0 2px 6px rgba(255,60,80,.45);line-height:1}.app{position:relative}
 #emb{position:relative}#emb[data-n]:not([data-n="0"])::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#ff4d5e;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;border:2px solid #fff;line-height:1}
+
+.xx{position:sticky;top:0;float:right;z-index:3;width:34px;height:34px;margin:-4px -4px 4px 8px;border-radius:50%;border:0;background:rgba(120,80,70,.14);color:#6b3f3a;font-size:16px;font-weight:800;line-height:1;display:grid;place-items:center}
+button,.pill,.app{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{transition:transform .08s,filter .08s}button:active:not(:disabled){transform:scale(.94);filter:brightness(.93)}
+.ch,.btn{min-height:38px}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="top"><div class="trow"><div class="pill hp" id="lvp"><span id="lvt">Lv.1</span><div class="pbar"><i id="lvb"></i></div></div><button class="pill hp" id="who">…</button><button class="pill hi" id="emb">📱</button><button class="pill hi" id="gear">⚙️</button></div><div class="trow"><div class="pill hp">💰 <span id="coins">0</span></div><div class="pill hp" id="swp">💗 <span id="swt">0</span><div class="pbar"><i id="swb"></i></div></div><button class="pill hp" id="bld" style="display:none;width:auto;padding:0 10px">🔨 装修</button></div><div class="trow" id="jchips"></div><div id="seeds"></div></div>
@@ -474,7 +479,9 @@ else if(d.w!==undefined){S.wall=+d.w;buildRoom();save(["wall"])}else if(d.f!==un
 else if(d.del&&selD>=0){var x=S.deco[selD];S.inv[x.id]=(S.inv[x.id]||0)+1;S.deco.splice(selD,1);selD=-1;save(["inv","deco"])}
 else if(d.done){edit=false;$("js").style.display="";selD=-1}dp()};
 /* ---- 弹窗 ---- */
-var ovMode="";function ov(h,m){ovMode=m;$("box").innerHTML=h;$("ov").style.display="flex"}function closeOv(){$("ov").style.display="none";ovMode=""}
+var ovMode="";var NOX={creator:1,bind:1,login:1,game:1,end:1};
+function ov(h,m){ovMode=m;if(!NOX[m]){h=h.replace(/<button[^>]*id="x"[^>]*>关闭<\/button>/g,"");h='<button class="xx" id="x" aria-label="关闭">✕</button>'+h}$("box").innerHTML=h;$("box").scrollTop=0;$("ov").style.display="flex"}function closeOv(){$("ov").style.display="none";ovMode=""}
+(function(){var dn=null;$("ov").addEventListener("pointerdown",function(e){dn=e.target===$("ov")});$("ov").addEventListener("click",function(e){if(e.target!==$("ov")||!dn||NOX[ovMode])return;var ins=$("box").querySelectorAll("textarea,input[type=text],input:not([type])");for(var i=0;i<ins.length;i++)if(ins[i].value&&ins[i].value.trim())return toast("还没保存哦，点右上角 ✕ 才会关闭");closeOv()});document.addEventListener("keydown",function(e){if(e.key=="Escape"&&$("ov").style.display=="flex"&&!NOX[ovMode])closeOv()})})();
 function shop(id){curShop=id;var h=SHM[id],j=MYJB,html='<b style="font-size:18px">'+h.e+" "+h.n+'</b><span style="float:right;font-weight:700">💰 '+S.coins+'</span><p class="sub">'+h.d+"</p>";
 if(j&&j.s){var left=Math.ceil((j.t+j.ms-Date.now())/1000),jh=SHM[j.s],mine=j.s==h.id,pc=Math.max(0,Math.min(100,Math.round((1-left/(j.ms/1000))*100)));html+='<div class="card2">进行中：'+esc(j.n)+(mine?"":"（在「"+esc(jh?jh.n:"")+"」）")+'<div class="barbg"><div id="jbb" style="width:'+pc+'%"></div></div><span id="jbl">'+(left>0?"还要 "+fmt(left):"做好啦！")+"</span>"+(left<=0?(mine?'<br><button class="btn" data-sh="collect:0">收款 +'+j.g+"🪙</button>":'<br><span class="sub">回「'+esc(jh?jh.n:"")+"」收款</span>"):"")+"</div>"}
 h.it.forEach(function(it,i){html+='<div class="item2"><span style="font-size:28px">'+it.e+'</span><div style="flex:1"><b>'+it.n+'</b><div class="sub" style="margin:0">'+(it.g?(it.m=="duo"?"👥 双人 · ":"👤 单人 · ")+(it.ds||""):it.ms?"用时 "+fmt(it.ms/1000)+" · 赚 "+it.gain+"🪙":it.rnd?"花 "+it.cost+"🪙 · 试试手气":"花 "+it.cost+"🪙"+(it.sw?" · 亲密值 +"+it.sw:" · 作物加速"))+'</div></div><button class="btn" data-sh="b:'+i+'">'+(it.g?(it.m=="duo"?"邀请 TA":"开始"):it.ms?"开始":it.rnd?"来一次":"购买")+"</button></div>"});
