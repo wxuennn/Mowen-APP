@@ -30,7 +30,7 @@ var h='<div class="scr">';IT.forEach(function(it){var o=S.inv[it.id]||0;h+='<but
 h+='</div><div class="row"><span>墙</span>';WL.forEach(function(c,i){h+='<button class="ch sw'+(S.wall==i?" on":"")+'" style="background:'+c+'" data-w="'+i+'"></button>'});h+='<span style="margin-left:8px">地</span>';FL.forEach(function(c,i){h+='<button class="ch sw'+(S.floor==i?" on":"")+'" style="background:'+c[0]+'" data-f="'+i+'"></button>'});
 h+='</div><div class="row">'+(selD>=0?'<button class="btn" data-sz="-1">➖ 缩小</button><button class="btn" data-sz="1">➕ 放大</button><button class="btn" data-del="1">🗑 收回</button>':'<span style="width:auto;font-size:12px">点家具选中，拖动摆放；选好家具后点地板放置</span>')+'<button class="btn" data-done="1" style="margin-left:auto">完成</button></div>';d.innerHTML=h}
 $("dp").onclick=function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
-if(d.i){var it=IT.filter(function(x){return x.id==d.i})[0];if((S.inv[d.i]||0)>0)selI=d.i;else if(S.coins>=it.p){S.coins-=it.p;S.inv[d.i]=1;selI=d.i;save(["coins","inv"]);toast("买到了 "+it.e+"，点地板放置")}else toast("金币不够啦")}
+if(d.i){var it=IT.filter(function(x){return x.id==d.i})[0];if((S.inv[d.i]||0)>0)selI=d.i;else if(S.coins>=it.p){needOk("给家里买 "+it.e+"（"+it.p+"🪙）",function(){if(S.coins<it.p)return toast("金币不够啦");S.coins-=it.p;S.inv[d.i]=1;selI=d.i;save(["coins","inv"]);toast("买到了 "+it.e+"，点地板放置")})}else toast("金币不够啦")}
 else if(d.w!==undefined){S.wall=+d.w;buildRoom();save(["wall"])}else if(d.f!==undefined){S.floor=+d.f;buildRoom();save(["floor"])}
 else if(d.sz&&selD>=0){var q=S.deco[selD];q.k=Math.max(.5,Math.min(3,Math.round(((q.k||1)+(+d.sz)*.2)*100)/100));save(["deco"])}
 else if(d.del&&selD>=0){var x=S.deco[selD];S.inv[x.id]=(S.inv[x.id]||0)+1;S.deco.splice(selD,1);selD=-1;save(["inv","deco"])}

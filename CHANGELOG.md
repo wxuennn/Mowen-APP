@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v67
+
+- Joint decisions now need your partner's approval (a banner asks them "agree / think again"): adopting a pet, summoning another pet, buying home furniture, and shop purchases of 100 coins or more. Earning money never needs approval. If your partner is offline, the decision waits until they are online.
+- Duo mini-games now give double closeness and XP compared with solo games. Playing near your partner in the world gives +50% XP.
+- Shop-work mini-games (latte art, bread catching, bouquet memory, order taking, ice cream, marshmallows, flower pairs) pay coins again; leisure games give closeness only. The shop list marks them with a briefcase.
+- Tests: confirmation flow, work vs leisure game rewards, duo bonus.
+
 ## v66
 
 - You can now keep up to 5 pets. The first is free, each extra one costs 100 coins x the number of pets you already have.

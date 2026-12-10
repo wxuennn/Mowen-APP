@@ -13,6 +13,8 @@ ck("order pays and consumes goods",S.coins==c1+50&&MYWH.carrot==1&&SA[0].ph=="lo
 whQ.carrot=1;woAct("dd:carrot");var c2=S.coins;woAct("dd:carrot");ck("discard removes goods, no coins",!MYWH.carrot&&S.coins==c2);
 var a=whCap();var lv=LVL();XPT+=2000;ck("capacity grows with level",whCap()>a);
 var c3=S.coins;MYAC.cd={};var G0={id:"x",def:{fin:function(){return{title:"t",lines:[],coins:40,sweet:0}},again:0},score:0,duo:false,ended:false};G=G0;G.w=100;G.h=100;try{gmFinish()}catch(e){}ck("game gives no coins",S.coins==c3);
+var c4=S.coins;MYAC.cd={};G={id:"latte",def:{fin:function(){return{title:"t",lines:[],coins:40,sweet:0}},again:0},score:0,duo:false,ended:false,w:100,h:100};try{gmFinish()}catch(e){}ck("shop-work game still pays coins",S.coins>c4);
+var sw0=MYSW,x0=MYXP;MYAC.cd={};G={id:"y1",def:{fin:function(){return{title:"t",lines:[],sweet:4,xp:2}},again:0},score:0,duo:true,ended:false,w:100,h:100};try{gmFinish()}catch(e){}var dsw=MYSW-sw0,dxp=MYXP-x0;MYAC.cd={};sw0=MYSW;x0=MYXP;G={id:"y2",def:{fin:function(){return{title:"t",lines:[],sweet:4,xp:2}},again:0},score:0,duo:false,ended:false,w:100,h:100};try{gmFinish()}catch(e){}ck("duo games give double closeness and xp",dsw==(MYSW-sw0)*2&&dxp>=(MYXP-x0)*2);
 var seen={};for(var i=0;i<30;i++){var og=ordGen(i%3);seen[JSON.stringify(og.want)]=1}ck("orders vary",Object.keys(seen).length>8);
 return o});r.forEach(x=>console.log(x));if(r.some(x=>x.startsWith("FAIL")))E.push("orders");
 console.log('ERRS',JSON.stringify(E));if(E.length)process.exitCode=1;await b.close()})();
