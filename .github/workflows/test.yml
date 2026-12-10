@@ -14,6 +14,8 @@ jobs:
           node-version: 20
       - name: Install Playwright
         run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Check the build is up to date
+        run: node tools/build.js --check
       - name: Flow tests
         run: |
           node tests/flow-logic.js

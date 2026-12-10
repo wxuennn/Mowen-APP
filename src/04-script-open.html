@@ -1,0 +1,11 @@
+<script>
+/* 茉温 Firebase adapter — only active outside the Claude runtime (e.g. GitHub Pages).
+   Provides the same claude.use("user"|"db"|"room"|"downloads") API on top of Firebase. */
+(function(){
+if(window.claude||!/(^|\.)(github\.io|web\.app|firebaseapp\.com)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname))return;
+var CFG={apiKey:"AIzaSyBBQV1JRCP8ZTocUg6X0NQGcL64MYDZ9hQ",authDomain:"mowen-app.firebaseapp.com",projectId:"mowen-app",storageBucket:"mowen-app.firebasestorage.app",messagingSenderId:"829542470119",appId:"1:829542470119:web:065f1f53b37ed7861b6d42",databaseURL:"https://mowen-app-default-rtdb.asia-southeast1.firebasedatabase.app"};
+var BASE="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+function ld(u){return new Promise(function(ok,no){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=function(){no(new Error("load failed: "+u))};document.head.appendChild(s)})}
+function clean(v){return v===undefined?v:JSON.parse(JSON.stringify(v))}
+var boot=null;
+function init(){if(boot)return boot;boot=ld(BASE+"app-compat.js").then(function(){return Promise.all([ld(BASE+"auth-compat.js"),ld(BASE+"firestore-compat.js"),ld(BASE+"database-compat.js")])}).then(function(){firebase.initializeApp(CFG);try{firebase.firestore().settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}return firebase});boot.catch(function(){boot=null});return boot}

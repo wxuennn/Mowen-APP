@@ -1,0 +1,15 @@
+/* ---- Play fetch with pet ---- */
+GAMES.petplay={n:"陪宠物玩",e:"🎾",dur:45,again:1,st:[8,16],how:["点击草地，把球丢出去","宠物会跑去把球叼回来，叼回来得 1 分","金色的球一次得 3 分；宠物越玩越兴奋，跑得越快"],
+init:function(G){G.px=G.w/2+26;G.py=G.h*.82;G.pet={x:G.w/2+60,y:G.h*.82,st:"idle",f:-1,sp:200};G.ball=null;G.gold=0;G.cat=0;G.idle=0},
+tap:function(G,x,y){if(G.ball||G.pet.st!="idle"||G.t>=30)return;y=Math.max(G.h*.3,Math.min(G.h*.72,y));x=Math.max(30,Math.min(G.w-30,x));var gd=Math.random()<.18;G.ball={x0:G.w/2,y0:G.h*.8,x1:x,y1:y,t:0,d:.55,x:G.w/2,y:G.h*.8,gold:gd,fly:1};snd("tap");buz()},
+step:function(G,dt){var pt=G.pet,b=G.ball;if(b&&b.fly){b.t+=dt;var k=Math.min(1,b.t/b.d);b.x=b.x0+(b.x1-b.x0)*k;b.y=b.y0+(b.y1-b.y0)*k-Math.sin(k*Math.PI)*90;if(k>=1){b.fly=0;b.x=b.x1;b.y=b.y1;pt.st="chase";snd("pop")}}
+if(pt.st=="chase"&&b){var dx=b.x-pt.x,dy=b.y-pt.y,d=Math.hypot(dx,dy),v=pt.sp+G.cat*14;if(d<14){pt.st="back";b.held=1}else{pt.x+=dx/d*Math.min(d,v*dt);pt.y+=dy/d*Math.min(d,v*dt);pt.f=dx>0?1:-1}}
+else if(pt.st=="back"&&b){var hx=G.w/2+46,hy=G.h*.82,dx2=hx-pt.x,dy2=hy-pt.y,d2=Math.hypot(dx2,dy2),v2=(pt.sp+G.cat*14)*1.05;if(d2<12){var pts=b.gold?3:1;G.score+=pts;G.cat++;G.pops.push({t:G.t,x:pt.x,y:pt.y-60,s:"+"+pts+(b.gold?" 金球！":"")});fxp(G,pt.x,pt.y-30,b.gold?"#ffd36e":"#ffb3c7",b.gold?16:8);snd(b.gold?"coin":"ok");ptone(76+Math.min(6,G.cat),.2);G.ball=null;pt.st="idle";pt.hp=G.t}else{pt.x+=dx2/d2*Math.min(d2,v2*dt);pt.y+=dy2/d2*Math.min(d2,v2*dt);pt.f=dx2>0?1:-1;b.x=pt.x+pt.f*12;b.y=pt.y-12}}
+if(G.t>=30)gmFinish(G)},
+draw:function(c,w,h,t,G){dsky(c,w,h,[150,205,245],[220,244,255]);blob(c,w*.8,h*.12,30,30,"#fff3c0");for(var i=0;i<3;i++){var cx=((t*8+i*w*.4)%(w+140))-70;c.fillStyle="rgba(255,255,255,.9)";c.beginPath();c.ellipse(cx,h*(.1+i*.06),44,14,0,0,7);c.fill()}hill(c,w,h,"#8fd48a",h*.5);hill(c,w,h,"#a8e29a",h*.6);for(i=0;i<5;i++){blob(c,w*(.1+i*.2),h*.5,26,22,"#6fbf6a");rr(c,w*(.1+i*.2)-4,h*.5,8,22,3,"#8a5a3a")}for(i=0;i<14;i++)flower(c,((i*83)%100)/100*w,h*.66+((i*47)%30)/30*h*.28,["#ff7a8a","#ffd36e","#fff","#c79bff"][i%4],4);
+var pt=G.pet,T=S.pet||{t:"cat",n:"团子"};c.save();c.translate(G.w/2-20,G.h*.84);c.scale(1.4,1.4);person(0,0,LK,0,t,"");c.restore();
+var b=G.ball;if(b){if(b.fly){blob(c,b.x,b.y1+4,10,4,"rgba(0,0,0,.2)")}blob(c,b.x,b.y+(b.fly?0:6),9,9,b.gold?"#ffd36e":"#7ad06a");c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=1.5;c.beginPath();c.arc(b.x,b.y+(b.fly?0:6),6,.3,2.4);c.stroke()}
+c.save();c.translate(pt.x,pt.y);c.scale(2.3,2.3);petDraw(0,0,T.t,t,pt.st=="idle"?0:1,pt.f,false,{hp:pt.hp&&G.t-pt.hp<1.2?G.t-pt.hp:0});c.restore();c.font="13px sans-serif";c.textAlign="center";c.fillStyle="rgba(60,40,30,.7)";c.fillText(T.n,pt.x,pt.y+18);
+if(pt.st=="idle"&&G.t>0&&G.t<5){rr(c,w*.12,h*.2,w*.76,36,18,"rgba(255,255,255,.88)");c.fillStyle="#6b3f3a";c.font="bold 14px sans-serif";c.fillText("点一下草地，把球丢出去 🎾",w/2,h*.2+23)}
+ghud(c,G,"接到 "+G.cat+" 次","剩 "+Math.max(0,Math.ceil(45-Math.max(0,G.t)))+"s")},
+fin:function(G){var T=S.pet||{n:"团子"};if(S.pet){S.pet.love=(S.pet.love||0)+Math.min(8,G.cat);save(["pet"])}qc("feed",0);return{title:"🎾 玩得真开心",lines:[T.n+" 一共接回了 "+G.cat+" 次球"],coins:Math.min(25,G.cat*2),sweet:2,xp:2}}};

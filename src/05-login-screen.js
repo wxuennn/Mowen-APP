@@ -1,0 +1,11 @@
+/* ---------- login screen ---------- */
+var box=null;
+function showLogin(au,msg){
+ if(!box){box=document.createElement("div");box.id="fbl";box.style.cssText="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#ffe9dc,#ffd3c4 55%,#f7b9b4);font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;color:#6b3f3a";document.body.appendChild(box)}
+ box.innerHTML='<div style="max-width:340px;text-align:center"><div style="font-size:64px">🌸</div><div style="font-size:30px;font-weight:800;margin:6px 0">茉温</div><div style="font-size:15px;line-height:1.6;margin:10px 0 22px;font-weight:600">登录你的 Google 账号<br>你们的小家会一直保存<br>换手机、换浏览器也能接着玩</div><button id="fbg" style="border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,#e3b07a,#c98a52);box-shadow:0 8px 20px rgba(201,138,82,.4);font-family:inherit">用 Google 账号登录</button><div id="fbm" style="margin-top:16px;font-size:13px;color:#b4443a;min-height:18px;font-weight:600">'+(msg||"")+'</div><div style="margin-top:14px;font-size:12px;opacity:.7;line-height:1.5">只用来区分每对情侣的小家，不会公开你的邮箱</div></div>';
+ box.style.display="flex";
+ document.getElementById("fbg").onclick=function(){var b=this;b.disabled=true;b.textContent="登录中…";au.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(function(e){b.disabled=false;b.textContent="用 Google 账号登录";var c=e&&e.code||"";document.getElementById("fbm").textContent=c=="auth/popup-blocked"?"浏览器拦截了弹窗，请允许弹窗后再点一次":c=="auth/unauthorized-domain"?"这个网址还没有被授权登录":c=="auth/popup-closed-by-user"||c=="auth/cancelled-popup-request"?"":"登录没有成功："+(c||e.message)})};
+}
+function hideLogin(){if(box)box.style.display="none"}
+var userP=null;
+function user(){if(userP)return userP;userP=init().then(function(fb){return new Promise(function(ok){var au=fb.auth(),done=0;au.onAuthStateChanged(function(u){if(done)return;if(u){done=1;hideLogin();window.__fbUser=u;ok({id:function(){return Promise.resolve(u.uid)},name:u.displayName,email:u.email})}else showLogin(au)})})});userP.catch(function(e){userP=null;showLogin({signInWithPopup:function(){return Promise.reject({message:"网络不通"})}},"网络不通，无法连接 Firebase，请检查网络后刷新")});return userP}

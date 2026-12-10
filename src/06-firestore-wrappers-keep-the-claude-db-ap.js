@@ -1,0 +1,4 @@
+/* ---------- Firestore wrappers (keep the Claude db API shape) ---------- */
+function wd(r){return{ref:r,get:function(){return r.get()},set:function(v,o){return r.set(clean(v),o)},update:function(v){return r.update(clean(v))},delete:function(){return r.delete()},onSnapshot:function(a,b){return r.onSnapshot(a,b||function(e){console.warn("snap",e&&e.message)})},collection:function(n){return wc(r.collection(n))}}}
+function wc(r){return{doc:function(id){return wd(id?r.doc(id):r.doc())},add:function(v){return r.add(clean(v))},get:function(){return r.get()},orderBy:function(f,d){return wc(r.orderBy(f,d))},limit:function(n){return wc(r.limit(n))},where:function(f,o,v){return wc(r.where(f,o||"==",v))},onSnapshot:function(a,b){return r.onSnapshot(a,b||function(e){console.warn("snap",e&&e.message)})}}}
+function dbm(){return init().then(function(fb){var f=fb.firestore();return{collection:function(p){return wc(f.collection(p))},doc:function(p){return wd(f.doc(p))}}})}

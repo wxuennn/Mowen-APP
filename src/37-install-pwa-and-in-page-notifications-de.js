@@ -1,0 +1,5 @@
+/* ---- Install (PWA) and in-page notifications: delivered while the page is open or in the background ---- */
+try{if("serviceWorker"in navigator&&/github\.io$|^localhost$/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+function ntfOn(){try{return window.Notification&&Notification.permission=="granted"&&localStorage.getItem("kgntf")=="1"}catch(e){return false}}
+function ntf(body,title){if(!document.hidden||!ntfOn())return;title=title||"茉温 💞";try{if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(title,{body:body,icon:"icons/icon-192.png",tag:"mowen"})}).catch(function(){new Notification(title,{body:body})});else new Notification(title,{body:body})}catch(e){}}
+function ntfToggle(btn){if(!window.Notification)return toast("这个浏览器不支持通知");if(ntfOn()){localStorage.setItem("kgntf","0");btn.textContent="🔔 开启通知";return toast("通知已关闭")}Notification.requestPermission().then(function(p){if(p=="granted"){localStorage.setItem("kgntf","1");btn.textContent="🔕 关闭通知";toast("通知已开启：页面开着或在后台时，TA 的消息会提醒你")}else toast("没有允许通知")})}

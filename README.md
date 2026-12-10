@@ -33,6 +33,8 @@ Artifact version: <https://claude.ai/artifact/24Y9dPvfcNG3rCyKsyxQeY> (requires 
 - 💞 **Couple interactions**: hugs and kisses (partner must accept), "miss you", emotes, partner location and status
 - 📱 **Our phone**: ledger, mailbox (time capsule), daily question, anniversaries, album, weekly recap, wish list, love journal
 - 🐾 **Pets**, **sky and weather**, **minimap**, **adjustable display size**
+- 🎲 **Daily variety**: shop deals, lucky crop, restaurant special, sky events, real-calendar seasonal decor
+- 🔐 **Optional encryption**, 📦 data export / delete, 📲 installable (PWA) with notifications
 
 ## Local testing
 
@@ -53,4 +55,4 @@ End-to-end encryption is opt-in (Settings → 🔐 passphrase) and covers free t
 
 ## Releasing a new version
 
-With every release, bump both `APPV` in `index.html` and `v` in `version.json` to the same, larger number. Users who have not updated yet will see an "update available" banner.
+With every release, bump both `APPV` (in `src/39-script-tail.html`, then run `node tools/build.js`) and `v` in `version.json` to the same, larger number. Users who have not updated yet will see an "update available" banner.

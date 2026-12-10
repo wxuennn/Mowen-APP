@@ -1,0 +1,37 @@
+/* ---- Controls ---- */
+function harvest(i){var p=S.plots[i],d=CR[p.c],sv=d.sell*(luckyCrop()==p.c?2:1);if(sv>d.sell)qc("luck");colAdd("c",p.c);S.coins+=sv;p.c="";p.t=0;p.w=0;addXP(Math.max(1,Math.round(d.sell/10)));qc("harvest");return sv}
+function doAct(k){if(k=="s:pet")return pet();if(k.indexOf("s:")==0)return shop(k.slice(2));if(k.indexOf("emb:")==0){var kk=k.slice(4);sendEv("emb",{k:kk});startEmb(kk);return}if(k=="door"){setScene("h");P.x=320;P.y=790;tgt=null;return}if(k=="exit"){setScene("w");P.x=450;P.y=470;tgt=null;return}
+if(k=="dock"){if(fishing)return;fishing=1;toast("🎣 等鱼上钩…");setTimeout(function(){fishing=0;var f=[["🐟",8],["🐠",15],["🦐",12],["🦑",25],["👢",1]][Math.random()*5|0];colAdd("f",f[0]);S.coins+=f[1];save(["coins"]);snd("coin");toast("钓到 "+f[0]+" +"+f[1]+"🪙");tell("钓到了"+f[0]);addXP(2);qc("fish")},2600+Math.random()*1800);return}
+var i=+k.slice(1),p=S.plots[i];if(!p.c)return cropMenu(i);if(prog(p)>=1){var e0=CR[p.c].e,v=harvest(i);var qp=plotPos(i);pop("+"+v+"🪙",(qp.x-cam.x)*Z,(qp.y-cam.y)*Z-30);snd("harvest");toast("收获 +"+v+"🪙");tell("收获了"+e0+" +"+v+"🪙");questHit();save(["coins","p"+i,"q","xp"]);closeCM()}else plotInfo(i)}
+$("act").onclick=function(e){var k=this.dataset.k;if(k){if(k[0]=="p"&&S.plots[+k.slice(1)].c&&prog(S.plots[+k.slice(1)])>=1)fx(e.clientX,e.clientY);doAct(k)}};
+function setScene(s){sc=s;resize();PET.x=P.x;PET.y=P.y;PET.ax=null;edit=false;$("bld").style.display=s=="h"?"":"none";$("seeds").style.display=s=="w"?"flex":"none";$("js").style.display="";$("dp").style.display="none"}
+var sd=$("seeds"),spb=document.createElement("button");spb.className="pill";function upSeed(){spb.textContent="种："+CR[pick].e+CR[pick].n+" "+CR[pick].seed+"🪙"}spb.onclick=function(){var ks=Object.keys(CR);pick=ks[(ks.indexOf(pick)+1)%ks.length];upSeed()};upSeed();
+$("bld").onclick=function(){edit=!edit;resize();$("js").style.display=edit?"none":"";selD=-1;dp()};
+addEventListener("keydown",function(e){keys[e.key]=1});addEventListener("keyup",function(e){keys[e.key]=0});
+var js=$("js"),kn=$("kn"),jid=null;function jm(e){var r=js.getBoundingClientRect(),x=e.clientX-r.left-60,y=e.clientY-r.top-60,l=Math.hypot(x,y),m=Math.min(l,50);if(l>0){x=x/l*m;y=y/l*m}kn.style.transform="translate("+x+"px,"+y+"px)";vx=x/50;vy=y/50}
+js.onpointerdown=function(e){jid=e.pointerId;js.setPointerCapture(jid);jm(e)};js.onpointermove=function(e){if(e.pointerId==jid)jm(e)};js.onpointerup=js.onpointercancel=function(){jid=null;vx=vy=0;kn.style.transform=""};
+function toW(e){return{x:e.clientX/Z+cam.x,y:e.clientY/Z+cam.y}}
+cv.onpointerdown=function(e){if($("ov").style.display=="flex")return;var w=toW(e);if(!edit&&MM&&sc=="w"&&e.clientX>=MM.x&&e.clientX<=MM.x+MM.w&&e.clientY>=MM.y&&e.clientY<=MM.y+MM.h){cap(e);mmDrag=true;mmSet(e);return}
+if(edit&&sc=="h"){cap(e);var hit=-1;for(var i=S.deco.length-1;i>=0;i--){var d=S.deco[i];var dk=d.k||1;if(Math.abs(w.x-d.x)<28*dk&&Math.abs(w.y-(d.y-16*dk))<28*dk){hit=i;break}}
+if(hit>=0){selD=hit;drag=hit;return dp()}
+if(selI&&(S.inv[selI]||0)>0&&w.x>30&&w.x<RW-30&&w.y>70&&w.y<880){S.inv[selI]--;S.deco.push({id:selI,x:Math.round(w.x),y:Math.round(w.y)});selD=S.deco.length-1;save(["inv","deco"])}else selD=-1;return dp()}
+closeCM();PT[e.pointerId]={x:e.clientX,y:e.clientY};if(Object.keys(PT).length>=2){var ks=Object.keys(PT),a=PT[ks[0]],b=PT[ks[1]];PI={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:ZM};pdn=null;cap(e);return}pdn={x:e.clientX,y:e.clientY,cx:cam.x+W/Z/2,cy:cam.y+H/Z/2+30,moved:0};cap(e)};
+var PT={},PI=null;function cap(e){try{cv.setPointerCapture(e.pointerId)}catch(x){}}
+function tapAt(e){var w=toW(e);if(sc=="w"&&!edit){var ev0=evnt();if(ev0&&(MYAC.ev||"")!=ev0.k&&Math.hypot(w.x-ev0.x,w.y-(ev0.y-12))<52){evClaim();return}var vv=visitor();if((MYAC.vs||"")!=vv.k&&Math.hypot(w.x-vv.x,w.y-(vv.y-12))<42){visClaim();return}}if(Math.hypot(w.x-P.x,w.y-(P.y-30))<44){camFree=null;return}if(S.pet&&!editing&&!(S.pet.md=="h"&&sc!="w")&&Math.hypot(w.x-PET.x,w.y-(PET.y-12))<30){petStroke();return}
+var key=null,pt=null;if(sc=="w"){SH.forEach(function(h){if(Math.abs(w.x-h.x)<58&&w.y>h.y-56&&w.y<h.y+95){key="s:"+h.id;pt={x:h.x,y:h.y+70}}});S.plots.forEach(function(p,i){var q=plotPos(i);if(Math.abs(w.x-q.x)<44&&Math.abs(w.y-q.y)<42){key="p"+i;pt={x:q.x,y:q.y+36}}});
+if(!key&&w.x>165&&w.x<435&&w.y>60&&w.y<440){key="door";pt=DOOR}if(!key&&Math.abs(w.x-750)<50&&w.y>1180&&w.y<1580){key="dock";pt=DOCK}}
+else if(w.y>830&&w.x>250&&w.x<390){key="exit";pt=EXIT}
+if(key){camFree=null;tgt={x:pt.x,y:pt.y,a:key};return}tgt={x:w.x,y:w.y,a:null};camFree=null}
+function mmSet(e){camT=Date.now();var px=Math.max(MM.x,Math.min(MM.x+MM.w,e.clientX)),py=Math.max(MM.y,Math.min(MM.y+MM.h,e.clientY));camFree={x:X0+(px-MM.x)/MM.w*WX,y:Y0+(py-MM.y)/MM.h*WY}}
+cv.onpointermove=function(e){if(PT[e.pointerId]){PT[e.pointerId].x=e.clientX;PT[e.pointerId].y=e.clientY}if(PI){var ks=Object.keys(PT);if(ks.length>=2){var a=PT[ks[0]],b=PT[ks[1]];setZoom(PI.z*Math.hypot(a.x-b.x,a.y-b.y)/PI.d)}return}if(mmDrag&&MM){mmSet(e);return}if(pdn){var dx=e.clientX-pdn.x,dy=e.clientY-pdn.y;if(!pdn.moved&&Math.hypot(dx,dy)>6)pdn.moved=1;if(pdn.moved&&sc=="w"){camFree={x:pdn.cx-dx/Z,y:pdn.cy-dy/Z};camT=Date.now();closeCM()}return}if(drag!=null&&S.deco[drag]){var w=toW(e);S.deco[drag].x=Math.round(Math.max(30,Math.min(RW-30,w.x)));S.deco[drag].y=Math.round(Math.max(70,Math.min(880,w.y)))}};
+cv.onpointercancel=function(e){delete PT[e.pointerId];PI=null;pdn=null;mmDrag=false;if(drag!=null){drag=null;save(["deco"])}};cv.onpointerup=function(e){mmDrag=false;delete PT[e.pointerId];if(PI){if(Object.keys(PT).length<2)PI=null;pdn=null;return}if(pdn){var p0=pdn;pdn=null;if(!p0.moved)tapAt(e)}if(drag!=null){drag=null;save(["deco"])}};
+function dp(){var d=$("dp");if(!(edit&&sc=="h")){d.style.display="none";return}d.style.display="block";
+var h='<div class="scr">';IT.forEach(function(it){var o=S.inv[it.id]||0;h+='<button class="ch'+(selI==it.id?" on":"")+'" data-i="'+it.id+'">'+it.e+"<small>"+(o>0?"×"+o:it.p+"🪙")+"</small></button>"});
+h+='</div><div class="row"><span>墙</span>';WL.forEach(function(c,i){h+='<button class="ch sw'+(S.wall==i?" on":"")+'" style="background:'+c+'" data-w="'+i+'"></button>'});h+='<span style="margin-left:8px">地</span>';FL.forEach(function(c,i){h+='<button class="ch sw'+(S.floor==i?" on":"")+'" style="background:'+c[0]+'" data-f="'+i+'"></button>'});
+h+='</div><div class="row">'+(selD>=0?'<button class="btn" data-sz="-1">➖ 缩小</button><button class="btn" data-sz="1">➕ 放大</button><button class="btn" data-del="1">🗑 收回</button>':'<span style="width:auto;font-size:12px">点家具选中，拖动摆放；选好家具后点地板放置</span>')+'<button class="btn" data-done="1" style="margin-left:auto">完成</button></div>';d.innerHTML=h}
+$("dp").onclick=function(e){var t=e.target.closest("button");if(!t)return;var d=t.dataset;
+if(d.i){var it=IT.filter(function(x){return x.id==d.i})[0];if((S.inv[d.i]||0)>0)selI=d.i;else if(S.coins>=it.p){S.coins-=it.p;S.inv[d.i]=1;selI=d.i;save(["coins","inv"]);toast("买到了 "+it.e+"，点地板放置")}else toast("金币不够啦")}
+else if(d.w!==undefined){S.wall=+d.w;buildRoom();save(["wall"])}else if(d.f!==undefined){S.floor=+d.f;buildRoom();save(["floor"])}
+else if(d.sz&&selD>=0){var q=S.deco[selD];q.k=Math.max(.5,Math.min(3,Math.round(((q.k||1)+(+d.sz)*.2)*100)/100));save(["deco"])}
+else if(d.del&&selD>=0){var x=S.deco[selD];S.inv[x.id]=(S.inv[x.id]||0)+1;S.deco.splice(selD,1);selD=-1;save(["inv","deco"])}
+else if(d.done){edit=false;$("js").style.display="";selD=-1}dp()};

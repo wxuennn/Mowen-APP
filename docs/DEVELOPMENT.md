@@ -14,11 +14,22 @@ The whole game is a single-file web page, `index.html` (HTML + CSS + JS, drawn w
 ## Layout
 
 ```
-index.html        The game itself
+src/              Source of the game, split into ordered parts (00-…, 01-…)
+tools/build.js    Concatenates src/* into index.html (index.html is a build output, kept in git because it is what gets deployed)
+index.html        The built game (generated; do not edit by hand)
 tests/            Playwright tests + a local mock of the Claude runtime
 docs/             Docs (how to play, game catalog, roadmap, this file)
 docs/img/         Doc screenshots
 CHANGELOG.md      Release notes
+```
+
+## Editing the source
+
+Edit the files in `src/` (they are joined in file-name order; add a new part with a letter suffix, e.g. `28b-my-game.js`, to keep the order), then run:
+
+```bash
+node tools/build.js          # regenerates index.html
+node tools/build.js --check  # fails if index.html is out of date (CI runs this)
 ```
 
 ## Structure of index.html
@@ -91,10 +102,10 @@ Examples: `feat(album): add shared photo album`, `fix(games): prevent HUD pills 
 
 ## Release workflow
 
-1. Edit `index.html` and run the tests above.
+1. Edit `src/*`, run `node tools/build.js`, then the tests above.
 2. Look at the real rendering (`tests/screenshots-ui.js` or a phone).
 3. Update `CHANGELOG.md` (English).
-4. Bump `APPV` in `index.html` and `v` in `version.json` to the same, larger number.
+4. Bump `APPV` (in `src/39-script-tail.html`) and `v` in `version.json` to the same, larger number, then rebuild.
 5. `git commit` (English message) and push.
 6. Publish to the Artifact (same link).
 
