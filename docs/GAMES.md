@@ -82,6 +82,6 @@ After tapping "start" you can leave and do other things, then come back to colle
 | 🎋 Wishing tree | East | 🎁 Shake the tree | 15 coins, lottery |
 | ⛳ Mini golf | East | ⛳ Play a round | 15 coins, lottery |
 
-Also: 🏮 **night-market lantern picking** (inside the night market shop) and 🎣 **river fishing** (at the pier, one tap).
+Also: 🏮 **night-market lantern picking** (inside the night market shop). Pier fishing was removed; the pier is now the shipping dock (see CHANGELOG v65).
 
 A **daily visitor** appears on the map and changes every 3 hours; tap it for a few coins.

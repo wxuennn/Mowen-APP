@@ -2,6 +2,17 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v65
+
+- New economy: harvesting no longer pays coins. Crops go into a limited **warehouse** (capacity 20 + 6 per level; the lucky crop yields 2 items). When it is full you cannot harvest until you ship or discard goods.
+- New **dock orders**: three NPC cargo ships moor at the pier with different orders every time (random crops and amounts, rare rush orders pay x1.5). Delivering an order pays coins and XP; ships arrive, load crates and sail away with animations. A free swap button replaces an order (3 minute cooldown per berth).
+- Warehouse tab in the dock panel with quantity stepper to discard goods (discarded goods are lost and pay nothing).
+- Pier fishing removed (the lake fishing mini-game stays); fishing quest and achievements now use orders / crop collection.
+- Mini-games no longer give coins: coin rewards are converted into closeness (affection) points, only work (farming, orders, jobs) earns coins.
+- If you have no coins, no goods and nothing growing, a bird brings 10 coins of seed money.
+- Fixed the collision of the old fountain position that blocked the cinema entrance; sailboat moved to a lane below the berths.
+- Added `tests/flow-orders.js` (CI).
+
 ## v64
 
 - Weather is now shared: both partners in the same home see the same weather (derived from the room code).
