@@ -110,5 +110,6 @@ Examples: `feat(album): add shared photo album`, `fix(games): prevent HUD pills 
 - Environment detection: the adapter at the top of `index.html` is only enabled on `github.io / web.app / firebaseapp.com / localhost` when there is no `window.claude`; inside Claude the Claude storage is used.
 - The adapter maps `claude.use("user"|"db"|"room"|"downloads")` to Google sign-in (Firebase Auth), Firestore, Realtime Database (presence, path `rooms/{code}/{uid}`) and browser downloads.
 - Firestore rules: `couples/**` is readable and writable by signed-in users (the room code acts as the key); `data/users/{uid}/**` is owner-only. Realtime Database rules: `rooms/{code}` is readable when signed in, `rooms/{code}/{uid}` is writable only by its owner.
+- The rules live in `firestore.rules` and `database.rules.json`. Paste them into the Firebase console (Firestore Database → Rules, Realtime Database → Rules) or deploy with `firebase deploy --only firestore:rules,database`. The Firestore wildcard already covers the `journal` and `chat` subcollections.
 - The Firebase web config (apiKey etc.) is public, not a secret; security comes from the rules above and the authorized domains.
 - Test: `NODE_PATH=$(npm root -g) node tests/firebase-shim.js` (stubs Firebase).
