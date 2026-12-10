@@ -5,7 +5,7 @@ const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.messag
 await p.addInitScript({path:__dirname+'/mock-claude-runtime.js'});
 await p.addInitScript(()=>{localStorage.setItem('kgv1',JSON.stringify({lk:{n:"小茉",g:1,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},code:"TEST01"}));window.__partner={x:400,y:500,m:0,s:"w",lk:{n:"阿温",g:0,sk:2,hs:1,hc:1,oc:1,ac:0,os:0,ey:0}}});
 await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');await p.waitForTimeout(2000);
-const ids=['movieR:1','movieC:1','movieA:1','ferris:1','spa:1','stars:1','fw:1','camp:1','picnic:1','carou:1','hotair:1','photo:1','flowerp:1','dinner:1','concert:1','quiz:1','archd:1','race:1','boatg:1','catch:0','latte:0'];
+const ids=await p.evaluate("Object.keys(GAMES).map(function(k){return k+':'+(['movieR','movieC','movieA','ferris','spa','stars','fw','camp','picnic','carou','hotair','photo','flowerp','dinner','concert','quiz','archd','race','boatg'].indexOf(k)>=0?1:0)})");
 console.log(ids.join(' '));
 for(const it of ids){const [id,d]=it.split(':');
  try{await p.evaluate(`gmStart('${id}',${d=='1'},12345)`);await p.waitForTimeout(1800);
