@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v58
+- Optional end-to-end encryption (Settings → 🔐): set a passphrase that only the two of you know; ledger notes, letters, journal entries, chat, daily answers and album captions are encrypted with AES-GCM before they leave the phone. The second player enters the same passphrase (verified against a check value); old plain-text entries stay readable
+- Photos and ledger amounts are not encrypted
+
 ## v57
 - Werewolf bots reason now: good bots weigh seer claims, vote history and the real seer's checks; wolf bots prefer seer claimers and humans, and may bluff a fake seer claim; the doctor bot avoids repeating the same save
 - Werewolf shows who voted for whom after each vote, and the result screen includes a recap of every night and day plus the starting roles

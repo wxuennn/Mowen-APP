@@ -49,7 +49,7 @@ Everything in this repository (commit messages, code comments, docs, changelog) 
 
 ## Known limitations
 
-The ledger, letters and album are not end-to-end encrypted yet; weather is randomly generated.
+End-to-end encryption is opt-in (Settings → 🔐 passphrase) and covers free text only (ledger notes, letters, journal, chat, daily answers, album captions); photos and ledger amounts are not encrypted. Weather is randomly generated.
 
 ## Releasing a new version
 

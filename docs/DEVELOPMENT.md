@@ -99,7 +99,7 @@ Examples: `feat(album): add shared photo album`, `fix(games): prevent HUD pills 
 
 ## Known limitations
 
-- The ledger, letters and album are **not end-to-end encrypted**.
+- Optional end-to-end encryption (AES-GCM, key derived from a shared passphrase with PBKDF2) covers free-text fields only (`ENCF` in `index.html`); photos, ledger amounts and game state are stored in plain text. Without the passphrase set, everything is plain text.
 - Album photos are compressed to JPEG and stored inside database documents; only the latest 30 are loaded.
 - Weather is random, not real.
 - Opening the Artifact requires a Claude login; use the GitHub Pages site for friends without Claude (see the [roadmap](ROADMAP.md) for dedicated hosting).

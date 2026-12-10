@@ -120,7 +120,7 @@ What TA is doing, where they are and their weather are visible above their head 
 
 **The second person cannot join / farm changes are not saved?** Ask the host to give them edit access in the Artifact's share menu (or sign in with Google on the website), and make sure they are logged in.
 
-**Are the ledger, letters and album safe?** They are stored in your shared database and are **not end-to-end encrypted**. Please do not record sensitive information. The encrypted version is in the [roadmap](ROADMAP.md).
+**Are the ledger, letters and album safe?** By default they are stored in plain text in your shared database. In ⚙️ settings you can turn on 🔐 **encryption**: pick a passphrase only the two of you know (both must enter the same one) and text such as ledger notes, letters, journal entries, chat, daily answers and album captions is encrypted on your phones before it is saved. Forgotten passphrases cannot be recovered, and photos and ledger amounts stay unencrypted.
 
 **Why is there no real weather?** Weather is randomly generated and differs per person; it is mainly there to make the scenery livelier.
 
