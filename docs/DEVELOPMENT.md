@@ -102,3 +102,13 @@ node tests/screenshots-ui.js  # 各界面截图
 - 相册照片压缩成 JPEG 存在数据库文档里，只加载最近 30 张。
 - 天气是随机的，不是真实天气。
 - 需要登录 Claude 才能打开，没法直接发给不用 Claude 的朋友（需要自己的托管，见 [路线图](ROADMAP.md)）。
+
+
+## 部署与 Firebase
+
+- 线上版本：GitHub Pages（仓库 Settings → Pages → Branch `main` / root）。每次 `git push origin main` 后约 1 分钟，所有人刷新即得到最新版。
+- 运行环境检测：`index.html` 顶部的适配层只在 `github.io / web.app / firebaseapp.com / localhost` 且没有 `window.claude` 时启用；在 Claude 里打开时仍用 Claude 的存储。
+- 适配层把 `claude.use("user"|"db"|"room"|"downloads")` 映射到：Google 登录（Firebase Auth）、Firestore、Realtime Database（在线状态，路径 `rooms/{code}/{uid}`）、浏览器下载。
+- Firestore 规则：`couples/**` 登录用户可读写（房间码即钥匙）；`data/users/{uid}/**` 仅本人。Realtime Database 规则：`rooms/{code}` 登录可读，`rooms/{code}/{uid}` 仅本人可写。
+- Firebase 的 Web 配置（apiKey 等）是公开信息，不是密钥；安全靠上面的规则和授权域名。
+- 测试：`NODE_PATH=$(npm root -g) node tests/firebase-shim.js`（用桩模拟 Firebase）。

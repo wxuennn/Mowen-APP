@@ -1,5 +1,11 @@
 # 更新记录
 
+## v27
+- 🔐 新增 Firebase 适配层：在 GitHub Pages 上用 Google 账号登录，每对情侣的小家存进 Firestore，换手机/浏览器登录同一个账号即可继续
+- 🟢 在线状态改用 Realtime Database（不占 Firestore 写入额度）
+- 🚪 设置里新增「退出账号」；在 Claude 里打开时仍使用原来的存档，不受影响
+- 📚 docs/DEVELOPMENT.md 新增部署与 Firebase 说明
+
 ## v26
 - 🎮 每个单人游戏新增「玩法说明」卡（前 2 次自动弹出）和右上角 ? 暂停键
 - ⛳ 迷你高尔夫重做：力度条带绿色进洞区 + 落点预览，规则清晰
