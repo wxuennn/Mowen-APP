@@ -1,0 +1,38 @@
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  game:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Flow tests
+        run: |
+          node tests/flow-logic.js
+          node tests/flow-duo.js
+      - name: Smoke test every mini-game
+        run: node tests/smoke-games.js
+
+  firestore-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install emulator tooling
+        run: npm i --no-save firebase-tools @firebase/rules-unit-testing firebase
+      - name: Test security rules
+        run: npx firebase emulators:exec --only firestore --project demo-mowen "node tests/firestore-rules.test.js"

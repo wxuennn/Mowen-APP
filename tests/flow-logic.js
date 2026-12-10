@@ -25,4 +25,4 @@ console.log('rq display',await E("document.getElementById('rq').style.display"),
 // ledger add + letter
 await E("ledger()");await p.waitForTimeout(300);
 await E("document.getElementById('ov').style.display");
-console.log('ERRS',JSON.stringify(errs));await b.close()})();
+console.log('ERRS',JSON.stringify(errs));if(errs.length)process.exitCode=1;await b.close()})();

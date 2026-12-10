@@ -22,7 +22,9 @@ await t('joiner cannot change other fields',assertFails(env.authenticatedContext
 await t('anon cannot read',assertFails(anon.doc('couples/abc123').get()));
 await t('create room as member',assertSucceeds(u3.doc('couples/new001').set({players:{u3:{n:'c'}}})));
 await t('create room without me',assertFails(u3.doc('couples/new002').set({players:{u9:{}}})));
-await t('delete room denied',assertFails(u1.doc('couples/abc123').delete()));
+await t('delete room with two members denied',assertFails(u1.doc('couples/abc123').delete()));
+await t('last member deletes own room',assertSucceeds(u3.doc('couples/new001').delete()));
+await t('stranger cannot delete a one-member room',assertFails(u3.doc('couples/half01').delete().then(()=>env.authenticatedContext('u9').firestore().doc('couples/half01').delete())));
 await t('own user doc',assertSucceeds(u1.doc('data/users/u1/me').set({code:'abc123'})));
 await t('other user doc denied',assertFails(u3.doc('data/users/u1/me').get()));
 await env.cleanup();})();

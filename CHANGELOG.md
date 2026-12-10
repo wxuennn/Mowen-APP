@@ -2,6 +2,14 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v60
+- Installable app: web manifest, icons and a network-first service worker (GitHub Pages only), so the game can be added to the home screen and its shell loads offline
+- Optional notifications (Settings → 🔔): partner messages, letters, interaction requests and game invitations pop up while the page is open or in the background (true push while the app is closed needs a server)
+- Settings: "export data" (JSON download) and "delete my data" (removes everything I wrote and leaves the room; the last member deletes the room)
+- New rooms use 8-character room codes (existing 6-character codes keep working)
+- Firestore rules: the last remaining member may delete the room; rules tests extended
+- Tests exit with a non-zero code on errors and run on every push through GitHub Actions
+
 ## v59
 - Seasonal decorations now follow the real calendar (using the lunar calendar for Lunar New Year and Mid-Autumn): Christmas Dec 20–27, Lunar New Year from the 24th of the 12th lunar month to the 8th of the 1st, Mid-Autumn around the 15th of the 8th lunar month, Valentine's Day Feb 11–15, Merdeka Aug 28–Sep 1, Halloween Oct 25–Nov 1; no more out-of-season decorations
 - Desktop performance: the paper-texture overlay moved from a full-screen canvas blend every frame to a GPU-composited layer, and the frame rate is capped at about 60 fps (high-refresh monitors rendered 120–144 fps before)

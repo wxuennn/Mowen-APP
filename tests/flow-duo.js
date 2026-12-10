@@ -27,4 +27,4 @@ await p.evaluate("encUI()");await p.fill('#encpw','duo-test-pass');await p.click
 await p.evaluate("chSend('secret hello')");await p.waitForTimeout(800);
 check('chat decrypts for the owner',await p.evaluate("CHT.some(m=>m.x=='secret hello')"));
 check('chat stored encrypted',await p.evaluate(()=>new Promise(r=>{var u=db.doc('couples/TEST01').collection('chat').onSnapshot(sn=>{r(sn.docs.some(d=>String(d.data().x).indexOf('enc1:')==0));try{u()}catch(e){}})})));
-console.log('ERRS',JSON.stringify(E));await b.close()})();
+console.log('ERRS',JSON.stringify(E));if(E.length)process.exitCode=1;await b.close()})();

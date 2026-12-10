@@ -22,7 +22,8 @@ service cloud.firestore {
           && resource.data.players.size() < 2
         )
       );
-      allow delete: if false;
+      // the last remaining member may delete the room ("delete my data")
+      allow delete: if signedIn() && resource.data.players.keys().hasOnly([request.auth.uid]);
 
       // ledger, letters, qa, album, chat, journal ...
       match /{sub}/{doc} {

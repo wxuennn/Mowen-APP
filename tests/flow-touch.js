@@ -16,4 +16,4 @@ console.log(await p.evaluate("JSON.stringify(S.plots[0])"));
 // tap door
 await p.waitForTimeout(3000);q=await sp(300,380);await p.touchscreen.tap(q.x,q.y);await p.waitForTimeout(3000);await p.screenshot({path:'/tmp/h2.png'});
 console.log('sc',await p.evaluate("sc"));
-console.log('ERRS',JSON.stringify(errs));await b.close()})();
+console.log('ERRS',JSON.stringify(errs));if(errs.length)process.exitCode=1;await b.close()})();
