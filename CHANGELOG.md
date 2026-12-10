@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v61
+- Hotfix: in some 2-hour windows the sky-event and daily-visitor calculations produced a negative list index, which threw an error on every frame and froze the whole game. Fixed (unsigned shifts), and the render loop now survives an exception in any single feature
+- Visitor rewards could also come out negative or with missing text in those windows; fixed
+- New regression test (tests/flow-daily.js) checks the daily features over 3000 time slots and that the frame loop survives errors
+
 ## v60
 - Installable app: web manifest, icons and a network-first service worker (GitHub Pages only), so the game can be added to the home screen and its shell loads offline
 - Optional notifications (Settings → 🔔): partner messages, letters, interaction requests and game invitations pop up while the page is open or in the background (true push while the app is closed needs a server)
