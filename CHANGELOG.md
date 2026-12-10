@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v57
+- Werewolf bots reason now: good bots weigh seer claims, vote history and the real seer's checks; wolf bots prefer seer claimers and humans, and may bluff a fake seer claim; the doctor bot avoids repeating the same save
+- Werewolf shows who voted for whom after each vote, and the result screen includes a recap of every night and day plus the starting roles
+- Draw-and-guess shows a category hint to the guesser and uses a harder word pool (imagination / objects) in the last 3 rounds
+- 5 new achievements: werewolf wins, draw-and-guess hits, sky events, daily visitors, lucky-crop harvests
+
 ## v56
 - Daily variety, identical for both partners (derived from the date and room code): one shop has a daily deal (50–80% price), one crop is the lucky crop (harvest pays x2, marked in the crop menu), and the restaurant has a starred special dish at 60% price
 - Random sky events (roughly every third 2-hour window): shooting star at night, rainbow or travelling caravan by day; walk up and tap it for affection and/or coins
