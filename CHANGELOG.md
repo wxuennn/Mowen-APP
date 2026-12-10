@@ -2,6 +2,15 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v66
+
+- You can now keep up to 5 pets. The first is free, each extra one costs 100 coins x the number of pets you already have.
+- Only one pet follows you; the others wander around the town on their own (nobody knows exactly where). Open the pet house to see where each one was last seen, and use "summon" to call one to your side (the previous follower goes wandering).
+- Each species eats its own, more expensive food (3 tiers per species: 5 / 14 / 36 coins).
+- Pet gifts now give closeness points instead of coins.
+- Old single-pet saves migrate automatically (`pet` -> `pets[0]`).
+- Added `tests/flow-pets.js` (CI).
+
 ## v65
 
 - New economy: harvesting no longer pays coins. Crops go into a limited **warehouse** (capacity 20 + 6 per level; the lucky crop yields 2 items). When it is full you cannot harvest until you ship or discard goods.
