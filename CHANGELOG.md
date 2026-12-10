@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v59
+- Seasonal decorations now follow the real calendar (using the lunar calendar for Lunar New Year and Mid-Autumn): Christmas Dec 20–27, Lunar New Year from the 24th of the 12th lunar month to the 8th of the 1st, Mid-Autumn around the 15th of the 8th lunar month, Valentine's Day Feb 11–15, Merdeka Aug 28–Sep 1, Halloween Oct 25–Nov 1; no more out-of-season decorations
+- Desktop performance: the paper-texture overlay moved from a full-screen canvas blend every frame to a GPU-composited layer, and the frame rate is capped at about 60 fps (high-refresh monitors rendered 120–144 fps before)
+- Duo games detect a partner who dropped or whose screen is paused (e.g. switched apps) and show a warning; in werewolf the host's bot takes over the seat after 15 s; other duo games close after 60 s without the partner
+
 ## v58
 - Optional end-to-end encryption (Settings → 🔐): set a passphrase that only the two of you know; ledger notes, letters, journal entries, chat, daily answers and album captions are encrypted with AES-GCM before they leave the phone. The second player enters the same passphrase (verified against a check value); old plain-text entries stay readable
 - Photos and ledger amounts are not encrypted
