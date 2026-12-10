@@ -67,6 +67,7 @@ npm i playwright && npx playwright install chromium
 node tests/smoke-games.js     # starts every mini-game and checks for page errors
 node tests/flow-logic.js      # farming / jobs / interaction requests
 node tests/flow-touch.js      # real touch on plots and doors
+node tests/flow-duo.js        # mocked partner: draw-and-guess sync, werewolf guest, encryption
 node tests/screenshots-ui.js  # screenshots of each screen
 ```
 
