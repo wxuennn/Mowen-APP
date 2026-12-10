@@ -1,141 +1,147 @@
-# 更新记录
+# Changelog
+
+(In-game text is Chinese; this changelog is in English.)
+
+## v55
+- Longer game timers: swing 40→60 s; pet fetch, star race and dragon boat 30→45 s (star race spawns more stars); bubble match 30→50 s; flower pairs 80→110 s; draw-and-guess 60→80 s per round; werewolf night/vote 18→30 s and a longer discussion phase
+- Translated all repository docs and code comments to English
 
 ## v54
-- 新游戏「你画我猜」：两人轮流当画家，一方画、另一方从 8 个词里点出答案，共 6 轮，猜得越快分越高（公园）
-- 新游戏「狼人杀」：6 人局（狼人×2、村民×2、预言家、医生），不够的位置由机器人补上；公园里有「双人」和「人机局」两个入口，夜晚行动、白天讨论、投票淘汰，出局后可旁观
+- New game "draw and guess" (park): two players alternate drawing and guessing from 8 candidate words, 6 rounds, faster guesses score more
+- New game "werewolf" (park): 6 players (2 wolves, 2 villagers, seer, doctor) with bots filling empty seats; duo table and solo-vs-bots table; night actions, day discussion, voting, and spectating after elimination
 
 ## v53
-- 钢琴演奏改为无倒计时：一首弹完自动加速重播，越弹越难；漏掉音符或点到没有方块的琴键会掉 ❤（共 3 条），连击 20 回 1 条
-- 电影院每日排片：每天自动换 3 部新片（共 12 部不同题材：科幻、樱花、深海、魔法、侦探、恐龙、圣诞、美食、猫咪特工、音乐会、时光邮局、海岛寻宝），加一部经典爱情片，看过的会记进图鉴
-- 每日访客：每 3 小时会有一位小动物出现在地图的随机位置，走近点它领金币
+- Piano is now endless: the song replays faster after each pass; missed notes or taps on an empty lane cost a ❤ (3 total), every 20 combo restores one
+- Cinema daily showtimes: 3 new films every day out of 12 themes (sci-fi, cherry blossom, deep sea, magic, detective, dinosaurs, Christmas, food, cat agent, concert, time post office, island treasure) plus one classic romance; watched films are recorded in the collection
+- Daily visitor: a little animal appears at a random spot on the map every 3 hours; walk up and tap it for coins
 
 ## v50
-- 纪念日重做：彩色卡片 + 图标，可编辑/删除，不只是倒数（过去的日子显示「已过去」，每年重复显示第几年）；「在一起」日期也能修改
-- 新增📔恋爱手账：月历 + 每天写日记（TA 也能看到）+ 当天照片；点纪念日的「回顾」可生成手账页（照片拼贴、日记摘录、统计），可保存到手机或存进共同相册
-- 打地鼠 / 接面包 / 夜市摘灯笼 / 放风筝 / 烤棉花糖 改为无倒计时：有 3 条命（烤棉花糖烤坏就结束），越玩越难；中途点 ✕ 会结算已得分数
-- 手机里去掉「玩法指南」；互动面板不再半透明，点外面会关闭；弹窗整体更小；手机图标改为 4 列
+- Anniversaries redesigned: colored cards with icons, editable and deletable, not just countdowns (past dates show "passed", yearly repeats show the year count); the "together since" date is editable
+- New 📔 love journal: calendar + daily diary (visible to the partner) + that day's photos; "review" on an anniversary generates a journal page (photo collage, diary excerpts, stats) that can be saved to the phone or the shared album
+- Whack-a-mole, catch bread, lantern picking, kite and marshmallow are now endless: 3 lives, rising difficulty (marshmallow ends when it burns); tapping ✕ settles the score so far
+- Removed "how to play" from the phone; the interaction panel is opaque and closes on outside tap; popups are smaller; phone icons use 4 columns
 
 ## v49
-- （内部）游戏难度曲线调整
+- (internal) Game difficulty curve tuning
 
 ## v48
-- 地图左右各扩建约 300：新增树林/樱花林、池塘、花圃、长椅、路灯，主路延伸
-- 电影院重做：霓虹招牌、电影海报、玻璃大门、红地毯、爆米花摊
-- 摩天轮重做：更大的转轮、吊舱带屋顶和窗、灯带、支架与售票亭
+- Map widened by about 300 on each side: new groves/cherry trees, ponds, flower beds, benches, lamps; main road extended
+- Cinema redesigned: neon sign, posters, glass doors, red carpet, popcorn stand
+- Ferris wheel redesigned: bigger wheel, roofed cabins with windows, string lights, supports and ticket booth
 
 ## v47
-- 热气球名牌下移一点，不再和许愿树重叠
+- Hot-air balloon label moved down slightly so it no longer overlaps the wishing tree
 
 ## v46
-- 装修：选中家具后可用「➖ 缩小 / ➕ 放大」调整大小（0.5～3 倍），大小会保存并同步给对方
+- Decorating: selected furniture can be resized with "➖ smaller / ➕ larger" (0.5–3x); the size is saved and synced to the partner
 
 ## v45
-- 家里面美化：墙上加彩旗、门边加盆栽；手机上房间整体下移，不再被顶部按钮挡住；修正「出口」文字没居中
+- Home beautified: bunting on the wall, potted plants by the door; on phones the room shifts down so it is no longer covered by the top buttons; "exit" text centered
 
 ## v44
-- 小地图在电脑/大屏上自动变大，「拖动看地图」加底色不再和背景文字叠在一起，右侧按钮跟着下移
+- The minimap grows automatically on desktop/large screens; the "drag to look" label has a backdrop so it no longer overlaps the background text; right-hand buttons move down accordingly
 
 ## v43
-- 画面更清晰：渲染分辨率上限提高到 3 倍（手机原生清晰度），地图底图精度提高；若检测到卡顿会自动降到 1.5 倍
+- Sharper picture: render resolution cap raised to 3x (native phone sharpness) and higher map base-image precision; automatically drops to 1.5x when lag is detected
 
 ## v42
-- 修复拖动地图后镜头自动弹回；小地图改为预先缩好的清晰缩略图，商店用彩色小圆点代替一堆表情，更干净
-- 画面分辨率上限恢复为 2 倍，避免画面变糊
+- Fixed the camera snapping back after dragging the map; the minimap now uses a pre-scaled sharp thumbnail, with colored dots for shops instead of piles of emoji
+- Render resolution cap restored to 2x to avoid blur
 
 ## v41
-- 新增版本检查：有新版本时，还没更新的用户会看到提醒，提示更新以免数据没被记录
+- Added version checking: users who have not updated see a reminder so their data is not lost
 
 ## v36
-- 种菜菜单：一页显示 9 个，其余上下滑动；每个标明成本、用时、卖价与净赚
-- 宠物大升级：8 种宠物（新增仓鼠/狐狸/熊猫/小鸭/小猪）；喂食要花金币并有饱腹度；可设为关着/溜达/跟着；点宠物摸摸头；亲密值等级
-- 新小游戏「陪宠物玩接球」，真正和宠物互动
-- 魔法茶铺移到农田旁边；热气球名牌不再被气球挡住
-- 魔法茶铺放回商业街原位，补上空位；作物未解锁标签改成角标，不再盖住价格
-- 所有窗口的关闭 ✕ 改为用线条绘制，正好在圆形中间
-- 去掉「回到自己」按钮和小图钉；点地面走路或点自己，镜头就会回到自己身上
-- 热气球名牌放回气球上方，并画在气球之上
-- 降低画面分辨率上限；检测到卡顿时自动降低画质（减少海浪/云雾），减轻电脑和手机卡顿
-- 地图最小缩放限制在天空最顶与海最底，不再露出背景色
+- Crop menu: 9 per page, the rest scrolls; each shows cost, time, sell price and net profit
+- Pets upgraded: 8 pet types (added hamster/fox/panda/duckling/piglet); feeding costs coins and has fullness; modes caged/wander/follow; pet the pet; affection levels
+- New mini-game "play fetch with pet"
+- Magic tea shop moved beside the fields; hot-air balloon label no longer hidden behind the balloon
+- Magic tea shop returned to its original spot on the shopping street, filling the gap; locked-crop label became a corner badge that no longer covers the price
+- Close ✕ on every window is drawn with lines so it is centered in the circle
+- Removed the "back to self" button and the minimap pin; tapping the ground or yourself returns the camera to you
+- Hot-air balloon label is back above the balloon and drawn on top of it
+- Lower render resolution cap; automatic quality reduction (fewer waves/mist) when lag is detected
+- Minimum map zoom is limited to the top of the sky and the bottom of the sea, so the background color is no longer visible
 
 ## v35
-- 设置窗口改为不透明、更紧凑；去掉里面重复的「玩法指南」按钮；所有弹窗背景更不透明，更容易看清
+- Settings window is opaque and more compact; removed its duplicate "how to play" button; all popup backgrounds are more opaque for readability
 
 ## v34
-- 修复手机长按会选中文字/弹出菜单的问题（输入框里仍可正常选字）
+- Fixed long-press on phones selecting text / opening menus (text selection still works in inputs)
 
 ## v33
-- 界面整理：左上角 Lv/日期/金币/亲密值对齐成两列；手机、聊天、互动、去TA、玩法指南、设置统一放到小地图下面，排成整齐的图标格
-- 「互动」（表情、抱抱、亲亲、想你、情话）和「手机」（记账、信箱、相册等记录类）分开
-- 选项太多的行（捏人的发型/颜色/配饰等）改为左右滑动
-- 地图上去掉「小窝区/商业街/游乐园」等区域牌子，只保留店铺名字
+- UI tidy-up: level/date/coins/affection at the top left aligned in two columns; phone, chat, interactions, go-to-TA, guide and settings are grouped as a neat icon grid under the minimap
+- "Interactions" (emotes, hug, kiss, miss you, sweet words) are separated from "phone" (ledger, mailbox, album and other records)
+- Rows with many options (hairstyle/color/accessories in the character creator) scroll sideways
+- Removed the area signs ("home area / shopping street / park") from the map; only shop names remain
 
 ## v32
-- 约会餐厅新增「点菜用餐」：真的有菜单（前菜/主菜/甜点/饮品共 18 道），各点各的，点好后上菜，一人一口地吃；按点单扣金币，点到一样的菜有默契加成
-- 新增「公园」店铺：一起荡秋千（荡到同一个节奏得同步分）、长椅看夕阳、共同画板
-- 共同画板：两人实时一起涂鸦，8 种颜色、3 种粗细、6 种贴纸、撤销，完成后自动存进相册
-- 捏人更多款式：发型 +5、衣服 +3、配饰 +5、眼睛 +2，新增肤色/发色/衣服颜色
-- 小屋家具 +14 件，墙面和地板各 +4 种
-- 弹窗出现带淡入和弹起动画；双人游戏里「TA 在线」提示移到顶部，不再挡住按钮
-- 修正：只有 3 部电影计入图鉴/成就
+- Date restaurant gets "ordering": a real menu (18 dishes: starters/mains/desserts/drinks), each orders separately, then the food is served and eaten bite by bite; coins are charged per order, matching dishes give a bonus
+- New "park" shop: swing together (same rhythm gives sync points), bench sunset, shared drawing board
+- Shared drawing board: real-time co-drawing with 8 colors, 3 widths, 6 stickers and undo; finished work is saved to the album
+- More character options: hair +5, outfits +3, accessories +5, eyes +2, plus skin tone / hair color / outfit color
+- Home gets +14 furniture items, +4 wallpapers and +4 floors
+- Popups fade and pop in; the "TA online" hint in duo games moves to the top and no longer blocks buttons
+- Fix: only 3 films count toward the collection/achievements
 
 ## v31
-- 新增 💬 聊天：和 TA 实时聊天（状态栏「聊天」按钮 / 手机里的聊天），有未读红点、提示音、快捷短句
+- New 💬 chat: real-time chat with the partner (status-bar "chat" button / chat in the phone), with unread dot, sound and quick phrases
 
 ## v30
-- 新增「📚 图鉴」（手机里）：收集钓获、作物、看过的电影，并统计每个游戏的星星；没解锁的显示 ❓
-- 图鉴新增 3 个成就：集齐钓获、种出全部作物、看完 3 部电影
+- New "📚 collection" (in the phone): collect catches, crops and watched films, and see stars per game; locked items show ❓
+- 3 new achievements: complete the catch collection, grow every crop, watch 3 films
 
 ## v29
-- 夜市：原来的「小集市」摊位改成和其他一样的「夜市」店铺（招牌、灯笼、点进去有面板：烤串/珍珠奶茶/芒果冰 + 夜市摘灯笼）
-- 电影院：每部电影延长到 18 秒，加入开幕/落幕的幕布、剧情字幕和配乐
-- 音效：新增点按、开关窗口、消费、打工开始/做好、抱抱/亲亲、亲密值、收到消息/信、游戏开始/结算等 14 种音效
-- 状态不再只显示「在发呆」：会显示「在花海🌸」「在摩天轮🎡」「在东苑待着」等所在位置
-- 新增「📍 去TA身边」按钮（左上状态栏），一键传送到对方身边
+- Night market: the old "small market" stall became a regular "night market" shop (sign, lanterns, panel with skewers / bubble tea / mango ice + lantern picking)
+- Cinema: each film lasts 18 s, with opening/closing curtains, plot subtitles and music
+- Sound: 14 new effects (tap, open/close window, purchase, job start/finish, hug/kiss, affection, new message/letter, game start/result)
+- Status is no longer just "idle": it shows locations such as "at the flower field 🌸", "at the Ferris wheel 🎡", "in the East park"
+- New "📍 go to TA" button (top-left status bar) that teleports you next to the partner
 
 ## v28
-- ✕ 所有弹窗右上角统一为打叉关闭，去掉底部的「关闭」按钮
-- 点弹窗外面的空白处也可以关闭（正在输入内容、创建角色、选择房间时不会误关）
-- 按钮按下有缩放反馈，取消点击延迟，点按更顺手
+- ✕ is now the single way to close the top right of every popup; removed the bottom "close" buttons
+- Tapping the blank area outside a popup also closes it (not while typing, creating a character or choosing a room)
+- Buttons give press feedback and tap delay is removed
 
 ## v27
-- 🔐 新增 Firebase 适配层：在 GitHub Pages 上用 Google 账号登录，每对情侣的小家存进 Firestore，换手机/浏览器登录同一个账号即可继续
-- 🟢 在线状态改用 Realtime Database（不占 Firestore 写入额度）
-- 🚪 设置里新增「退出账号」；在 Claude 里打开时仍使用原来的存档，不受影响
-- 📚 docs/DEVELOPMENT.md 新增部署与 Firebase 说明
+- 🔐 New Firebase adapter: sign in with Google on GitHub Pages; each couple's home is stored in Firestore, so you can continue from another phone/browser with the same account
+- 🟢 Presence now uses Realtime Database (no Firestore write quota used)
+- 🚪 "Sign out" added to settings; inside Claude the original save is still used
+- 📚 docs/DEVELOPMENT.md gains deployment and Firebase notes
 
 ## v26
-- 🎮 每个单人游戏新增「玩法说明」卡（前 2 次自动弹出）和右上角 ? 暂停键
-- ⛳ 迷你高尔夫重做：力度条带绿色进洞区 + 落点预览，规则清晰
-- 🎣 钓鱼大师降低难度：更大的捕鱼条、更慢的鱼、更温和的掉进度，并带操作提示
-- 🎹 钢琴节奏改为「钢琴演奏」：6 首真曲子可选（小星星、生日快乐、欢乐颂、铃儿响叮当、卡农、致爱丽丝），点中即弹真实音符，每首单独记最高分
-- 💼 打工：两人可同时做不同的活；倒计时实时跳动；店铺屋顶显示进度 / ✅；屏幕左上显示两人正在做什么
-- 📱 手机通知改成红色圆点角标，主界面 📱 按钮也有总数提示
-- 🧹 去掉「休闲区 / 东苑」等区域文字
+- 🎮 Every solo game gets a "how to play" card (shown automatically the first 2 times) and a ? pause button at the top right
+- ⛳ Mini golf redesigned: power bar with a green hole zone + landing preview, clear rules
+- 🎣 Fishing master made easier: larger catch bar, slower fish, gentler progress loss, with control hints
+- 🎹 Piano rhythm became "piano": 6 real songs to choose from (Twinkle Twinkle, Happy Birthday, Ode to Joy, Jingle Bells, Canon, Für Elise); tapping plays real notes; separate high score per song
+- 💼 Jobs: both players can do different jobs at once; live countdown; shop roofs show progress / ✅; the top left shows what both are doing
+- 📱 Phone notifications became red dot badges; the main 📱 button also shows a total
+- 🧹 Removed area text such as "leisure area / East park"
 
 ## v25 (2026-12-10)
-- feat: 相册（存照片、写一句话、一起翻看）
-- feat: 每周回顾（两个人这周各做了什么、一起花了多少，完成心动目标领奖励）
-- feat: 纪念日改版：「在一起第 N 天」大卡片、里程碑进度、倒数日圆环
-- feat: 玩法指南（手机里和设置里都能打开）
-- style: 小家画面自动适配屏幕大小，更大更清楚，背景和边框美化，装修时画面不被面板挡住
-- fix: 家具和部分表情符号偏淡发虚，现在颜色正常
-- docs: 新增玩法指南、游戏图鉴、开发指南和截图
+- feat: album (store photos, add a caption, browse together)
+- feat: weekly recap (what each did this week, how much was spent together; complete the heartbeat goal for a reward)
+- feat: anniversaries revamp: big "day N together" card, milestone progress, countdown rings
+- feat: how-to-play guide (opens from the phone and settings)
+- style: the home view fits the screen size automatically, larger and clearer, with nicer background and borders; panels no longer cover the room while decorating
+- fix: furniture and some emoji looked washed out; colors are now normal
+- docs: added how-to-play, game catalog, development guide and screenshots
 
 ## v24 (2026-12-10)
-- feat: 画面大小可调（设置里缩放按钮，地图上双指捏合）
-- feat: 新增 6 个单人游戏：幸运刮刮乐、花卉配对、泡泡连连、云朵跳跳、小狗跑酷、钓鱼大师（含火箭、彩虹泡泡、藏宝箱等小惊喜）
-- fix: 游戏里表情符号被半透明颜色影响而发虚
+- feat: adjustable display size (zoom buttons in settings, pinch on the map)
+- feat: 6 new solo games: scratch cards, flower pairs, bubble match, cloud hop, dog run, fishing master (with small surprises such as rockets, rainbow bubbles and treasure chests)
+- fix: emoji in games looked faded because of translucent colors
 
 ## v23 (2026-12-10)
-- fix: 游戏顶部信息栏窄屏重叠；浅色背景下标题看不清
-- fix: 接面包遮阳棚被信息栏遮挡
-- fix: 顶部田地的作物菜单盖住顶栏，空间不足时改显示在下方
-- feat: 对方玩游戏时提示里显示游戏名
-- chore: 页面标题改为「茉温」
+- fix: game HUD overlapped on narrow screens; titles hard to read on light backgrounds
+- fix: bread-catch awning was hidden by the HUD
+- fix: the crop menu of top plots covered the top bar; it now shows below when space is short
+- feat: show the game name in the hint when the partner plays a game
+- chore: page title changed to 茉温
 
 ## v22
-- feat: 新增 9 个单人游戏，重做抓娃娃/叠冰淇淋/射箭，最高分与星级
-- feat: 玩游戏时对方可见状态与位置
+- feat: 9 new solo games, redesigned claw machine / ice-cream stack / archery, high scores and stars
+- feat: partner can see your status and position while you play
 
 ## v1–v21
-- 农场、家园、商店、31 个小游戏、记账、信箱、每日一问、纪念日、宠物、天空与天气、小地图等
+- Farm, home, shops, 31 mini-games, ledger, mailbox, daily question, anniversaries, pets, sky and weather, minimap and more

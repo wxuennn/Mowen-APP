@@ -1,135 +1,136 @@
-# 茉温 玩法指南
+# 茉温 (Mowen) — How to play
 
-茉温是给两个人一起玩的小村庄：种田、装修小家、逛游乐园、玩小游戏、记账、写信。手机竖屏最舒服。
+Mowen is a little village for two: farm, decorate your home, stroll through the amusement park, play mini-games, keep a ledger and write letters. It plays best on a phone in portrait. (The in-game text is Chinese.)
 
-![地图](img/map.jpg)
+![Map](img/map.jpg)
 
-## 1. 开始
+## 1. Getting started
 
-1. 打开游戏（需要登录 Claude 账号）。
-2. 第一次会让你捏一个角色：名字、性别、肤色、发型、发色、眼睛、衣服款式和颜色、配饰。
-3. 一个人点「创建我们的小家」（可以填在一起的日子），会得到一个 6 位**房间码**，发给 TA。
-4. TA 打开游戏，选「加入 TA 的小家」，输入房间码。两个人绑定后，金币、农田、家、亲密值全部共用。
-5. 之后每次打开会自动回到你们的小家，不用再输房间码。想换人，在 ⚙️ 设置里「退出这个小家」。
+1. Open the game (sign in with Google on the website, or with Claude in the Artifact).
+2. On first launch you create a character: name, gender, skin tone, hairstyle, hair color, eyes, outfit style and color, accessories.
+3. One of you taps "create our home" (you can enter the day you got together) and gets a 6-character **room code** to send to the other.
+4. The other player opens the game, chooses "join TA's home" and enters the code. Once linked, coins, fields, home and affection are all shared.
+5. From then on the game returns to your home automatically. To switch, use "leave this home" in ⚙️ settings.
 
-> TA 需要有「可互动 / 可编辑」权限，否则种的田、赚的钱保存不了。
+> The partner needs edit access in the Artifact, otherwise farm and money changes cannot be saved.
 
-## 2. 移动和看地图
+## 2. Moving and the map
 
-| 想做的事 | 怎么做 |
+| Goal | How |
 |---|---|
-| 走路 | 点一下地面，角色走过去 |
-| 看别处 | 手指拖动屏幕 |
-| 快速跳转 | 点右上角小地图，或在小地图上拖动；点 📍 回到自己 |
-| 进房子 / 进商店 | 点一下房子或商店，角色会走过去并自动进入 |
-| 调整画面大小 | 双指捏合，或 ⚙️ 设置里点「缩小 / 放大 / 还原」 |
+| Walk | Tap the ground and the character walks there |
+| Look around | Drag the screen |
+| Jump quickly | Tap or drag on the minimap (top right) |
+| Enter a house / shop | Tap it; the character walks over and goes in |
+| Change display size | Pinch with two fingers, or use "smaller / larger / reset" in ⚙️ settings |
 
-角色不会走进水里，沿着路和草地走就行。
+Characters never walk into water; just follow the paths and grass.
 
-## 3. 种田
+## 3. Farming
 
-![](img/map.jpg)
+1. Tap an empty plot and pick a crop from the menu (grayed-out ones need a higher level).
+2. A countdown appears on the plot. Tap a planted plot to **water** it (up to 2 times per plot, each cuts 25% of the remaining time, costs 3 coins).
+3. When ripe, tap to harvest and get coins and XP.
+4. Time keeps running while the game is closed; just harvest when you come back.
 
-1. 点空田地，旁边弹出作物菜单，选一种（灰色的是等级不够）。
-2. 田地上会显示倒计时。点已种下的田可以**浇水**（每块最多 2 次，每次缩短 25% 剩余时间，花 3 金币）。
-3. 成熟后点一下收获，得到金币和经验。
-4. 关掉游戏时间也会继续走，回来直接收。
-
-| 作物 | 解锁等级 | 作物 | 解锁等级 |
+| Crop | Unlock level | Crop | Unlock level |
 |---|---|---|---|
-| 🌾 稻米、🥕 胡萝卜 | 1 | 🍓 草莓 | 4 |
-| 🍅 番茄、🌻 向日葵 | 2 | 🫐 蓝莓、🥥 椰子 | 5 |
-| 🍌 香蕉、🌽 玉米 | 3 | 🎃 南瓜 / 🍉 西瓜 | 6 / 7 |
+| 🌾 Rice, 🥕 Carrot | 1 | 🍓 Strawberry | 4 |
+| 🍅 Tomato, 🌻 Sunflower | 2 | 🫐 Blueberry, 🥥 Coconut | 5 |
+| 🍌 Banana, 🌽 Corn | 3 | 🎃 Pumpkin / 🍉 Watermelon | 6 / 7 |
 
-## 4. 我们的家
+## 4. Our home
 
-点房子进屋。点左上角「🔨 装修」可以：
-- 点下方家具栏买家具，点地板放置，拖动调整位置，选中后可收回；
-- 换墙纸和地板颜色。
+Tap the house to go inside. Tap "🔨 Decorate" at the top left to:
+- buy furniture from the bar below, tap the floor to place it, drag to move, and select to put it away;
+- resize furniture with the ➖ / ➕ buttons;
+- change wallpaper and flooring.
 
-家里的布置两个人共用。想看更大或更小，用上面的画面大小。
+The decoration is shared by both of you.
 
-## 5. 商店和游乐园
+## 5. Shops and the park
 
 ![](img/shop.jpg)
 
-点商店进去，里面有几种东西：
-- **打工**：点「开始」，时间到了回来收款。
-- **消费**：花金币，有的会涨亲密值，有的是抽奖。
-- **小游戏**：分单人和双人。双人要点「邀请 TA」，TA 同意后才会开始。
+Each shop offers several things:
+- **Jobs**: tap "start" and come back to collect when the time is up.
+- **Spending**: use coins; some raise affection, some are lotteries.
+- **Mini-games**: solo and duo. For duo, tap "invite TA"; it starts once TA accepts.
 
-完整清单见 [游戏图鉴](GAMES.md)。
+See the [game catalog](GAMES.md) for the full list.
 
-### 小游戏通用规则
-- 开始前有 3 秒倒数，点右上角 ✕ 可以随时退出。
-- 成绩按分数给 1~3 颗星，星越多金币越多；破自己的最高分额外 +5 金币。
-- 你在玩什么、在哪里，TA 的屏幕上会显示，也会弹出「要不要一起？」。
+### Common mini-game rules
+- A 3-second countdown precedes each game; tap ✕ at the top right to quit any time.
+- Scores give 1–3 stars, more stars means more coins; beating your own record gives +5 coins.
+- What you are playing and where is shown on TA's screen, with an "want to join?" prompt.
+- Some arcade games are endless: no countdown, 3 lives, and difficulty keeps rising.
 
 <p>
 <img src="img/game-scratch.jpg" width="150"> <img src="img/game-bubble.jpg" width="150"> <img src="img/game-hop.jpg" width="150"> <img src="img/game-fishing.jpg" width="150">
 </p>
 
-## 6. 情侣互动
+## 6. Couple interactions
 
-点右上角 📱：
-- **抱抱 / 亲亲 / 摸摸头 / 一起跳舞**：发给 TA 后，TA 点「接受」才会开始；
-- **想你**：TA 的屏幕会出现提示；
-- **表情、情话**：头顶冒气泡。
+Tap 📱 at the top right:
+- **Hug / kiss / head pat / dance together**: sent to TA, who must tap "accept" before it starts;
+- **Miss you**: a notice appears on TA's screen;
+- **Emotes and sweet words**: speech bubbles above your head.
 
-TA 在做什么、在哪里、那边的天气，都能在 TA 头顶和顶部状态栏看到。
+What TA is doing, where they are and their weather are visible above their head and in the top status bar.
 
-## 7. 我们的手机
+## 7. Our phone
 
 ![](img/phone.jpg)
 
-| 应用 | 用途 |
+| App | Purpose |
 |---|---|
-| 📒 记账本 | 记现实里的开销和收入，分「共同 / 个人」，有月度统计、存钱目标、导出表格 |
-| 💌 信箱 | 写信，可以设成明天、一周后、一个月后才能拆开（时间胶囊） |
-| ❓ 每日一问 | 每天一个问题，两个人都答完才能互相看到 |
-| 📅 纪念日 | 「我们在一起第 N 天」和倒数日，里程碑进度条 |
-| 📸 相册 | 一起存照片，写一句话 |
-| 📖 每周回顾 | 这周两个人各做了什么、一起花了多少，完成「心动目标」领奖励 |
-| ✅ 心愿清单 | 一起想做的事，完成一件亲密值 +5 |
-| 💝 关心 TA | 一键发「记得喝水」「早点睡」等小提醒 |
-| 🏆 挑战 | 农场等级、每日任务、成就 |
-| 🌤️ 今日心情 | 告诉 TA 今天的状态 |
-| 💡 约会灵感 | 随机一个约会点子，做完领奖励 |
+| 📒 Ledger | Real-life income and expenses, "shared / personal", monthly stats, savings goals, export to a spreadsheet |
+| 💌 Mailbox | Write letters that open tomorrow, in a week or in a month (time capsule) |
+| ❓ Daily question | One question a day; you see each other's answers only after both answer |
+| 📅 Anniversaries | "Day N together", countdowns and other anniversaries (editable, colored cards), milestone progress bar |
+| 📖 Love journal | A calendar with a diary per day; generate a journal page from photos and entries and save it to your phone or the album |
+| 📸 Album | Store photos together with a caption |
+| 📖 Weekly recap | What each of you did this week, how much you spent together; complete the "heartbeat goal" for a reward |
+| ✅ Wish list | Things you want to do together; each one done gives +5 affection |
+| 💝 Care for TA | One tap to send small reminders like "drink water" or "sleep early" |
+| 🏆 Challenges | Farm level, daily quests, achievements |
+| 🌤️ Today's mood | Tell TA how you are today |
+| 💡 Date ideas | A random date idea; finish it for a reward |
 
 <p>
 <img src="img/anniversary.jpg" width="170"> <img src="img/weekly.jpg" width="170">
 </p>
 
-## 8. 金币和亲密值
+## 8. Coins and affection
 
-- **金币**两个人共用，来自收获、打工、小游戏、任务；花在种子、家具、商店。
-- **亲密值**只能靠一起做事积累：每日打卡、答题、写信、双人项目、互动、心愿。每 20 点升一级，称号从「初识」一路到「灵魂伴侣」。
+- **Coins** are shared by both of you; they come from harvests, jobs, mini-games and quests, and are spent on seeds, furniture and shops.
+- **Affection** only grows by doing things together: daily check-in, answering the question, letters, duo activities, interactions, wishes. Every 20 points is a level, with titles from "Acquaintances" up to "Soulmates".
 
-## 9. 每天可以做什么（5 分钟版）
+## 9. What to do each day (5-minute version)
 
-1. 打开领**登录奖励**，连续 7 天有大奖。
-2. 看一眼田，收获、重新种。
-3. 在 📱 里答每日一问、点一下今日心情。
-4. 玩 1~2 个小游戏，或者和 TA 约一个双人项目。
-5. 看看「挑战」里的每日任务，领金币。
+1. Open the game and claim the **login reward**; there is a big prize for a 7-day streak.
+2. Check the fields: harvest and replant.
+3. In 📱 answer the daily question and set today's mood.
+4. Play 1–2 mini-games, or arrange a duo activity with TA.
+5. Check the daily quests under "Challenges" and claim the coins.
+6. Say hi to the daily visitor on the map, and see which films are showing today.
 
-## 10. 常见问题
+## 10. FAQ
 
-**第二个人进不来 / 种田不保存？** 让房主在 Claude 的分享菜单里给 TA「可互动 / 可编辑」权限，并确认 TA 已登录 Claude。
+**The second person cannot join / farm changes are not saved?** Ask the host to give them edit access in the Artifact's share menu (or sign in with Google on the website), and make sure they are logged in.
 
-**账本、信件和相册安全吗？** 目前存在你们共用的数据库里，**没有端到端加密**。请不要记录敏感信息。加密版在 [路线图](ROADMAP.md) 里。
+**Are the ledger, letters and album safe?** They are stored in your shared database and are **not end-to-end encrypted**. Please do not record sensitive information. The encrypted version is in the [roadmap](ROADMAP.md).
 
-**为什么没有真实天气？** 天气是随机生成的，每个人各不相同，主要用来让画面更生动。
+**Why is there no real weather?** Weather is randomly generated and differs per person; it is mainly there to make the scenery livelier.
 
-**画面卡？** ⚙️ 设置里把画质切到「流畅省电」。
+**Laggy?** Switch the quality to "smooth / battery saver" in ⚙️ settings.
 
+## Mini-game tips
+- Every solo game shows a "how to play" card at the start (automatically for the first 2 times); afterwards tap **?** at the top right to pause and re-read the rules.
+- 🎹 Piano: pick a song first, then tap the matching key when a note reaches the white line to play the real melody.
+- ⛳ Mini golf: watch the power bar at the bottom and tap when the marker is in the green zone; the landing marker is shown live.
 
-## 小游戏上手
-- 每个单人游戏开局都会弹出「玩法说明」（前 2 次自动出现），之后点右上角 **?** 随时暂停并重看规则。
-- 🎹 钢琴演奏：开局先选歌，音符落到白线时点对应琴键，会弹出歌曲真正的旋律。
-- ⛳ 迷你高尔夫：看底部力度条，指针在绿色区域时点击；球的落点标记会实时显示。
-
-## 打工
-- 两个人可以同时各做一份不同的活，互不影响；倒计时每秒走动。
-- 做好后店铺屋顶会出现 ✅ 气泡（和作物成熟一样），回到那家店点「收款」。
-- 屏幕左上角的小标签会一直显示你和 TA 此刻在做什么。
+## Jobs
+- Both of you can each do a different job at the same time without affecting each other; the countdown ticks every second.
+- When finished, a ✅ bubble appears on the shop roof (like ripe crops); go back to that shop and tap "collect".
+- The small label at the top left always shows what you and TA are doing right now.

@@ -1,83 +1,87 @@
-# 游戏图鉴
+# Game catalog
 
-自动整理自 `index.html` 里的商店数据。每个游戏都有最高分和 1~3 颗星，破纪录有额外金币；你在玩什么、在哪里，TA 的屏幕上都看得到。
+Compiled from the shop data in `index.html`. (In-game names and text are Chinese; English glosses are given here.) Every game has a high score and 1–3 stars, beating your record earns bonus coins, and the partner's screen shows what you are playing and where.
 
-## 👤 单人小游戏（17 个）
-随时能玩，不用等 TA。
+## 👤 Solo mini-games
+Playable any time; no need to wait for your partner.
 
-| 地点 | 区域 | 游戏 | 玩法 |
+| Place | Area | Game | How it plays |
 |---|---|---|---|
-| ☕ 咖啡店 | 市集 | ☕ 咖啡拉花 | 圈与虚线重合时点击，拉出完美爱心 |
-| 💐 花店 | 市集 | 💐 记忆花束 | 记住花朵亮起的顺序 |
-| 🥐 面包店 | 市集 | 🥐 接面包 | 左右滑动，接住出炉的面包 |
-| 🍦 冰淇淋车 | 市集 | 🍦 冰淇淋叠叠乐 | 冰淇淋球左右摇摆，看准时机叠高 |
-| 🧸 抓娃娃机 | 游乐园 | 🧸 抓娃娃 | 瞄准放下爪子，抓到的娃娃换金币 |
-| 🎰 幸运转盘 | 游乐园 | 🎟️ 幸运刮刮乐 | 刮开 4 张卡，3 个相同图案中奖 |
-| 🎯 套圈摊 | 游乐园 | 🫧 泡泡连连 | 同色泡泡相连一起破，彩虹泡泡全屏炸 |
-| 🏕️ 露营地 | 西苑 | 🍡 烤棉花糖 | 金黄的时候点击 |
-| 🧺 野餐草坪 | 西苑 | 🪁 放风筝 | 点击拉高，收集星星躲小鸟 |
-| 🎻 音乐亭 | 西苑 | 🎹 钢琴演奏 | 选一首真歌（小星星、生日快乐、欢乐颂、铃儿响叮当、卡农、致爱丽丝），音符落到横线时点琴键，弹出真正的旋律 |
-| 🎠 小游乐场 | 西苑 | 🔨 打地鼠 | 金鼠 +5，别打炸弹 |
-| 🚣 湖边小屋 | 西苑 | 🎣 钓鱼大师 | 按住让绿条上升、松开下降，罩住游动的鱼 |
-| 🌸 花海 | 东苑 | 🃏 花卉配对 | 翻牌找出相同的花，金卡加时间 |
-| ⛳ 迷你高尔夫 | 东苑 | ⛳ 迷你高尔夫 | 力度条指针进入绿色区域时点击，球落点标记落在洞里就进；3 洞比杆数 |
-| 🏹 射箭场 | 东苑 | 🏹 射箭练习 | 6 支箭，射中靶心换金币 |
-| 🎠 旋转木马 | 东苑 | 🐶 小狗跑酷 | 点击跳跃，可二连跳，气球能飞 |
-| 🎈 热气球 | 东苑 | 🐻 云朵跳跳 | 拖动左右移动，踩云朵往上爬，小心小鸟 |
+| ☕ Cafe | Market | ☕ Latte art | Tap when the ring overlaps the dashed circle to pour a perfect heart |
+| 💐 Florist | Market | 💐 Memory bouquet | Remember the order in which the flowers light up |
+| 🥐 Bakery | Market | 🥐 Catch the bread | Swipe left and right to catch fresh bread |
+| 🍦 Ice-cream truck | Market | 🍦 Ice-cream stack | Scoops sway; time your tap to stack them high |
+| 🧸 Claw machine | Park | 🧸 Claw machine | Aim and drop the claw; prizes turn into coins |
+| 🎰 Lucky wheel | Park | 🎟️ Scratch cards | Scratch 4 cards; 3 matching symbols win |
+| 🎯 Ring toss | Park | 🫧 Bubble match | Connect same-colored bubbles to pop them; rainbow bubbles clear the screen |
+| 🏕️ Campsite | West | 🍡 Roast marshmallow | Tap when it is golden |
+| 🧺 Picnic lawn | West | 🪁 Kite flying | Tap to rise, collect stars, dodge birds |
+| 🎻 Music pavilion | West | 🎹 Piano | Pick a real song; tap the key when a note hits the line (endless: it loops and speeds up; empty taps are misses) |
+| 🎠 Small playground | West | 🔨 Whack-a-mole | Gold mole +5, avoid bombs |
+| 🚣 Lakeside cabin | West | 🎣 Fishing master | Hold to raise the green bar, release to lower it, keep it over the fish |
+| 🌸 Flower field | East | 🃏 Flower pairs | Flip cards to match flowers; gold cards add time |
+| ⛳ Mini golf | East | ⛳ Mini golf | Tap when the power marker is in the green zone; sink the ball in 3 holes |
+| 🏹 Archery range | East | 🏹 Archery practice | 6 arrows; bullseyes earn coins |
+| 🎠 Carousel | East | 🐶 Dog run | Tap to jump, double jump allowed, balloons let you fly |
+| 🎈 Hot-air balloon | East | 🐻 Cloud hop | Drag to move, bounce up the clouds, watch out for birds |
 
-## 👥 双人项目（19 个）
-点「邀请 TA」，TA 点同意后一起玩。其中「抢星星」「龙舟默契」「心有灵犀」「双人射箭」是真正比拼的小游戏，其余是一起欣赏的短动画。
+Also endless arcade games (whack-a-mole, catch, lantern, kite, marsh, piano): no countdown, 3 lives, and difficulty keeps rising.
 
-| 地点 | 区域 | 项目 | 说明 |
+## 👥 Duo activities
+Tap "invite TA"; once the partner accepts you play together. Draw-and-guess, werewolf, star race, dragon-boat rhythm, mind-reading quiz and duo archery are real contests; the rest are short shared animations.
+
+| Place | Area | Activity | Description |
 |---|---|---|---|
-| 🎬 电影院 | 游乐园 | 🎬 浪漫爱情片 | 一起看一场爱情电影 |
-| 🎬 电影院 | 游乐园 | 😂 搞笑喜剧片 | 笑到肚子疼 |
-| 🎬 电影院 | 游乐园 | 🚀 冒险大片 | 穿越星际的冒险 |
-| 🍽️ 约会餐厅 | 市集 | 🕯️ 烛光晚餐 | 一起享用浪漫晚餐 |
-| 🍽️ 约会餐厅 | 市集 | 💞 心有灵犀 | 猜猜 TA 会怎么选 |
-| 🎡 摩天轮 | 游乐园 | 🎡 摩天轮日落 | 从白天坐到星空 |
-| 🎆 烟花站 | 游乐园 | 🎆 一起看烟花 | 在山坡上看一场烟花 |
-| 📸 大头贴 | 游乐园 | 📸 拍立得合影 | 咔嚓，留下今天 |
-| 🏕️ 露营地 | 西苑 | 🔥 篝火夜话 | 烤棉花糖，聊聊心里话 |
-| 🧺 野餐草坪 | 西苑 | 🧺 草坪野餐 | 放风筝，晒太阳 |
-| 🎻 音乐亭 | 西苑 | 🎻 听音乐会 | 一起听一场演出 |
-| 🎠 小游乐场 | 西苑 | ⭐ 抢星星比赛 | 30 秒，看谁抢得多 |
-| 🚣 湖边小屋 | 西苑 | 🛶 龙舟默契 | 跟着鼓点一起划 |
-| 🌸 花海 | 东苑 | 🌸 花海合影 | 在花海里拍张合照 |
-| ♨️ 温泉 | 东苑 | ♨️ 双人温泉 | 泡着温泉看飘雪 |
-| 🔭 观星台 | 东苑 | 🔭 一起观星 | 连成一颗心的星座 |
-| 🏹 射箭场 | 东苑 | 🎯 双人射箭比拼 | 同时比赛，看谁分高 |
-| 🎠 旋转木马 | 东苑 | 🎠 旋转木马 | 一起转圈圈 |
-| 🎈 热气球 | 东苑 | 🎈 热气球观光 | 升空看全景 |
+| 🎬 Cinema | Park | 🎬 Romance | Watch a romantic film together |
+| 🎬 Cinema | Park | 😂 Comedy | Laugh until it hurts |
+| 🎬 Cinema | Park | 🚀 Adventure | An interstellar adventure |
+| 🎬 Cinema | Park | 🎞️ Daily films | Three extra films that rotate every day |
+| 🍽️ Date restaurant | Market | 🕯️ Candlelight dinner | Enjoy a romantic dinner |
+| 🍽️ Date restaurant | Market | 💞 Mind reading | Guess how TA will choose |
+| 🎡 Ferris wheel | Park | 🎡 Sunset ride | From daylight to starry sky |
+| 🎆 Fireworks | Park | 🎆 Watch fireworks | Fireworks seen from a hillside |
+| 📸 Photo booth | Park | 📸 Instant photo | Click, and keep today |
+| 🏕️ Campsite | West | 🔥 Campfire chat | Roast marshmallows and talk |
+| 🧺 Picnic lawn | West | 🧺 Lawn picnic | Fly a kite, soak up the sun |
+| 🎻 Music pavilion | West | 🎻 Concert | Listen to a show together |
+| 🎠 Small playground | West | ⭐ Star race | 45 seconds, who grabs more |
+| 🚣 Lakeside cabin | West | 🛶 Dragon boat | Paddle to the drumbeat together |
+| 🌸 Flower field | East | 🌸 Flower photo | Take a photo in the flowers |
+| ♨️ Hot spring | East | ♨️ Duo hot spring | Soak while snow drifts down |
+| 🔭 Observatory | East | 🔭 Stargazing | Connect stars into a heart |
+| 🏹 Archery range | East | 🎯 Duo archery | Compete at the same time |
+| 🎠 Carousel | East | 🎠 Carousel | Go round and round together |
+| 🎈 Hot-air balloon | East | 🎈 Balloon tour | Rise and see the whole view |
+| Park | Park | 🎠 Swing | Tap at the top of the swing to go higher; stay in rhythm to score |
+| Park | Park | 🪑 Bench sunset | A quiet little theatre |
+| Park | Park | 🎨 Shared drawing board | Draw together; tap ✓ to save the work to the album |
+| Park | Park | 🖍️ Draw and guess | Take turns drawing and guessing, 6 rounds |
+| Park | Park | 🐺 Werewolf | 6 players (2 wolves, 2 villagers, seer, doctor); bots fill empty seats; also a solo vs-bots table |
+| Restaurant | Market | 🍽️ Ordering | Each orders up to 5 dishes with their own coins; picking the same dish gives a bonus |
 
-## 🛎 打工赚钱
-点「开始」后可以离开去做别的事，时间到了回来「收款」。同一时间只能做一份。
+## 🛎 Part-time jobs
+After tapping "start" you can leave and do other things, then come back to collect. Only one job at a time.
 
-| 地点 | 区域 | 工作 | 说明 |
+| Place | Area | Job | Notes |
 |---|---|---|---|
-| ☕ 咖啡店 | 市集 | ☕ 美式咖啡 | 用时 20 秒，赚 20 金币 |
-| ☕ 咖啡店 | 市集 | 🥛 拿铁拉花 | 用时 45 秒，赚 50 金币 |
-| 💐 花店 | 市集 | 💐 包花束 | 用时 30 秒，赚 35 金币 |
-| 💐 花店 | 市集 | 🌷 插花摆摊 | 用时 60 秒，赚 80 金币 |
-| 🥐 面包店 | 市集 | 🥐 烤面包 | 用时 25 秒，赚 28 金币 |
-| 🥐 面包店 | 市集 | 🎂 做蛋糕 | 用时 60 秒，赚 75 金币 |
-| 🚣 湖边小屋 | 西苑 | 🎣 湖边钓鱼 | 用时 25 秒，赚 22 金币 |
+| ☕ Cafe | Market | ☕ Americano | 20 s, earns 20 coins |
+| ☕ Cafe | Market | 🥛 Latte art | 45 s, earns 50 coins |
+| 💐 Florist | Market | 💐 Wrap a bouquet | 30 s, earns 35 coins |
+| 💐 Florist | Market | 🌷 Flower stall | 60 s, earns 80 coins |
+| 🥐 Bakery | Market | 🥐 Bake bread | 25 s, earns 28 coins |
+| 🥐 Bakery | Market | 🎂 Bake a cake | 60 s, earns 75 coins |
+| 🚣 Lakeside cabin | West | 🎣 Lake fishing | 25 s, earns 22 coins |
 
-## 🛍 消费和抽奖
-| 地点 | 区域 | 项目 | 费用 |
+## 🛍 Spending and lottery
+| Place | Area | Item | Cost |
 |---|---|---|---|
-| 🎰 幸运转盘 | 游乐园 | 🎰 转一次 | 花 20 金币，抽奖 |
-| 🎯 套圈摊 | 游乐园 | 🎯 套圈 | 花 15 金币，抽奖 |
-| 🧋 魔法茶铺 | 市集 | 🍵 生长加速茶（5分钟） | 花 40 金币 |
-| 🎋 许愿树 | 东苑 | 🎋 挂一个心愿牌 | 花 5 金币，亲密值 +2 |
-| 🎋 许愿树 | 东苑 | 🎁 摇一摇许愿树 | 花 15 金币，抽奖 |
-| ⛳ 迷你高尔夫 | 东苑 | ⛳ 打一局 | 花 15 金币，抽奖 |
+| 🎰 Lucky wheel | Park | 🎰 One spin | 20 coins, lottery |
+| 🎯 Ring toss | Park | 🎯 Ring toss | 15 coins, lottery |
+| 🧋 Magic tea shop | Market | 🍵 Growth-boost tea (5 min) | 40 coins |
+| 🎋 Wishing tree | East | 🎋 Hang a wish card | 5 coins, affection +2 |
+| 🎋 Wishing tree | East | 🎁 Shake the tree | 15 coins, lottery |
+| ⛳ Mini golf | East | ⛳ Play a round | 15 coins, lottery |
 
-另外还有 🏮 **夜市摘灯笼**（在「夜市」店铺里，点进去选「夜市摘灯笼」）和 🎣 **河边钓鱼**（码头，点一下就钓）。
+Also: 🏮 **night-market lantern picking** (inside the night market shop) and 🎣 **river fishing** (at the pier, one tap).
 
-
-## 新增双人项目（v32）
-- 🍽️ **点菜用餐**（约会餐厅）：两人各点最多 5 道菜，都确认后上菜，点菜花的是自己的金币。点到同一道菜有默契加成。
-- 🎠 **一起荡秋千**（公园）：秋千荡到最高点时点一下就能荡高，两个人的节奏对上就算「同步」，同步越久分越高。
-- 🪑 **长椅看夕阳**（公园）：安静的小剧场。
-- 🎨 **共同画板**（公园）：自由度最高的双人玩法，两人同时画，点右下角 ✓ 完成后作品存进相册。
+A **daily visitor** appears on the map and changes every 3 hours; tap it for a few coins.

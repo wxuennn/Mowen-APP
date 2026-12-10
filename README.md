@@ -1,10 +1,9 @@
 # 茉温 Mowen
 
-> 🌐 在线游玩：https://wxuennn.github.io/Mowen-APP/ （用 Google 账号登录，小家会自动保存）
+> 🌐 Play online: https://wxuennn.github.io/Mowen-APP/ (sign in with Google; your little home is saved automatically)
 
-
-给情侣的手机端经营小游戏：一起种田、装修小家、逛游乐园、玩 37 个小游戏、记账、写信、存照片。
-水彩风格，竖屏手机，两个人各用一部手机实时同步。
+A mobile-first management game for couples: farm together, decorate your home, stroll through the amusement park, play 39 mini-games, keep a shared ledger, write letters and store photos.
+Watercolor style, portrait phone layout, and two people on two phones stay in sync in real time. (The in-game text is Chinese.)
 
 <p>
 <img src="docs/img/map.jpg" width="190"> <img src="docs/img/anniversary.jpg" width="190"> <img src="docs/img/home.jpg" width="190">
@@ -13,44 +12,45 @@
 <img src="docs/img/game-scratch.jpg" width="140"> <img src="docs/img/game-bubble.jpg" width="140"> <img src="docs/img/game-hop.jpg" width="140"> <img src="docs/img/game-fishing.jpg" width="140"> <img src="docs/img/weekly.jpg" width="140">
 </p>
 
-线上版本：<https://claude.ai/artifact/24Y9dPvfcNG3rCyKsyxQeY>（需登录 Claude）
+Artifact version: <https://claude.ai/artifact/24Y9dPvfcNG3rCyKsyxQeY> (requires a Claude login)
 
-## 文档
+## Docs
 
-| 文档 | 内容 |
+| Doc | Contents |
 |---|---|
-| [玩法指南](docs/HOW-TO-PLAY.md) | 怎么开始、怎么种田、怎么和 TA 一起玩 |
-| [游戏图鉴](docs/GAMES.md) | 全部小游戏、打工和商店清单 |
-| [开发指南](docs/DEVELOPMENT.md) | 代码结构、数据模型、怎么加游戏、提交规范 |
-| [路线图](docs/ROADMAP.md) | 正式版计划（端到端加密、独立托管） |
-| [更新记录](CHANGELOG.md) | 每个版本改了什么 |
+| [How to play](docs/HOW-TO-PLAY.md) | Getting started, farming, playing together |
+| [Game catalog](docs/GAMES.md) | All mini-games, jobs and shops |
+| [Development guide](docs/DEVELOPMENT.md) | Code layout, data model, adding a game, commit conventions |
+| [Roadmap](docs/ROADMAP.md) | Production plan (end-to-end encryption, dedicated hosting) |
+| [Changelog](CHANGELOG.md) | What changed in each version |
 
-## 功能一览
+## Features
 
-- 🌱 **种田**：11 种作物，浇水、升级解锁、离线也继续生长
-- 🏠 **小家**：现代简约暖木风，家具摆放，墙纸地板
-- 🎡 **游乐园和商店**：27 家店，打工赚钱、消费、抽奖
-- 🎮 **37 个小游戏**：单人 + 双人，最高分、星级、对方实时可见
-- 💞 **情侣互动**：抱抱亲亲（需对方同意）、想你、表情、对方位置和状态
-- 📱 **我们的手机**：记账本、信箱（时间胶囊）、每日一问、纪念日倒数、相册、每周回顾、心愿清单
-- 🐾 **宠物**、**天空和天气**、**小地图**、**画面大小可调**
+- 🌱 **Farming**: 11 crops, watering, level unlocks, growth continues offline
+- 🏠 **Home**: modern warm-wood style, furniture placement, wallpaper and flooring
+- 🎡 **Park and shops**: 27 shops, part-time jobs, spending, lottery
+- 🎮 **39 mini-games**: solo and duo, high scores, star ratings, partner visible in real time
+- 💞 **Couple interactions**: hugs and kisses (partner must accept), "miss you", emotes, partner location and status
+- 📱 **Our phone**: ledger, mailbox (time capsule), daily question, anniversaries, album, weekly recap, wish list, love journal
+- 🐾 **Pets**, **sky and weather**, **minimap**, **adjustable display size**
 
-## 本地测试
+## Local testing
 
 ```bash
 npm i playwright && npx playwright install chromium
 node tests/smoke-games.js
 ```
 
-详见 [开发指南](docs/DEVELOPMENT.md)。
+See the [development guide](docs/DEVELOPMENT.md) for details.
 
-## 提交规范
+## Commit conventions
 
-提交信息用英文，格式 `type(scope): summary`，例如 `fix(games): prevent HUD pills from overlapping`。每次更新同时更新 [CHANGELOG](CHANGELOG.md)。
+Everything in this repository (commit messages, code comments, docs, changelog) is written in English. Commit format: `type(scope): summary`, e.g. `fix(games): prevent HUD pills from overlapping`. Update the [changelog](CHANGELOG.md) with every release.
 
-## 已知限制
+## Known limitations
 
-账本、信件、相册暂未端到端加密；天气为随机生成。
+The ledger, letters and album are not end-to-end encrypted yet; weather is randomly generated.
 
-## 发布新版本时
-每次更新请同时把 `index.html` 里的 `APPV` 和 `version.json` 的 `v` 改成同一个更大的数字。还没更新的用户会看到「有新版本，请更新」的提醒。
+## Releasing a new version
+
+With every release, bump both `APPV` in `index.html` and `v` in `version.json` to the same, larger number. Users who have not updated yet will see an "update available" banner.

@@ -1,5 +1,5 @@
-# 路线
+# Roadmap
 
-正式版计划：Supabase + Cloudflare Pages + Capacitor，libsodium 端到端加密，PWA，服务端校验游戏结算，符合 PDPA。
-免费额度：Supabase 免费版 2 个项目、500MB 数据库、5GB 流量（闲置会暂停、无备份）。
-目标市场：马来西亚，中文，免费。
+Production plan: Supabase + Cloudflare Pages + Capacitor, libsodium end-to-end encryption, PWA, server-side validation of game results, PDPA compliance.
+Free tier: Supabase free plan gives 2 projects, 500 MB database and 5 GB bandwidth (pauses when idle, no backups).
+Target market: Malaysia, Chinese language, free.
