@@ -2,6 +2,7 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><title>茉温</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <style>
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,[style*="user-select:text"],.chb{-webkit-user-select:text;user-select:text}canvas,button,img{-webkit-touch-callout:none}
 :root{--card:rgba(255,248,240,.82);--ink:#6b3f3a;--sub:#a67f77;--acc:#c98a52;color-scheme:light;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:rgba(60,40,56,.86);--ink:#ffe6dc;--sub:#d8b3a8;color-scheme:dark}}
 :root[data-theme="dark"]{--card:rgba(60,40,56,.86);--ink:#ffe6dc;--sub:#d8b3a8;color-scheme:dark}
@@ -1092,4 +1093,4 @@ try{var u=await claude.use("user");db=await claude.use("db");roomL=await claude.
 if(db&&uid){try{var ps=await db.collection("data/users/"+uid).doc("me").get();if(ps.exists){var pd=JSON.parse(JSON.stringify(ps.data()));if(pd&&pd.lk&&pd.code)sv={lk:pd.lk,code:pd.code}}}catch(e){}}
 if(!db)setTimeout(function(){toast("需要联网并登录账号才能存档")},1200);updTint();
 if(sv&&sv.lk){LK=sv.lk;if(db&&sv.code)enter(sv.code);else if(db)bind()}else creator()})();
-</script></body></html>
+</script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});</script></body></html>
