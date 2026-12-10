@@ -1,4 +1,9 @@
 <script>
+/* Error log: keeps the last 20 errors so a problem report can be copied from settings */
+window.ERL=[];window.logErr=function(w,e){try{var m=(e&&(e.stack||e.message))||String(e);ERL.push(new Date().toISOString()+" ["+w+"] "+String(m).slice(0,400));if(ERL.length>20)ERL.shift();localStorage.setItem("kgerr",JSON.stringify(ERL))}catch(x){}};
+try{ERL=JSON.parse(localStorage.getItem("kgerr")||"[]")}catch(x){}
+window.addEventListener("error",function(ev){logErr("error",ev.error||ev.message)});
+window.addEventListener("unhandledrejection",function(ev){logErr("promise",ev.reason)});
 /* 茉温 Firebase adapter — only active outside the Claude runtime (e.g. GitHub Pages).
    Provides the same claude.use("user"|"db"|"room"|"downloads") API on top of Firebase. */
 (function(){

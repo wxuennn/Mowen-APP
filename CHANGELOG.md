@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v62
+
+- Moved the cinema away from the neighbouring stalls (and the plaza fountain down) so the amusement plaza is less crowded.
+- Added an in-game error log (last 20 errors kept on the device) and a "copy problem report" button in settings.
+- Added a time-travel test (`tests/flow-timetravel.js`) that boots the game under 12 dates/hours across all seasons; it runs in CI.
+
 ## v61
 - Hotfix: in some 2-hour windows the sky-event and daily-visitor calculations produced a negative list index, which threw an error on every frame and froze the whole game. Fixed (unsigned shifts), and the render loop now survives an exception in any single feature
 - Visitor rewards could also come out negative or with missing text in those windows; fixed

@@ -21,6 +21,7 @@ jobs:
           node tests/flow-logic.js
           node tests/flow-duo.js
           node tests/flow-daily.js
+          node tests/flow-timetravel.js
       - name: Smoke test every mini-game
         run: node tests/smoke-games.js
 
