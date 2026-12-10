@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v56
+- Daily variety, identical for both partners (derived from the date and room code): one shop has a daily deal (50–80% price), one crop is the lucky crop (harvest pays x2, marked in the crop menu), and the restaurant has a starred special dish at 60% price
+- Random sky events (roughly every third 2-hour window): shooting star at night, rainbow or travelling caravan by day; walk up and tap it for affection and/or coins
+- Seasonal decoration and greetings: Christmas (snowfall, trees, gifts), Lunar New Year, Valentine's Day, Merdeka and Halloween; a short "today" summary shows once a day
+- Added firestore.rules and database.rules.json to the repository
+
 ## v55
 - Longer game timers: swing 40→60 s; pet fetch, star race and dragon boat 30→45 s (star race spawns more stars); bubble match 30→50 s; flower pairs 80→110 s; draw-and-guess 60→80 s per round; werewolf night/vote 18→30 s and a longer discussion phase
 - Translated all repository docs and code comments to English

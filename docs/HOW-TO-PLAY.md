@@ -114,6 +114,7 @@ What TA is doing, where they are and their weather are visible above their head 
 4. Play 1–2 mini-games, or arrange a duo activity with TA.
 5. Check the daily quests under "Challenges" and claim the coins.
 6. Say hi to the daily visitor on the map, and see which films are showing today.
+7. Check today's summary: the shop with a daily deal, the lucky crop (x2 harvest) and the restaurant special; look out for sky events (shooting star, rainbow, caravan).
 
 ## 10. FAQ
 
