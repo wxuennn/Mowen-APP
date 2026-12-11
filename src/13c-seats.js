@@ -31,8 +31,3 @@ else{g.strokeStyle="rgba(180,205,240,.5)";g.lineWidth=1;for(i=0;i<5;i++){var rx=
 else{var y0=s.y-104;for(i=0;i<8;i++){g.fillStyle=i%2?c2:c1;g.beginPath();g.moveTo(s.x-64+i*16,y0);g.lineTo(s.x-48+i*16,y0);g.lineTo(s.x-48+i*16,y0+8);g.arc(s.x-56+i*16,y0+8,8,0,Math.PI);g.lineTo(s.x-64+i*16,y0);g.fill()}
 g.fillStyle=c1;g.beginPath();g.moveTo(s.x-70,y0);g.lineTo(s.x,y0-22);g.lineTo(s.x+70,y0);g.closePath();g.fill();g.fillStyle=c2;g.beginPath();g.moveTo(s.x-24,y0-8);g.lineTo(s.x,y0-22);g.lineTo(s.x+24,y0-8);g.closePath();g.fill()}
 g.restore()}
-/* ---- watch the sunset from the bench ---- */
-var SUNB=null;
-function sunsetStart(){if(!(P.sit&&P.sit.k=="bench"))return;if(typeof bsunInit=="function")bsunInit();gmStart("bench",false,1+(hash(iso())%99999))}
-(function(){var b=document.createElement("button");b.id="sunb";b.textContent="🌇 看日落";b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:30;display:none;border:0;border-radius:20px;padding:9px 18px;font:700 14px sans-serif;color:#fff;background:linear-gradient(135deg,#ff9a6a,#e8678a);box-shadow:0 4px 14px rgba(160,60,70,.35)";b.onclick=function(){sunsetStart()};document.body.appendChild(b);SUNB=b;
-setInterval(function(){var on=sc=="w"&&P.sit&&P.sit.k=="bench"&&ovMode!="game"&&$("ov").style.display!="flex"&&$("gm").style.display!="block";b.style.display=on?"block":"none";if(on){var tg=partner&&partner.sit&&partner.sit.indexOf(P.sit.id+":")==0;b.textContent=tg?"🌇 一起看日落":"🌇 看日落"}},300)})();
