@@ -31,7 +31,7 @@ var rv=c.createLinearGradient(0,1215,0,1700);rv.addColorStop(0,"#a7e6e2");rv.add
 c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=3;c.beginPath();for(i=X0;i<=WW;i+=20){var yy=1222+Math.sin(i/38)*6;i==X0?c.moveTo(i,yy):c.lineTo(i,yy)}c.stroke();
 blob(c,1250,1530,84,26,"#f3dba5");blob(c,1250,1524,66,18,"#ecd596");blob(c,1190,1536,9,5,"#a89a8a");
 function pond(cx,cy,rx,ry){blob(c,cx,cy,rx+9,ry+7,"#ecdcae");var g2=c.createRadialGradient(cx,cy,5,cx,cy,rx);g2.addColorStop(0,"#9be3e8");g2.addColorStop(1,"#5fb4cf");c.fillStyle=g2;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,7);c.fill();for(var q=0;q<5;q++){var px=cx+(rnd()-.5)*rx*1.3,py=cy+(rnd()-.5)*ry*1.2;blob(c,px,py,9,5,"#6fbf6a");if(q%2)flower(c,px,py-2,"#ffb3c7",3)}}
-pond(70,150,56,34);pond(330,1130,100,50);pond(-330,1146,150,40);pond(2900,1040,260,76);
+
 // Flowers, shrubs, hedges (drawn first; roads cover them)
 for(i=0;i<110;i++){var fx=X0+rnd()*(WW-X0),fy=110+rnd()*1060;if(fx>715&&fx<1460&&fy<620)continue;if(fx>-705&&fx<-55&&fy>140&&fy<1100)continue;if(fx>1515&&fx<2365&&fy>140&&fy<1050)continue;if(fx>2435&&fx<3385&&fy>140&&fy<870)continue;if(fx>820&&fx<1460&&fy>690&&fy<1160)continue;flower(c,fx,fy,["#ff7a8a","#ffb3c7","#ffd36e","#fff","#c79bff"][i%5],4+rnd()*2)}
 [[80,520],[620,500],[210,1080],[640,1110],[100,800],[560,1130]].forEach(function(p){blob(c,p[0],p[1]+14,38,10,"rgba(0,0,0,.07)");blob(c,p[0],p[1],34,28,"#6fbf6a");blob(c,p[0]-14,p[1]-10,22,18,"#86d078");flower(c,p[0]+10,p[1]-6,"#ff6f8f",6);flower(c,p[0]-12,p[1]+4,"#ff9db4",5)});
@@ -62,9 +62,9 @@ c.fillStyle="#d5a977";c.beginPath();c.roundRect(334,402,52,10,4);c.fill();c.begi
 c.fillStyle="#7a5a42";c.beginPath();c.roundRect(236,366,34,22,4);c.fill();blob(c,253,362,16,14,"#6fbf6a");blob(c,246,356,8,8,"#86d078");
 c.fillStyle="#6b4a3a";c.font="bold 15px sans-serif";c.textAlign="center";c.fillText("我们的家",360,124);c.restore();
 
-(window.LAMPS=[[700,610],[800,610],[560,590],[345,505],[790,860],[1000,860],[1200,860],[790,1060],[1000,1060],[1200,1060],[725,900],[775,1100],[880,330],[1080,330],[1280,330],[880,570],[1080,570],[1280,570],[1700,330],[1880,330],[2060,330],[2240,330],[1700,570],[1880,570],[2060,570],[2240,570],[1700,810],[1880,810],[2060,810],[2240,810],[-570,330],[-370,330],[-170,330],[-570,570],[-370,570],[-170,570],[-570,810],[-370,1040],[-570,1040],[-170,1040],[-370,810],[-170,810],[-100,570],[2580,330],[2760,330],[2940,330],[3120,330],[2580,570],[2760,570],[2940,570],[3120,570]]).forEach(function(p){rr(c,p[0]-2,p[1]-34,4,36,1,"#6b5a4a");blob(c,p[0],p[1]-38,6,6,"#fff3c0")});
-blob(c,750,648,64,34,"#e6d6ae");blob(c,750,646,52,27,"#a7e3ee");blob(c,750,640,8,8,"#d8c79a");
-blob(c,1370,966,60,30,"#e6d6ae");blob(c,1370,964,48,24,"#a7e3ee");blob(c,1370,958,8,8,"#d8c79a");
+(window.LAMPS=SH.map(function(h){return[h.x+66,h.y+52]}).concat([[345,505]])).forEach(function(p){rr(c,p[0]-2,p[1]-34,4,36,1,"#6b5a4a");blob(c,p[0],p[1]-38,6,6,"#fff3c0")});
+
+
 
 rr(c,725,1190,50,372,4,"#b98355");c.strokeStyle="#8a5a3a";c.lineWidth=2;for(i=0;i<37;i++){c.beginPath();c.moveTo(725,1200+i*10);c.lineTo(775,1200+i*10);c.stroke()}for(i=0;i<12;i++){rr(c,719,1210+i*30,6,10,2,"#6b4a32");rr(c,775,1210+i*30,6,10,2,"#6b4a32")}rr(c,705,1540,90,36,6,"#c99a68");
 })();

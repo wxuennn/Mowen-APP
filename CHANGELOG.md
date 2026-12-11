@@ -2,6 +2,17 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v112
+- Night: dimmer street lamps; fence string lights now a single soft warm white.
+
+## v111
+- Seats: tap a bench or swing to walk over and sit (no page change); two people fit, hearts float up when sitting together. Random fountains and ponds replaced by seating; Boat House gets its own lake.
+- Walk targets in the sky or sea now stop at the edge instead of walking forever.
+- Interaction panel rebuilt in the shared popup style with more emotes and animated emoji bursts on the map.
+- Night: one dimmer lamp per shop, two thirds of the shops glow warmly.
+- Eleven shop facades redesigned (bookshop, nail salon, boutique, jeweller, chocolate, toys, gifts, desserts, pet shop).
+- HUD: level, coins and closeness share the first row.
+
 ## v110
 - New Daily button next to Settings: login streak and daily tasks in one place (badge shows what is claimable).
 - Daily login and daily task rewards are claimed through a server-side transaction, so one account on two devices cannot collect them twice.
