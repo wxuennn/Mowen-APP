@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v98
+- Cinema nudged a little further left.
+
 ## v97
 - Night is clearer: lighter night tint, smaller and softer shop glow and fireflies.
 - The problem report clears itself on a new version and drops entries older than a day.
