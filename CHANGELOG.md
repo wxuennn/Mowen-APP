@@ -5,6 +5,8 @@
 ## v114
 - Android flicker (the real cause): the pre-rendered town was one ~4800x2300 px canvas, far larger than a phone GPU texture, so Chrome re-uploaded it every frame. It is now sliced into 1024 px tiles and only the tiles on screen are drawn; backdrop blur is also disabled on Android.
 - Shop buildings are solid: the character slides along them, and tap-to-walk finds a route around buildings (grid A*) instead of walking through them or giving up.
+- Horizon redesign: soft layered hills that fade into the sky, a ground edge that fades in instead of a hard line and a gentler haze band (also fixes the odd dark half-ellipses at night).
+- Area names shown for pet whereabouts now come from the real districts (打工街, 单人游戏区, 双人游戏区, 约会区, 购物街) instead of old hard-coded names.
 
 ## v113
 - Sitting together on a bench or swing slowly raises closeness (+1 every ~100 s each, no daily cap).
