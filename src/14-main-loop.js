@@ -3,7 +3,7 @@ var ptile=document.createElement("canvas");ptile.width=ptile.height=180;(functio
 var PAPER=null,PE=null;try{PAPER=g.createPattern(ptile,"repeat");PE=document.createElement("div");PE.id="paper";PE.style.cssText="position:fixed;inset:0;pointer-events:none;mix-blend-mode:multiply;background:url("+ptile.toDataURL()+") repeat";var cvE=document.getElementById("cv");cvE.parentNode.insertBefore(PE,cvE.nextSibling)}catch(e){}
 var ZM=1;try{ZM=Math.max(.6,Math.min(1.8,+localStorage.getItem("kgz")||1))}catch(e){}
 function baseZ(){if(sc=="h"){var av=H-(edit?270:W<700?170:90);return Math.max(.4,Math.min(1.5,Math.min(W/RW*.98,av/RH)))}return Math.max(.45,Math.min(.85,Math.min(W,H)/820))}
-function resize(){W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;Z=Math.max(.3,Math.min(1.6,baseZ()*ZM));if(sc=="w")Z=Math.max(Z,W/WX,H/WY)}
+function resize(){if(W==innerWidth&&H==innerHeight&&cv.width==innerWidth*dpr)return;W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;Z=Math.max(.3,Math.min(1.6,baseZ()*ZM));if(sc=="w")Z=Math.max(Z,W/WX,H/WY)}
 function setZoom(v){ZM=Math.max(.6,Math.min(1.8,Math.round(v*100)/100));try{localStorage.setItem("kgz",ZM)}catch(e){}resize()}addEventListener("resize",resize);resize();
 var last=performance.now(),sent=0,sentm=0,parts=[];for(var pi=0;pi<28;pi++)parts.push({x:Math.random(),y:Math.random(),s:Math.random()*.5+.2,r:Math.random()*5+2});
 function near(a,b,d){return Math.hypot(a.x-b.x,a.y-b.y)<d}

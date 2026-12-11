@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v85
+- Either partner can collect a finished shop job (guarded by a transaction so it is paid only once).
+- Dark mode no longer changes the design: the app always uses the light look and opts out of forced dark.
+- Android home-screen launch: resize handler ignores no-op events to stop canvas clear/flicker.
+
 ## v84
 - Three new adventure games, each solo and duo: boat dash (boat shop), lost-pet search (pet salon), gift sokoban with 3 levels (gift shop).
 
