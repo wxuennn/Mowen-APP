@@ -12,7 +12,7 @@ adopt("dog","B2");ck("second pet costs 100 and roams",S.pets.length==2&&S.coins=
 adopt("pan","C3");ck("third pet costs 200",S.coins==700&&S.pets.length==3);
 S.coins=0;adopt("pig","D4");ck("cannot adopt without coins",S.pets.length==3);S.coins=1000;
 petAct("sel:2");petAct("call:2");ck("summon swaps the follower",S.pet.n=="C3"&&S.pa==2&&S.pets[0].md=="r"&&S.pets.filter(function(x){return x==S.pet}).length==1);
-petAct("sel:0");S.pets[0].fed=Date.now()-17*36e5;var c0=S.coins;petAct("feed:1");ck("species food costs 14",S.coins==c0-14&&hunger(S.pets[0])>.5);
+petAct("sel:0");S.pets[0].fed=Date.now()-17*36e5;var c0=S.coins;S.pfs={};petAct("feed:1");ck("feeding without stock does nothing",S.coins==c0&&hunger(S.pets[0])<.5);S.pfs={"cat1":2};petAct("feed:1");ck("feeding uses one food from stock",S.pfs.cat1==1&&hunger(S.pets[0])>.5);
 for(var i=0;i<90;i++)petsTick(.1);var w=PW[S.pets[0].id];ck("roaming pet has a position",w&&w.x==w.x&&w.y==w.y);
 ck("every species has 3 foods",Object.keys(PTY).every(function(k){return PF2[k]&&PF2[k].length==3}));
 var sv={};S.pets.forEach(function(q){sv[q.id]=1});ck("pets have unique ids",Object.keys(sv).length==3);

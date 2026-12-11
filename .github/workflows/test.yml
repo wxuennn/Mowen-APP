@@ -24,6 +24,7 @@ jobs:
           node tests/flow-timetravel.js
           node tests/flow-orders.js
           node tests/flow-layout.js
+          node tests/flow-bag.js
           node tests/flow-migrate.js
           node tests/flow-pets.js
       - name: Smoke test every mini-game

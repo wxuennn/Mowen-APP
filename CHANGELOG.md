@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v71
+
+- New bag (🎒 in the dock): coins, closeness, every pet with hunger and food stock, warehouse goods and orders, plus quick buttons that walk your character to the pet shop, the dock, the farm, home, the restaurant, the cinema and the work street. A red "!" shows on the bag when a hungry pet has no food.
+- Pet food is now bought first and fed from stock (the pet panel shows the stock and has a "go buy" button that walks to the shop). Existing pets get 3 starter foods once.
+- The map grows east with a shopping street: pet supply shop (food), pet salon, aquarium, karaoke, bowling, bookshop, hair and nail salon, jewellery shop, chocolate workshop and toy shop, all with their own art and animation, plus a big lake park below.
+- Walking buttons: shops open when you arrive, from any screen (even from inside the house).
+
 ## v70
 
 - Room codes are now 8 characters. Existing rooms are upgraded automatically and nobody has to leave or start over: the first member to open the new version copies the room (main data, chat, album, journal, ledger, letters, Q&A) into a fresh random 8-character room and marks the old room with the new code. The partner follows by itself the next time they open the game. The nickname and encryption key move with the room. Joining with an old code that was already upgraded lands in the new room.

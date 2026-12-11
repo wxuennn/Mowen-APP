@@ -4,7 +4,7 @@
    duo    : two-player game houses
    date   : romantic places and eating out
    Positions of all shops are set here; items are laid out in 34c-district-items.js */
-var ZONES={work:{n:"打工街",e:"🛠️",t:"打工赚钱 · 做出的货可以卖给货船"},solo:{n:"单人游戏区",e:"🕹️",t:"一个人玩 · 只加亲密值不赚钱"},duo:{n:"双人游戏区",e:"👥",t:"两个人一起玩"},date:{n:"约会区",e:"💞",t:"约会和吃饭 · 花钱换亲密值"},util:{n:"小镇",e:"🏡",t:""}};
+var ZONES={work:{n:"打工街",e:"🛠️",t:"打工赚钱 · 做出的货可以卖给货船"},solo:{n:"单人游戏区",e:"🕹️",t:"一个人玩 · 只加亲密值不赚钱"},duo:{n:"双人游戏区",e:"👥",t:"两个人一起玩"},date:{n:"约会区",e:"💞",t:"约会和吃饭 · 花钱换亲密值"},shop:{n:"购物街",e:"🛍️",t:"买东西 · 约会项目"},util:{n:"小镇",e:"🏡",t:""}};
 (function(){
 var NEW=[
 {id:"bento",n:"便当店",e:"🍱",c:"#e8a24a",d:"打工赚钱：做便当、饭团"},
@@ -21,12 +21,22 @@ var NEW=[
 {id:"dessert",n:"甜品店",e:"🍰",c:"#f2a0c0",d:"一起吃甜点 · 约会"},
 {id:"gift",n:"礼品屋",e:"🎁",c:"#a98ae0",d:"挑一份礼物送给 TA"},
 {id:"wish",n:"许愿井",e:"⛲",c:"#6fb8d8",d:"投币许愿 · 放许愿灯"},
-{id:"balloon",n:"气球小摊",e:"🎈",c:"#ff8fb1",d:"买气球 · 吃爆米花"}];
+{id:"balloon",n:"气球小摊",e:"🎈",c:"#ff8fb1",d:"买气球 · 吃爆米花"},
+{id:"petshop",n:"宠物用品店",e:"🐾",c:"#5fb8b0",d:"买宠物粮食 · 库存会记在背包里"},
+{id:"petsalon",n:"宠物美容院",e:"🛁",c:"#7fb8e8",d:"给宠物洗澡、拍写真"},
+{id:"aquarium",n:"水族馆",e:"🐠",c:"#3a7ab8",d:"一起看海底世界 · 约会"},
+{id:"ktv",n:"唱歌屋",e:"🎤",c:"#d9509a",d:"一起唱歌 · 约会"},
+{id:"bowling",n:"保龄球馆",e:"🎳",c:"#e0604a",d:"一起打保龄球 · 约会"},
+{id:"bookshop",n:"书店",e:"📚",c:"#7a9a5a",d:"一起读一本书 · 约会"},
+{id:"salon",n:"造型屋",e:"💇",c:"#f08aa8",d:"一起做造型、美甲"},
+{id:"jewel",n:"珠宝店",e:"💍",c:"#3a4a8a",d:"挑一件定情信物"},
+{id:"choco",n:"巧克力工坊",e:"🍫",c:"#8a5a3a",d:"手工巧克力 · 约会"},
+{id:"toy",n:"玩具店",e:"🧩",c:"#f0b840",d:"积木、玩偶 · 一起玩"}];
 NEW.forEach(function(h){h.x=0;h.y=0;h.it=[];SH.push(h);SHM[h.id]=h});
 var P={ /* work: west block, 3 columns x 3 rows */
 cafe:[-570,235],flower:[-370,235],bakery:[-170,235],ice:[-570,468],tea:[-370,468],bento:[-170,468],boba:[-570,706],noodle:[-370,706],boat:[-170,706],
 /* date: top street + plaza */
-dessert:[855,468],gift:[1125,468],wish:[1395,468],balloon:[1180,760],flowers:[800,235],spa:[940,235],star:[1080,235],tree:[1220,235],park:[1360,235],resto:[990,468],night:[1260,468],
+petshop:[2570,235],petsalon:[2730,235],aquarium:[2890,235],ktv:[3050,235],bowling:[3210,235],bookshop:[2570,468],salon:[2730,468],jewel:[2890,468],choco:[3050,468],toy:[3210,468],dessert:[855,468],gift:[1125,468],wish:[1395,468],balloon:[1180,760],flowers:[800,235],spa:[940,235],star:[1080,235],tree:[1220,235],park:[1360,235],resto:[990,468],night:[1260,468],
 carou:[880,760],hotair:[1030,760],cinema:[1330,760],ferris:[880,960],photo:[1030,960],fw:[1180,960],
 /* solo games: east block, upper half */
 claw:[1620,235],wheel:[1790,235],ring:[1960,235],play:[2130,235],golf:[2300,235],arch:[1620,468],piano:[1790,468],kite:[1960,468],marsh:[2130,468],
@@ -35,7 +45,7 @@ draw:[1620,706],wolf:[1790,706],race:[1960,706],duelarch:[2130,706],dragon:[2300
 var Z={cafe:"work",flower:"work",bakery:"work",ice:"work",tea:"work",bento:"work",boba:"work",noodle:"work",boat:"work",
 claw:"solo",wheel:"solo",ring:"solo",play:"solo",golf:"solo",arch:"solo",piano:"solo",kite:"solo",marsh:"solo",
 draw:"duo",wolf:"duo",race:"duo",duelarch:"duo",dragon:"duo",camp:"duo",picnic:"duo",stage:"duo",
-dessert:"date",gift:"date",wish:"date",balloon:"date",flowers:"date",spa:"date",star:"date",tree:"date",resto:"date",night:"date",park:"date",carou:"date",hotair:"date",cinema:"date",ferris:"date",photo:"date",fw:"date",pet:"util"};
+petshop:"shop",petsalon:"shop",aquarium:"shop",ktv:"shop",bowling:"shop",bookshop:"shop",salon:"shop",jewel:"shop",choco:"shop",toy:"shop",dessert:"date",gift:"date",wish:"date",balloon:"date",flowers:"date",spa:"date",star:"date",tree:"date",resto:"date",night:"date",park:"date",carou:"date",hotair:"date",cinema:"date",ferris:"date",photo:"date",fw:"date",pet:"util"};
 SH.forEach(function(h){if(P[h.id]){h.x=P[h.id][0];h.y=P[h.id][1]}h.z=Z[h.id]||"util"});
 /* ---- art for the new shops: one hand-built look per shop, same watercolor style as the old ones ---- */
 function puff(c,x,y,r,col){blob(c,x,y,r,r*.85,col)}
@@ -87,4 +97,43 @@ rr(c,x-34,y-44,5,50,1,"#8a5a3a");rr(c,x+29,y-44,5,50,1,"#8a5a3a");poly(c,[[x-44,
 a:function(x,y,t){for(var i=0;i<3;i++){var p=(t*.28+i/3)%1;blob(g,x-18+i*18+Math.sin(t*2+i)*6,y-p*70,5,6,"rgba(255,170,190,"+(1-p)+")");blob(g,x-18+i*18+Math.sin(t*2+i)*6,y-p*70,12,13,"rgba(255,200,120,"+(.22*(1-p))+")")}g.strokeStyle="rgba(255,255,255,"+(.5+Math.sin(t*3)*.3)+")";g.lineWidth=1.5;g.beginPath();g.ellipse(x+Math.sin(t)*8,y+5,8+Math.sin(t*3)*3,3,0,0,7);g.stroke()}};
 SD.balloon={s:function(c,x,y){sh(c,x,y);rr(c,x-44,y+4,88,44,6,"#fff3d0");stripes(c,x-48,y-6,6,16,12,"#4fa8dc","#fff7ea");rr(c,x-50,y-10,100,6,3,"#3a86b8");rr(c,x-42,y+26,84,8,3,"#c98a52");blob(c,x-52,y+48,10,10,"#3a3a44");blob(c,x+52,y+48,10,10,"#3a3a44");blob(c,x-52,y+48,4,4,"#ccc");blob(c,x+52,y+48,4,4,"#ccc");c.font="18px serif";c.textAlign="center";c.fillText("🍿",x-20,y+22);c.fillText("🧁",x+18,y+22);plaque(c,x,y-110,"气球小摊")},
 a:function(x,y,t){var C=["#ff7a8a","#ffd36e","#7aa8ff","#9bd67a","#c79bff","#ffb347"];for(var i=0;i<6;i++){var bx=x-30+i*12+Math.sin(t*1.2+i)*4,by=y-52-(i%3)*14+Math.sin(t*1.7+i*1.3)*3;g.strokeStyle="rgba(120,90,60,.5)";g.lineWidth=1;g.beginPath();g.moveTo(x,y-8);g.quadraticCurveTo(bx-4,by+20,bx,by+11);g.stroke();blob(g,bx,by,9,11,C[i]);blob(g,bx-3,by-3,2.5,3.5,"rgba(255,255,255,.6)");poly(g,[[bx-2,by+10],[bx+2,by+10],[bx,by+14]],C[i])}}};
+SD.petshop={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,74,8,"#fbf0dc");poly(c,[[x-62,y-24],[x-36,y-58],[x+36,y-58],[x+62,y-24]],"#4fa8a0");rr(c,x-60,y-26,120,8,4,"#3a8a82");blob(c,x,y-70,16,15,"#ffd36e");[[-12,-84],[-4,-90],[4,-90],[12,-84]].forEach(function(q){blob(c,x+q[0],y+q[1]+8,4.5,5.5,"#ffd36e")});
+rr(c,x-42,y-6,44,34,5,"#d9f2ee");blob(c,x-30,y+20,9,6,"#e8484f");rr(c,x-18,y+14,14,5,2,"#fff");blob(c,x-20,y+16,3,3,"#fff");blob(c,x-2,y+16,3,3,"#fff");rr(c,x-42,y+26,44,4,2,"#c98a52");
+rr(c,x+10,y-4,28,52,[6,6,0,0],"#3a8a82");rr(c,x+14,y,20,44,[4,4,0,0],"#e8fbf6");rr(c,x+38,y+24,26,24,4,"#c98a52");poly(c,[[x+34,y+26],[x+51,y+10],[x+68,y+26]],"#a8693a");rr(c,x+45,y+32,12,16,[6,6,0,0],"#3a2a22");plaque(c,x,y-110,"宠物用品店")},
+a:function(x,y,t){var p=Math.sin(t*3)*.5+.5;blob(g,x,y-70,16,15,"rgba(255,211,110,"+(.18+p*.1)+")");for(var i=0;i<2;i++){var q=(t*.35+i/2)%1;g.font="12px serif";g.textAlign="center";g.globalAlpha=1-q;g.fillText(i?"🐟":"🦴",x+44+i*14,y+4-q*30);g.globalAlpha=1}}};
+SD.petsalon={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,74,12,"#eaf5ff");stripes(c,x-56,y-30,7,16,12,"#7fb8e8","#fff");rr(c,x-58,y-34,116,8,4,"#5a9ad0");
+[[-30,-52,10],[-10,-62,13],[14,-56,11],[34,-48,8]].forEach(function(q){blob(c,x+q[0],y+q[1],q[2],q[2],"rgba(190,230,255,.85)");blob(c,x+q[0]-q[2]*.3,y+q[1]-q[2]*.3,q[2]*.25,q[2]*.25,"#fff")});
+rr(c,x-42,y-4,50,36,[6,6,3,3],"#cfeaf5");rr(c,x-38,y+8,42,20,[3,3,10,10],"#fff");blob(c,x-14,y+6,8,6,"#ffd36e");blob(c,x-7,y+4,4,4,"#ffd36e");poly(c,[[x-4,y+5],[x+1,y+6],[x-4,y+8]],"#ff9a3a");
+rr(c,x+16,y-4,26,52,[8,8,0,0],"#5a9ad0");rr(c,x+20,y,18,44,[6,6,0,0],"#e8f6ff");plaque(c,x,y-92,"宠物美容院")},
+a:function(x,y,t){for(var i=0;i<5;i++){var p=(t*.3+i/5)%1;blob(g,x-34+i*12+Math.sin(t*2+i)*5,y-4-p*60,3+p*5,3+p*5,"rgba(190,230,255,"+(.8-p*.8)+")")}}};
+SD.aquarium={s:function(c,x,y){sh(c,x,y);rr(c,x-52,y-26,104,74,8,"#2f5f9a");rr(c,x-52,y-26,104,10,5,"#4a82c4");for(var i=0;i<7;i++){blob(c,x-48+i*16,y-52,12,16,"#3a7ab8");}poly(c,[[x-58,y-26],[x-58,y-46],[x-44,y-52],[x-30,y-46],[x-16,y-52],[x,y-46],[x+16,y-52],[x+30,y-46],[x+44,y-52],[x+58,y-46],[x+58,y-26]],"#4a82c4");
+rr(c,x-44,y-6,60,40,[16,16,4,4],"#9fe0f0");rr(c,x-40,y-2,52,32,[13,13,3,3],"#6fc8e8");blob(c,x+6,y+16,4,3,"#e8f8ff");rr(c,x+20,y-2,26,50,[8,8,0,0],"#1f4a7a");rr(c,x+24,y+2,18,42,[6,6,0,0],"#cfeaf5");plaque(c,x,y-92,"水族馆")},
+a:function(x,y,t){var f=[["#ffb347",0],["#ff7a8a",2],["#ffd36e",4]];f.forEach(function(q,i){var fx=x-18+Math.sin(t*(.8+i*.25)+q[1])*18,fy=y+8+i*8+Math.sin(t*1.3+i)*3,d=Math.cos(t*(.8+i*.25)+q[1])>0?1:-1;poly(g,[[fx-8*d,fy],[fx-14*d,fy-5],[fx-14*d,fy+5]],q[0]);blob(g,fx,fy,8,5,q[0]);blob(g,fx+4*d,fy-1,1.4,1.4,"#222")});for(var i=0;i<3;i++){var p=(t*.4+i/3)%1;blob(g,x-30+i*14,y+26-p*30,2.2,2.2,"rgba(255,255,255,"+(.8-p*.8)+")")}}};
+SD.ktv={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-30,100,78,8,"#4a2a5a");rr(c,x-50,y-30,100,12,6,"#d9509a");for(var i=0;i<9;i++)blob(c,x-44+i*11,y-24,2.5,2.5,i%2?"#fff3a8":"#7ad9ff");
+rr(c,x-6,y-78,12,30,6,"#9a9aa8");blob(c,x,y-80,12,12,"#d9d9e4");c.strokeStyle="#b0b0bd";c.lineWidth=1;for(i=-1;i<=1;i++){c.beginPath();c.moveTo(x-8,y-80+i*4);c.lineTo(x+8,y-80+i*4);c.stroke()}rr(c,x-3,y-52,6,10,2,"#3a3a46");
+rr(c,x-42,y-10,52,36,5,"#241a30");rr(c,x-38,y-6,44,28,4,"#6a3a8a");c.font="18px serif";c.textAlign="center";c.fillStyle="#fff";c.fillText("🎶",x-16,y+14);rr(c,x+16,y-6,28,54,[6,6,0,0],"#d9509a");rr(c,x+20,y-2,20,46,[4,4,0,0],"#2a1a38");plaque(c,x,y-100,"唱歌屋")},
+a:function(x,y,t){notes(x,y-62,t,["♪","♫","♬"],.3);for(var i=0;i<9;i++)blob(g,x-44+i*11,y-24,3,3,Math.sin(t*6+i)>0?"rgba(255,243,168,.9)":"rgba(122,217,255,.9)");blob(g,x-16,y+8,24,18,"rgba(200,120,255,"+(.14+Math.sin(t*4)*.06)+")")}};
+SD.bowling={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,74,8,"#fff3ea");rr(c,x-50,y-26,100,12,5,"#e0604a");for(var i=0;i<5;i++)rr(c,x-50+i*20,y-26,10,12,0,"#fff");
+poly(c,[[x-9,y-30],[x-6,y-48],[x-9,y-62],[x-5,y-74],[x+5,y-74],[x+9,y-62],[x+6,y-48],[x+9,y-30]],"#fff");rr(c,x-8,y-64,16,4,1,"#e8484f");rr(c,x-7,y-58,14,3,1,"#e8484f");
+rr(c,x-42,y-6,50,34,5,"#3a4a6a");rr(c,x-38,y-2,42,26,4,"#e0b878");blob(c,x-30,y+10,4,4,"#222");[[-18,6],[-12,12],[-6,6],[0,12],[-12,0]].forEach(function(q){blob(c,x+q[0]+10,y+q[1]+2,2.6,2.6,"#fff")});rr(c,x+16,y-6,28,54,[6,6,0,0],"#c0452f");rr(c,x+20,y-2,20,46,[4,4,0,0],"#ffe9d6");plaque(c,x,y-96,"保龄球馆")},
+a:function(x,y,t){var p=(t*.5)%1,bx=x-30+p*50;blob(g,bx,y+10,5,5,"#2a3a6a");blob(g,bx-1,y+8,1.2,1.2,"#fff");if(p>.9)for(var i=0;i<3;i++)blob(g,x+22+i*4,y+4-(p-.9)*60,2.4,2.4,"#fff")}};
+SD.bookshop={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-30,100,78,8,"#e8dcc0");poly(c,[[x-62,y-26],[x-36,y-60],[x+36,y-60],[x+62,y-26]],"#6a8a4a");rr(c,x-60,y-28,120,8,4,"#546e3a");blob(c,x,y-44,12,12,"#fff7ea");c.strokeStyle="#6b4a32";c.lineWidth=2;c.beginPath();c.moveTo(x,y-52);c.lineTo(x,y-44);c.lineTo(x+6,y-44);c.stroke();
+rr(c,x-42,y-10,54,40,5,"#8a5a3a");["#e8484f","#4f86c6","#ffd36e","#7fc48a","#c79bff","#ff9a3a","#4f86c6","#e8484f"].forEach(function(col,i){rr(c,x-38+(i%4)*12,y-6+Math.floor(i/4)*16,9,13,1,col)});
+rr(c,x+18,y-4,26,52,[6,6,0,0],"#546e3a");rr(c,x+22,y,18,44,[4,4,0,0],"#fff3d0");rr(c,x-52,y+36,16,12,2,"#e8484f");rr(c,x-50,y+30,14,8,2,"#4f86c6");plaque(c,x,y-92,"书店")},
+a:function(x,y,t){for(var i=0;i<2;i++){var p=(t*.3+i/2)%1;g.font="12px serif";g.textAlign="center";g.globalAlpha=1-p;g.fillText(i?"📖":"✨",x-20+i*40+Math.sin(t+i)*6,y-60-p*30);g.globalAlpha=1}}};
+SD.salon={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,74,10,"#fff0f4");poly(c,[[x-62,y-24],[x-36,y-58],[x+36,y-58],[x+62,y-24]],"#f08aa8");rr(c,x-60,y-26,120,8,4,"#d86a8a");
+rr(c,x-42,y-6,44,34,[16,16,4,4],"#d9ecff");rr(c,x-38,y-2,36,26,[13,13,3,3],"#eef8ff");c.font="16px serif";c.textAlign="center";c.fillText("💅",x-20,y+16);rr(c,x+10,y-4,28,52,[8,8,0,0],"#d86a8a");rr(c,x+14,y,20,44,[6,6,0,0],"#fff7fa");
+rr(c,x+48,y-36,8,76,3,"#fff");plaque(c,x,y-92,"造型屋")},
+a:function(x,y,t){var o=(t*30)%16;g.save();g.beginPath();g.roundRect(x+48,y-36,8,76,3);g.clip();for(var i=-2;i<8;i++){var yy=y-36+i*16+o;poly(g,[[x+48,yy],[x+56,yy-8],[x+56,yy],[x+48,yy+8]],i%2?"#e8484f":"#4f86c6")}g.restore();blob(g,x+52,y-40,6,5,"#f0c040");for(var j=0;j<3;j++){g.globalAlpha=.5+.5*Math.sin(t*3+j*2);g.font="11px serif";g.textAlign="center";g.fillText("✨",x-40+j*30,y-62+(j%2)*8);g.globalAlpha=1}}};
+SD.jewel={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-30,100,78,8,"#2f3a6a");rr(c,x-52,y-32,104,8,3,"#e8c040");rr(c,x-52,y+40,104,8,3,"#e8c040");poly(c,[[x-62,y-30],[x-36,y-58],[x+36,y-58],[x+62,y-30]],"#3a4a8a");rr(c,x-60,y-32,120,6,3,"#e8c040");
+poly(c,[[x-14,y-64],[x+14,y-64],[x+20,y-76],[x,y-92],[x-20,y-76]],"#8ae0ff");poly(c,[[x-20,y-76],[x+20,y-76],[x,y-92]],"#c8f2ff");poly(c,[[x-20,y-76],[x+20,y-76],[x+14,y-64],[x-14,y-64]],"#5ac0e8");
+rr(c,x-42,y-10,50,36,5,"#1a2248");rr(c,x-38,y-6,42,28,4,"#2a3470");blob(c,x-24,y+10,6,4,"#8ae0ff");blob(c,x-8,y+10,5,3,"#ffb3c7");blob(c,x+0,y+4,2,2,"#e8c040");rr(c,x+16,y-6,28,54,[6,6,0,0],"#e8c040");rr(c,x+20,y-2,20,46,[4,4,0,0],"#1a2248");plaque(c,x,y-110,"珠宝店")},
+a:function(x,y,t){for(var i=0;i<4;i++){var p=(t*.8+i/4)%1,sx=[x-24,x-8,x+0,x+8][i]+Math.sin(i*5)*8,sy=[y+10,y+10,y-78,y-70][i];g.globalAlpha=Math.sin(p*3.14);g.font="12px serif";g.textAlign="center";g.fillText("✦",sx,sy);g.globalAlpha=1}}};
+SD.choco={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,74,8,"#7a4a30");for(var i=0;i<4;i++)for(var k=0;k<3;k++)rr(c,x-46+i*23,y-22+k*22,20,18,3,"#8a5a3a");poly(c,[[x-62,y-24],[x-36,y-58],[x+36,y-58],[x+62,y-24]],"#5a3422");for(i=0;i<6;i++)blob(c,x-50+i*20,y-24+(i%2)*4,6,8+(i%3)*3,"#5a3422");
+blob(c,x,y-68,15,15,"#ff8fb1");blob(c,x-6,y-72,5,5,"#ff8fb1");blob(c,x+6,y-72,5,5,"#ff8fb1");poly(c,[[x-14,y-64],[x+14,y-64],[x,y-52]],"#ff8fb1");
+rr(c,x-42,y-6,44,32,5,"#fff3e0");[[-30,"#5a3422"],[-16,"#ff8fb1"],[-2,"#f0b840"]].forEach(function(q){blob(c,x+q[0]-2,y+14,6,6,q[1])});rr(c,x+10,y-4,30,52,[6,6,0,0],"#4a2a1a");rr(c,x+14,y,22,44,[4,4,0,0],"#fff3e0");plaque(c,x,y-100,"巧克力工坊")},
+a:function(x,y,t){for(var i=0;i<3;i++){var p=(t*.35+i/3)%1;blob(g,x-20+i*20+Math.sin(t*2+i)*4,y-72-p*30,4+p*5,4+p*5,"rgba(120,70,40,"+(.4-p*.4)+")")}}};
+SD.toy={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,74,8,"#fff4c8");poly(c,[[x-62,y-24],[x-36,y-56],[x+36,y-56],[x+62,y-24]],"#f0b840");["#e8484f","#4f86c6","#7fc48a","#c79bff"].forEach(function(col,i){rr(c,x-46+i*24,y-26,18,14,3,col)});c.fillStyle="#fff";c.font="bold 11px sans-serif";c.textAlign="center";["T","O","Y","!"].forEach(function(l,i){c.fillText(l,x-37+i*24,y-16)});
+rr(c,x-42,y-6,46,34,5,"#cfe8ff");blob(c,x-20,y+16,8,8,"#c98a52");blob(c,x-20,y+6,6,6,"#c98a52");blob(c,x-26,y+2,3,3,"#c98a52");blob(c,x-14,y+2,3,3,"#c98a52");rr(c,x-4,y+8,12,12,2,"#e8484f");rr(c,x+12,y-4,28,52,[6,6,0,0],"#e0a030");rr(c,x+16,y,20,44,[4,4,0,0],"#fff7d8");rr(c,x+48,y-60,2.5,70,1,"#8a5a3a");plaque(c,x,y-90,"玩具店")},
+a:function(x,y,t){g.save();g.translate(x+49,y-62);g.rotate(t*3);for(var i=0;i<4;i++){g.rotate(1.5708);poly(g,[[0,0],[12,-3],[12,5]],["#e8484f","#4f86c6","#ffd36e","#7fc48a"][i])}g.restore();blob(g,x+49,y-62,2.5,2.5,"#fff")}};
 })();
