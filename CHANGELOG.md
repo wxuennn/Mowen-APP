@@ -13,6 +13,7 @@
 - Removed the four old decorative short benches that could not be sat on.
 - Tap-to-walk now routes around shop buildings instead of through them.
 - Calmer town: far fewer palms, trees and flower rings, smaller wildflowers, only six sittable seats (benches and swings) placed on road sides, and the old non-sittable decorative swings are gone.
+- Far fewer grass blades on the ground and along the road edges.
 - Game scene subtitles moved up so they no longer cover the characters.
 
 ## v112
