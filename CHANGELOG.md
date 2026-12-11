@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v90
+- Finished-job indicator redesigned as compact dock-style buttons with a check badge.
+
 ## v89
 - The sky now has room above the map so it is actually visible; night skies are brighter.
 
