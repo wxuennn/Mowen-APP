@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v92
+- Rainbow after rain, festival fireworks at night, evening fireflies.
+- Pet accessories (bought once, switchable) shown on the map and in the pet panel.
+- "Our year" recap page (days together, keepsake counts, month-by-month photos).
+- docs/TWO-PHONE-CHECKLIST.md for real two-device testing.
+
 ## v91
 - Finished jobs are shown as edge bubbles pointing to the shop when it is off-screen (tap to walk there); the report button sits in the right column of the dock.
 

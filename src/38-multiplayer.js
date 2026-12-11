@@ -49,6 +49,8 @@ document.addEventListener("pointerdown",function(e){if(em.style.display=="flex"&
 function say(e){snd("pop");myBub={e:e,t:performance.now()};sendEv("emo",{e:e})}
 function tell(){}
 function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
+function wxSlot(sl){var r=(hash((CODE||uid||"x")+":"+sl)%1000)/1000;return r<.45?"sun":r<.72?"cloud":r<.92?"rain":"storm"}
+function afterRain(){var sl=Math.floor(Date.now()/480000),p=wxSlot(sl-1);return(MYW=="sun"||MYW=="cloud")&&(p=="rain"||p=="storm")}
 function wxNow(){var r=(hash((CODE||uid||"x")+":"+Math.floor(Date.now()/480000))%1000)/1000;return r<.45?"sun":r<.72?"cloud":r<.92?"rain":"storm"}
 function updTint(){MYW=wxNow();var d=new Date(),h=d.getHours()+d.getMinutes()/60,T=[[0,25,30,80,.4],[5,25,30,80,.4],[7,255,235,200,0],[17,255,235,200,0],[18.5,255,150,100,.2],[21,25,30,80,.4],[24,25,30,80,.4]];for(var i=1;i<T.length;i++)if(h<=T[i][0]){var a=T[i-1],b=T[i],f=(h-a[0])/(b[0]-a[0]);TN=[1,2,3,4].map(function(k){return a[k]+(b[k]-a[k])*f});TN[0]=Math.round(TN[0]);TN[1]=Math.round(TN[1]);TN[2]=Math.round(TN[2]);return}}
 updTint();setInterval(updTint,30000);
@@ -69,3 +71,6 @@ if(sv&&sv.lk){LK=sv.lk;if(db&&sv.code)enter(sv.code);else if(db)bind()}else crea
 /* Off-screen "job finished" arrows: a bubble pinned to the screen edge pointing at the shop; tap to walk there. */
 var DNA=[];
 function doneArrows(){DNA=[];if(sc!="w"||G||edit||ovMode)return;var t=performance.now()/1000;[[MYJB,"我"],[CODE&&PJB,"TA"]].forEach(function(q,i){var j=q[0];if(!j||!j.s||jobLeft(j)>0)return;var h=SHM[j.s],hp=null;SH.forEach(function(o){if(o.id==j.s)hp=o});if(!hp)return;var it=h&&h.it[j.i],sx=(hp.x-cam.x)*Z,sy=(hp.y-90-cam.y)*Z;if(sx>30&&sx<W-30&&sy>150&&sy<H-90)return;var cx=W/2,cy=H/2,dx=sx-cx,dy=sy-cy,k=Math.min((W/2-34)/Math.max(1,Math.abs(dx)),(H/2-90)/Math.max(1,Math.abs(dy))),x=cx+dx*k,y=cy+dy*k;y=Math.max(y,190);if(x>W-110&&y<400)x=W-110;var an=Math.atan2(dy,dx),by=Math.abs(Math.sin(t*4+i))*5;g.save();g.translate(x,y-by);g.shadowColor="rgba(0,0,0,.25)";g.shadowBlur=8;g.fillStyle="rgba(255,255,255,.96)";g.beginPath();g.arc(0,0,21,0,7);g.fill();g.shadowBlur=0;g.save();g.rotate(an);g.fillStyle="#5cc56f";g.beginPath();g.moveTo(31,0);g.lineTo(19,-8);g.lineTo(19,8);g.closePath();g.fill();g.restore();g.font="22px serif";g.textAlign="center";g.fillStyle="#000";g.fillText(it?it.e:"🛎",0,8);g.font="bold 10px sans-serif";g.fillStyle="#3d6b34";g.fillText(q[1]+"好了",0,34);g.restore();DNA.push({x:x,y:y,id:j.s,hp:hp})})}
+
+/* Warm evenings: fireflies drift over the meadow (screen space). */
+function fireflies(t){if(sc!="w"||G)return;var d=new Date(),h=d.getHours()+d.getMinutes()/60;if(!((h>=18.8&&h<23.5)||(h>=4.6&&h<6))||MYW=="rain"||MYW=="storm")return;var n=LQ?8:18,i;g.save();for(i=0;i<n;i++){var x=((i*173)%W)+Math.sin(t*.35+i)*36,y=H*.5+((i*97)%(H*.42))+Math.cos(t*.3+i*2)*24,a=.35+.55*Math.abs(Math.sin(t*1.3+i*1.7));g.fillStyle="rgba(255,240,140,"+a*.25+")";g.beginPath();g.arc(x,y,7,0,7);g.fill();g.fillStyle="rgba(255,250,190,"+a+")";g.beginPath();g.arc(x,y,2.2,0,7);g.fill()}g.restore()}

@@ -1,0 +1,8 @@
+/* ---- "Our year" recap: days together, keepsake numbers and a month-by-month photo timeline ---- */
+function recap(){var dd=S.anniv?Math.floor((Date.now()-new Date(S.anniv).getTime())/864e5)+1:0,by={},ks;(ALB||[]).forEach(function(p){var m=(p.d||"").slice(0,7);if(m){(by[m]=by[m]||[]).push(p)}});ks=Object.keys(by).sort().reverse();
+var st=[["📅",dd>0?dd:"—","在一起的天数"],["📸",(ALB||[]).length,"相册照片"],["📖",(window.JRN||[]).length,"手账与日记"],["🐾",(S.pets||[]).length,"小伙伴"],["⭐","Lv."+(typeof LVL=="function"?LVL():1),"当前等级"],["📒",(window.LED||[]).length,"记账笔数"]];
+var h='<b style="font-size:18px">🎞️ 我们的一年</b><p class="sub">'+(dd>0?"从相遇到现在，一起走过了 "+dd+" 天。":"设置纪念日后，这里会数出你们在一起的天数。")+"</p><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:6px\">";
+st.forEach(function(q){h+='<div class="card2" style="text-align:center;margin:0;padding:8px 4px"><div style="font-size:22px">'+q[0]+'</div><b style="font-size:17px">'+q[1]+'</b><div class="sub" style="margin:0">'+q[2]+"</div></div>"});h+="</div>";
+if(!ks.length)h+='<div class="hero emp"><div style="font-size:40px">🌱</div><div class="sub">玩小游戏、看电影后会自动拍下拍立得，慢慢就会攒满这里。</div></div>';
+ks.slice(0,12).forEach(function(m){var a=by[m],mm=+m.slice(5);h+='<div class="sub" style="margin:10px 0 2px;font-weight:700">'+m.slice(0,4)+" 年 "+mm+" 月 · "+a.length+' 个瞬间</div><div class="alb">';a.slice(0,3).forEach(function(p,i){var ix=ALB.indexOf(p);h+='<button class="pol" style="--r:'+((i*7%5)-2)+'deg" data-h="alv:'+ix+'"><img src="'+p.u+'" alt=""><span>'+esc(p.c||"　")+"</span><i>"+albDate(p.d)+"</i></button>"});h+="</div>"});
+ov(h+'<div style="text-align:center;margin-top:8px"><button class="ch" id="x">关闭</button></div>',"yr")}
