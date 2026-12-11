@@ -22,9 +22,9 @@ await p.evaluate("var c=document.createElement('canvas');c.width=390;c.height=78
 await p.evaluate("G.ended=true;G=null;document.getElementById('gm').style.display='none'");
 // pet salon needs a pet; chocolate workshop is a paid job with warehouse products
 await p.evaluate("S.pets=[];S.pet=null;S.coins=500;closeOv();shop('petsalon')");
-check('pet salon refuses without a pet',await p.evaluate("(function(){var c=S.coins;shopAct('b:0');return S.coins==c})()"));
+check('pet salon refuses without a pet',await p.evaluate("(function(){shopAct('b:0');return !G})()"));
 await p.evaluate("S.pets=[{id:'p1',t:'cat',n:'咪咪',fed:Date.now(),md:'f',love:0}];S.pa=0;S.pet=S.pets[0];shop('petsalon');shopAct('b:0')");
-check('pet salon with a pet raises love',await p.evaluate("S.pets[0].love>=6&&S.coins<500"));
+check('pet spa starts with a pet and raises love at the end',await p.evaluate("(function(){if(!G||G.id!='petspa')return false;G.score=20;gmFinish(G);var ok=S.pets[0].love>=12;G=null;document.getElementById('gm').style.display='none';return ok})()"));
 check('chocolate workshop is a work shop with products',await p.evaluate("SHM.choco.x<0&&SHM.choco.it.every(function(i){return i.ms&&PRD[i.pr]})"));
 // puzzle: solve by swapping, solo + duo
 for(const id of ['puzzle','puzzled']){

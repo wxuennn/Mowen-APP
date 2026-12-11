@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v78
+- Every shop that used to be "buy it, get closeness" is now playable: cake decorating (dessert shop), gift wrapping (gift shop), wishing pond coin toss (wish pond), balloon inflating (balloon stall), book shelving (bookshop), nail painting (salon), gem cutting (jeweller), dolphin hoops (aquarium), BBQ skewers (night market) and a four-step pet spa (scrub, rinse, trim, photos). Each has a solo and a two-player (team score) version, except the pet spa.
+- Cinema: the twelve daily films are real animated short films now, with a title card, five story scenes, acting characters (the couple plus creatures), dialogue subtitles, camera moves, music and an end card (src/21b-films.js).
+- Fixed the dolphin lives display position.
+
 ## v77
 - Visual audit of all 45 games on a phone-sized screen; fixed the jigsaw target thumbnail overlapping the board.
 
