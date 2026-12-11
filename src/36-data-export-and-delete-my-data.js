@@ -5,7 +5,7 @@ function delMine(btn){if(!ref||!uid)return toast("还没有绑定小家");if(!wi
 
 
 /* Copy a problem report (version, device, recent errors) to the clipboard */
-function repText(){return"Mowen problem report\nversion: v"+APPV+"\nscreen: "+innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio+"\nua: "+navigator.userAgent+"\nroom: "+(CODE?"yes":"no")+"\nerrors ("+ERL.length+"):\n"+(ERL.join("\n")||"none")}
+function repText(){return"Mowen problem report\nversion: v"+APPV+"\nscreen: "+innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio+"\nua: "+navigator.userAgent+"\nroom: "+(CODE?"yes":"no")+"\n"+diagText()+"\nerrors ("+ERL.length+"):\n"+(ERL.join("\n")||"none")}
 function repBug(){var r=repText();try{navigator.clipboard.writeText(r).then(function(){toast("问题报告已复制，发给开发者吧")},function(){prompt("复制这段报告",r)})}catch(x){toast("复制失败")}}
 /* standalone problem-report button in the dock: shows what the report says, then copies it */
 function esc2(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}

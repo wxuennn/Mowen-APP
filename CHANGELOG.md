@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v87
+- Flicker diagnostics moved into the bug report text.
+- Top-left chips show only what is in progress; finished jobs (mine and my partner's) appear as tappable pills on the right under the dock, and the finished-job toasts are gone.
+
 ## v86
 - Settings: flicker diagnostics panel (launch count, resize events, foreground/background switches) to pin down the Android home-screen issue.
 - Panels keep more bottom clearance so toasts no longer cover tall dialogs.
