@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v101
+- Purchase scenes polished: themed rooms and meadows, string lights, window, table with plate, glow, progress dots, nicer result banner.
+
 ## v100
 - Cinema really moved left (earlier nudges had not been applied); balloon stall nudged left to keep a gap.
 
