@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v91
+- Finished jobs are shown as edge bubbles pointing to the shop when it is off-screen (tap to walk there); the report button sits in the right column of the dock.
+
 ## v90
 - Finished-job indicator redesigned as compact dock-style buttons with a check badge.
 
