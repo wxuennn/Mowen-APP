@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v83
+- Shop interiors come alive: shopkeeper speech bubbles, wandering pet/butterfly cameos, dusk and night lighting.
+- New mini-game genre: hedge maze (solo treasure hunt and duo race) at the play shop; tap a cell and the character auto-walks.
+
 ## v82
 - The map darkens into a blue night after dusk (using the existing time-of-day tint, which was computed but never drawn) and every shop gets a warm glow while it is dark.
 - When it rains the two characters carry umbrellas (pink or blue).
