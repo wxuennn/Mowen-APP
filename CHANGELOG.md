@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v95
+- Cinema moved right so it no longer crowds the balloon stall.
+
 ## v94
 - Fix: tapping the map threw "editing is not defined" whenever a pet existed (found via the in-game bug report).
 

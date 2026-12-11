@@ -41,7 +41,7 @@ var P={ /* work: west block, 3 columns x 3 rows */
 cafe:[-570,235],flower:[-370,235],bakery:[-170,235],ice:[-570,468],tea:[-370,468],bento:[-170,468],boba:[-570,706],noodle:[-370,706],boat:[-170,706],
 /* date: top street + plaza */
 petshop:[2570,235],petsalon:[2730,235],aquarium:[2890,235],ktv:[3050,235],bowling:[3210,235],bookshop:[2570,468],salon:[2730,468],jewel:[2890,468],boardg:[3050,468],mahjong:[2890,701],boutique:[2730,701],toy:[3210,468],dessert:[855,468],gift:[1125,468],wish:[1395,468],balloon:[1180,760],flowers:[800,235],spa:[940,235],star:[1080,235],tree:[1220,235],park:[1360,235],resto:[990,468],night:[1260,468],
-carou:[880,760],hotair:[1030,760],cinema:[1330,760],ferris:[880,960],photo:[1030,960],fw:[1180,960],
+carou:[880,760],hotair:[1030,760],cinema:[1385,760],ferris:[880,960],photo:[1030,960],fw:[1180,960],
 /* solo games: east block, upper half */
 claw:[1620,235],wheel:[1790,235],ring:[1960,235],play:[2130,235],golf:[2300,235],arch:[1620,468],piano:[1790,468],kite:[1960,468],marsh:[2130,468],gym:[2300,468],choco:[-370,940],
 /* duo games: east block, lower half */
