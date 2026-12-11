@@ -1,5 +1,5 @@
 /* ---- Butterflies: flutter about, land on flower tufts to rest, and take off when someone walks up ---- */
-var BFR=[{cx:355,cy:440,r:60,spots:[[262,452],[318,425],[392,458],[446,430]],cols:["#ffb3c7","#ffd36e","#c79bff"]},{cx:410,cy:880,r:70,spots:[[318,892],[386,862],[452,896],[520,868]],cols:["#fff","#ffd36e","#ffb3c7"]}],BF=[],BFt=0;
+var BFR=[{cx:78,cy:530,r:44,spots:[[34,552],[122,550]],cols:["#ffb3c7","#fff"]},{cx:622,cy:512,r:44,spots:[[578,530],[664,526]],cols:["#c79bff"]},{cx:195,cy:1075,r:40,spots:[[170,1070],[222,1092]],cols:["#ffd36e"]},{cx:526,cy:1078,r:44,spots:[[498,1072],[556,1094]],cols:["#ffb3c7","#ffd36e"]}],BF=[],BFt=0;
 (function(){BFR.forEach(function(r,ri){r.cols.forEach(function(c,i){var sp=r.spots[(i*2)%r.spots.length];BF.push({r:r,c:c,sd:ri*7+i*2.3,x:sp[0],y:sp[1],st:i==1?"fly":"perch",sp:sp,tt:2+i*2.5,tx:0,ty:0,z:0})})})})();
 function bfSpot(b,px,py){var s=b.r.spots,c=s.filter(function(q){return q!=b.sp&&Math.hypot(q[0]-px,q[1]-py)>150});c=c.length?c:s;return c[Math.floor(Math.random()*c.length)]}
 function bfStep(t){var dt=Math.min(.06,Math.max(0,t-BFt));BFt=t;var who=[[P.x,P.y]];if(typeof partner!="undefined"&&partner&&partner.x!=null&&partner.s==sc)who.push([partner.x,partner.y]);

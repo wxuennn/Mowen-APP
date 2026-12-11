@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v110
+- New Daily button next to Settings: login streak and daily tasks in one place (badge shows what is claimable).
+- Daily login and daily task rewards are claimed through a server-side transaction, so one account on two devices cannot collect them twice.
+- Night map: glowing street lamps, string lights along the field fence, lit home windows with a moving silhouette when the partner is inside.
+- Butterfly rest spots moved off the field (they looked like weeds); roomier controls and panels on large screens.
+
 ## v109
 - Fix: pinch zoom and the zoom buttons did nothing since v85 (the no-op resize guard also swallowed zoom changes); zoom can reach whole-map view again.
 - Popups are vertically centred again (removed the stale bottom padding).

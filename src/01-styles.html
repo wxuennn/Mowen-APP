@@ -98,3 +98,21 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 .tde{font-size:22px;flex:none;width:28px;text-align:center}.tdt{flex:1}.tdt b{color:#e0603c}
 .tdr.hot .tde{animation:ovfl 2.4s ease-in-out infinite}.tdg{padding:5px 10px!important;font-size:12px!important;flex:none;background:linear-gradient(135deg,#f6c08a,#e39a62)!important;color:#fff!important;border:0!important}
 </style>
+<style>
+.lgr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.lgd{background:#fff;border:1px solid rgba(226,176,140,.35);border-radius:12px;padding:6px 0;text-align:center;font-size:10px;line-height:1.35;color:#8a6a58}.lgd i{display:block;font-style:normal;font-size:18px}.lgd b{display:block;color:#c0763a;font-size:11px}.lgd.d{opacity:.55;background:#f4ece4}.lgd.n{outline:2px solid var(--acc);box-shadow:0 3px 10px rgba(220,150,90,.35);animation:ovpul 1.6s ease-in-out infinite}
+</style>
+<style>
+/* roomy layouts for big screens: larger controls, wider panels (phones keep the compact sizes) */
+@media (min-width:900px){
+#dock{grid-template-columns:repeat(2,58px);gap:8px}
+.dk{width:58px;height:62px;border-radius:18px}.dk b{font-size:26px}.dk i{font-size:12px}
+.pill{font-size:15px}
+#box{max-width:480px;padding:18px}
+#ov{padding-top:24px;padding-bottom:24px}
+#gres{width:min(60%,460px)}
+.apps{gap:10px}.app{padding:12px 4px}
+.xx{width:38px;height:38px}
+}
+@media (min-width:1500px){#dock{grid-template-columns:repeat(2,64px)}.dk{width:64px;height:68px}#box{max-width:520px}}
+@media (max-width:340px){.dk{width:40px;height:44px}#dock{grid-template-columns:repeat(2,40px)}.lgr{gap:3px}.lgd{font-size:9px}.lgd i{font-size:16px}}
+</style>
