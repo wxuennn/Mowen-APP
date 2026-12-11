@@ -2,6 +2,14 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v97
+- Night is clearer: lighter night tint, smaller and softer shop glow and fireflies.
+- The problem report clears itself on a new version and drops entries older than a day.
+- Cinema nudged left.
+
+## v96
+- Sports hall split in two: a badminton hall (indoor, barrel roof, glass doors) and a basketball court (outdoor court with hoops, fence, bleachers, scoreboard), each with its own art, interior and games; new duo basketball game.
+
 ## v95
 - Cinema moved right so it no longer crowds the balloon stall.
 

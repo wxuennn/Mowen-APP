@@ -37,7 +37,7 @@ var hx=w*.8,hy=h*.4;rr(c,hx-6,hy-18,12,h*.5,3,"#8a8a96");rr(c,hx-8,hy-96,16+40,7
 var f=GAMES.hoop.cfg(G);c.save();c.translate(f.px,h*.8);c.scale(1.2,1.2);person(0,0,LK,0,t,"");c.restore();
 if(G.ball){var b=G.ball,k=Math.min(1,b.t/b.dur),tx=hx-4+(b.kind=="miss"?60:b.kind=="rim"?20:0),bx=lerp(b.from[0],tx,k),by=lerp(b.from[1],hy-6,k)-Math.sin(Math.PI*k)*h*.3;c.font="32px serif";c.textAlign="center";c.fillText("🏀",bx,by)}else if(G.left>0){c.font="32px serif";c.textAlign="center";c.fillText("🏀",f.px+26,h*.62)}
 var mx=w*.15,mw=w*.7,my=h*.92;rr(c,mx,my,mw,16,8,"rgba(0,0,0,.3)");rr(c,mx+mw*(f.c-f.wd/2),my,mw*f.wd,16,8,"#7fd07a");rr(c,mx+mw*(f.c-f.wd*.2),my,mw*f.wd*.4,16,8,"#ffd36e");blob(c,mx+mw*G.m,my+8,9,9,"#fff");c.strokeStyle="#c0392b";c.lineWidth=2;c.beginPath();c.arc(mx+mw*G.m,my+8,9,0,7);c.stroke();
-ghud(c,G,"分数 "+G.score+" · 命中 "+G.made,"剩 "+G.left+" 球"+(G.streak>=2?" · 🔥"+G.streak:""))},
+ghud(c,G,G.duo?"我 "+G.score+" · TA "+(pgm()?pgm().sc||0:0):"分数 "+G.score+" · 命中 "+G.made,"剩 "+G.left+" 球"+(G.streak>=2?" · 🔥"+G.streak:""))},
 fin:function(G){return{title:"🏀 投篮结束",lines:["投进 "+G.made+"/10 球，总分 "+G.score],coins:Math.min(60,G.score*2),sweet:0,xp:2}}};
 /* ===== bowling ===== */
 function bproj(G,X,u){var ty=u/1.5,w=G.w,h=G.h;return[w/2+X*w*(.105-.05*ty),h*.8-ty*h*.5,w*(.105-.05*ty)]}

@@ -5,7 +5,7 @@ await p.addInitScript({path:REPO+'/tests/mock-claude-runtime.js'});
 await p.addInitScript(()=>{localStorage.setItem('kgv1',JSON.stringify({lk:{n:'A',g:1,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},code:'TEST01'}))});
 await p.goto('file://'+REPO+'/index.html');await p.waitForTimeout(2000);await p.evaluate("closeOv()");
 const check=(n,ok)=>console.log((ok?'PASS ':'FAIL ')+n)||(ok||E.push('failed: '+n));
-check('gym shop exists with 3 games',await p.evaluate("SHM.gym&&SHM.gym.it.length==3"));
+check('badminton hall has 2 games and basketball court has 2',await p.evaluate("SHM.gym&&SHM.gym.it.length==2&&SHM.hoopcourt&&SHM.hoopcourt.it.length==2"));
 check('bowling shop offers solo + duel',await p.evaluate("SHM.bowling.it.length==2"));
 await p.evaluate("gmStart('bad',true,5)");await p.waitForTimeout(200);
 await p.evaluate("G.t=0.1;window.__partner={x:1,y:1,m:0,s:'w',lk:{n:'B',g:0,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},gm:{id:'bad',x:.7,h:'',sc:0}}");

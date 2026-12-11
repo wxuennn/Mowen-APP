@@ -44,3 +44,6 @@ fin:fin("📦 搬运完成",60,function(G){return["通过了 "+Math.min(LV.lengt
 var duo;
 function wrap(f,d){duo=d;var o=f(d);o.draw=(function(dr){return function(c,w,h,t,G){duo=G.duo?1:0;dr.call(o,c,w,h,t,G)}})(o.draw);return o}
 GAMES.boatrun=wrap(mkBoat,0);GAMES.boatrund=wrap(mkBoat,1);GAMES.lostpet=wrap(mkPet,0);GAMES.lostpetd=wrap(mkPet,1);GAMES.gsoko=wrap(mkSk,0);GAMES.gsokod=wrap(mkSk,1);GAMES.gsoko.LV=LV;GAMES.gsoko.mv=skMove;GAMES.gsoko.done=skDone;GAMES.gsoko.parse=skParse})();
+/* ---- Duo basketball: both players shoot the same 10-ball round and the team total counts ---- */
+(function(){var h=GAMES.hoop;if(!h)return;var d={};for(var k in h)d[k]=h[k];d.n="双人投篮赛";d.again=0;d.how=["下面的条上有一块绿色区域","指针划过绿色时点击出手，每人 10 球","两个人的得分合计成队伍总分"];
+d.fin=function(G){var p=pgm(),ps=p?p.sc||0:0,tot=G.score+ps;return{title:"🏀 投篮赛结束",lines:["队伍总分 "+tot+"（你 "+G.score+" · TA "+ps+"）","你投进 "+G.made+"/10 球"],coins:Math.min(60,tot)+8,sweet:6,xp:3}};GAMES.hoopd=d})();
