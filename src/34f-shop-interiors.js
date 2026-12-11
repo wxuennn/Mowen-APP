@@ -126,6 +126,7 @@ SI.aquarium=Wt("#6fc8e8","#1f5a9a",["🐠","🐟","🐡","🦈","🐬"],[["🪸"
 SI.ktv=Hl(320,"🎤","KTV","notes");
 SI.bowling=S(["stripe","#fff3ea","#f0d8c8"],["wood","#e0b878","#c8985a"],"🎳",["🏆","🎳","🥇","🎳"],"sparkle");
 SI.boardg=S(["dots","#e8f0fb","#d0e0f6"],["check","#fff","#cfe0f6"],"🎲",["✈️","♟️","🎴","🏁"],"confetti",{z:60});
+SI.mahjong=S(["wood","#6a3a2a","#4a2a1e"],["carpet","#2f8a5a","#1f6a44"],"🀄",["🏮","🍵","🀅","🏮"],"candle",{z:60});
 SI.gym=S(["stripe","#eaf6ec","#cfe8d4"],["wood","#e0b878","#c8985a"],"🏸",["🏀","🏆","🏸","🥇"],"sparkle",{z:64});
 })();
 function siHtml(id){return'<canvas id="sci" width="680" height="280" style="width:100%;height:auto;aspect-ratio:680/280;border-radius:16px;display:block;margin:6px 0 4px;box-shadow:0 2px 10px rgba(90,50,20,.18)"></canvas>'}

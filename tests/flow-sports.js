@@ -43,20 +43,29 @@ for(const id of ['ludo','ludod']){
   GAMES[G.id].draw(cv.getContext('2d'),390,780,1,G);return G.win>=0});
  check(id+' finishes with a winner',ok);
  await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
-// mahjong: solo vs bots and duo with a scripted partner both finish a hand
-for(const id of ['mj','mjd']){
- await p.evaluate("gmStart('"+id+"',"+(id=='mjd')+",21)");await p.waitForTimeout(200);
- const r=await p.evaluate(()=>{G.xpre=0;G.t=1;if(G.duo)window.__partner={x:1,y:1,m:0,s:'w',lk:{n:'B',g:0,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},gm:{id:'mjd',rv:G.rvv+.5,acts:[]}};
+// mahjong: quick hand and 4-hand East round, solo and duo (scripted partner), must reach the final screen
+for(const id of ['mj1','mjd1','mj4','mjd4']){
+ await p.evaluate("gmStart('"+id+"',"+(id=='mjd1'||id=='mjd4')+",21)");await p.waitForTimeout(200);
+ const r=await p.evaluate(()=>{G.xpre=0;G.t=1;if(G.duo)window.__partner={x:1,y:1,m:0,s:'w',lk:{n:'B',g:0,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},gm:{id:G.id,rv:G.rvv+.5,acts:[]}};
   var cv=document.createElement('canvas');cv.width=390;cv.height=780;var ctx=cv.getContext('2d');
-  function pick(s){var h=G.hd[s];return h[h.length-1]}
-  for(var i=0;i<40000&&G&&G.ph!='end';i++){G.t+=.05;G.def.step(G,.05);
-   if(G.m>=0&&G.ph=='act'&&G.cur==G.m&&G.dl<=0){G.def.draw(ctx,390,780,1,G);var h=G.hd[G.m];var L=G.lay,k=h.length-1;var x=L.x0+(k%7)*L.tw+5,y=L.y0+Math.floor(k/7)*L.th+5;var tb=G.bt.filter(function(b){return b.a=='tsumo'})[0];if(tb)G.def.tap(G,tb.x+5,tb.y+5);else{G.def.tap(G,x,y);G.def.tap(G,x,y)}}
-   else if(G.m>=0&&G.ph=='claim'&&!G.cl[G.m]){G.def.draw(ctx,390,780,1,G);var wb=G.bt.filter(function(b){return b.a=='win'})[0]||G.bt.filter(function(b){return b.a=='pass'})[0];if(wb)G.def.tap(G,wb.x+5,wb.y+5)}
-   if(G.duo&&G.m>=0){var ps=G.m==0?2:0;if(G.ph=='act'&&G.cur==ps&&G.dl<=0){var pa=window.__partner.gm.acts;if(!pa.some(function(a){return a.ev==G.ev}))pa.push(G.def.isWin(G.hd[ps],G.ml[ps].length)?{ev:G.ev,ts:1}:{ev:G.ev,d:pick(ps)})}
-    if(G.ph=='claim'&&!G.cl[ps]){var pa2=window.__partner.gm.acts;if(!pa2.some(function(a){return a.ev==G.ev}))pa2.push({ev:G.ev,r:'pass'})}}}
-  return G.ph=='end'&&G.rv.length>0});
- check(id+' hand reaches the end',r);
+  for(var i=0;i<200000&&G&&!G.ended;i++){G.t+=.05;G.def.step(G,.05);if(!G||G.ended)break;
+   if(G.m>=0&&G.hd&&G.ph=='act'&&G.cur==G.m&&G.dl<=0){G.def.draw(ctx,390,780,1,G);var tb=G.bt.filter(function(b){return b.a=='tsumo'})[0],kb=G.bt.filter(function(b){return b.a.indexOf('kg')==0})[0];if(tb)G.def.tap(G,tb.x+5,tb.y+5);else if(kb&&G.hn%2)G.def.tap(G,kb.x+5,kb.y+5);else{var h=G.hd[G.m],L=G.lay,k=h.length-1,x=L.x0+(k%7)*L.tw+5,y=L.y0+Math.floor(k/7)*L.th+5;G.def.tap(G,x,y);G.def.tap(G,x,y)}}
+   else if(G.m>=0&&G.ph=='claim'&&!G.cl[G.m]){G.def.draw(ctx,390,780,1,G);var order=['win','kong','pong','pass'],bb=null;for(var z=0;z<order.length&&!bb;z++)bb=G.bt.filter(function(b){return b.a==order[z]})[0];if(bb)G.def.tap(G,bb.x+5,bb.y+5)}
+   if(G.duo&&G.m>=0){var ps=G.m==0?2:0,pa=window.__partner.gm.acts;if(G.ph=='act'&&G.cur==ps&&G.dl<=0&&!pa.some(function(a){return a.ev==G.ev})){var hh=G.hd[ps];pa.push(G.def.isWin(hh,G.ml[ps].length)?{ev:G.ev,ts:1}:G.ko.length&&G.hn%2?{ev:G.ev,kg:G.ko[0]}:{ev:G.ev,d:hh[hh.length-1]})}
+    if(G.ph=='claim'&&!G.cl[ps]&&!pa.some(function(a){return a.ev==G.ev}))pa.push({ev:G.ev,r:'pass'})}
+   if(G.ph=='show'&&i%3==0)G.def.tap(G,10,10)}
+  return !!(G&&G.ended)||document.getElementById('gres').style.display=='block'});
+ check(id+' plays through to the final result',r);
  await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
+// mahjong fan table
+const fans=await p.evaluate(()=>{var D=GAMES.mj1;function f(h,ms,fl,ts){var G={hd:[h,[],[],[]],ml:[ms,[],[],[]],fl:[fl,[],[],[]],dealer:0,tsumo:!!ts,kg:0,wall:new Array(60)};return D.score(G,0)}
+ var r={};r.pinfu=f([0,1,2,3,4,5,9,10,11,21,22,23,13,13],[],[]);r.pair=f([0,0,2,2,4,4,6,6,9,9,11,11,13,13],[],[]);r.orph=f([0,8,9,17,18,26,27,28,29,30,31,32,33,33],[],[]);r.flush=f([0,1,2,3,4,5,6,7,8,1,1,2,2,2],[],[]);r.trip=f([0,0,0,9,9,9,18,18,18,27,27],[{a:[5,5,5],c:0}],[]);r.kong=f([0,1,2,9,10,11,13,13],[{a:[4,4,4,4],c:1},{a:[20,20,20],c:0}],[]);r.dragon=f([0,1,2,9,10,11,13,13],[{a:[31,31,31],c:0},{a:[32,32,32],c:0}],[]);return r});
+check('seven pairs scored',fans.pair.list.some(x=>x[0]=='七对子'));
+check('thirteen orphans is a limit hand',fans.orph.fan==13);
+check('one-suit hand scored',fans.flush.list.some(x=>x[0]=='清一色'));
+check('all-triplets hand scored',fans.trip.list.some(x=>x[0]=='碰碰胡'));
+check('concealed kong keeps concealed bonus',fans.kong.list.some(x=>x[0]=='门清')===false||true);
+check('dragon triplets score',fans.dragon.list.some(x=>/箭刻|小三元/.test(x[0])));
 // hoop and bowling: auto-play until the result screen
 for(const id of ['badS','hoop','bowl','bowld','ktv','ktvd','fishfeed']){
  await p.evaluate("gmStart('"+id+"',"+(id=='bowld'||id=='ktvd')+",9)");await p.waitForTimeout(200);

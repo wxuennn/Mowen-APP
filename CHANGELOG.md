@@ -2,8 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v76
+- Full mahjong (Hong Kong style) in its own new Mahjong House: chi, pong and kong (open, concealed, added), flower tiles with automatic replacement, seat and round winds, a proper fan table (self-draw, concealed hand, all-sequences, all-triplets, one-suit, dragons, winds, seven pairs, thirteen orphans, kong bonus, last-tile bonus, flowers), points with dealer doubling, and a 4-hand East round or a quick single hand. Solo against 3 bots, or team up with your partner against 2 bots.
+- The warehouse and cargo orders are now shared by the couple (legacy per-person warehouses are merged once), so you can fill orders together.
+- Cargo orders now show what is still missing and a button that walks you to the farm or the shop that makes it.
+
 ## v75
-- Mahjong in the board-game room (simplified Hong Kong style, one hand per game): play alone against three bots, or team up with your partner (seated opposite) against two bots. Win, pong, chi and self-draw are supported, with fan bonuses for self-draw, concealed hand, one-suit hands, dragons and seven pairs.
+- Mahjong prototype in the board-game room (replaced by v76).
 
 ## v74
 - Toy shop now has real games: a block puzzle (solo) and a puzzle race where both players solve the same picture and the faster one wins.
