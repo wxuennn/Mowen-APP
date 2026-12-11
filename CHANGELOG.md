@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v105
+- Popups: polished collection, chat (cozy wallpaper, gradient bubbles, friendly empty state), challenges (card rows, reward chips, pulsing claim buttons) and anniversary date fields.
+
 ## v104
 - Popups: removed the blur and drifting sparkles behind panels; refined the panels themselves (soft gradient shell, bordered cards with shadows, raised buttons and chips).
 

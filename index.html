@@ -64,6 +64,27 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 #box .sub{line-height:1.5}
 #box input,#box textarea{border:1.5px solid rgba(226,176,140,.5);border-radius:14px;background:#fff}
 .xx{background:rgba(255,255,255,.85)!important;box-shadow:0 2px 6px rgba(120,70,40,.18)}
+</style>
+<style>
+/* chat */
+#box .chl{background:radial-gradient(circle at 20% 15%,rgba(255,200,215,.35) 0 14px,transparent 15px),radial-gradient(circle at 80% 70%,rgba(255,225,170,.4) 0 18px,transparent 19px),linear-gradient(180deg,#fff7fa,#fff1e6);border:1px solid rgba(226,176,140,.35);box-shadow:inset 0 2px 8px rgba(160,100,70,.08)}
+#box .chm.me .chb{background:linear-gradient(135deg,#ffb3c6,#f6b07a);color:#fff;border-radius:16px 16px 4px 16px;text-shadow:0 1px 1px rgba(150,70,60,.25)}
+.chempty{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px;text-align:center;color:#8a6050}.chempty .ce1{font-size:46px;animation:ovfl 3.2s ease-in-out infinite}.chempty b{font-size:15px}.chempty span{font-size:12.5px;line-height:1.6;opacity:.8}
+/* tasks and achievements */
+#box .ent{background:linear-gradient(180deg,#fff,#fff7f0);border:1px solid rgba(226,176,140,.35);border-radius:14px;padding:9px 12px;margin:6px 0;box-shadow:0 2px 6px rgba(160,100,70,.08)}
+#box .ent .barbg{background:#f3e4d6;height:9px;box-shadow:inset 0 1px 2px rgba(120,70,40,.15)}
+#box .ent>span:not(.sub){font-size:20px}
+#box .ent>.sub{margin:0;background:#fff1cf;color:#b07a20;font-weight:800;padding:3px 9px;border-radius:999px;font-size:12px;white-space:nowrap}
+#box .ent .btn{padding:6px 12px;font-size:12.5px;white-space:nowrap;animation:ovpul 1.6s ease-in-out infinite}
+@keyframes ovpul{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+/* collection */
+#box .cgi{background:linear-gradient(180deg,#fff,#fff3e8);border:1px solid rgba(226,176,140,.4);box-shadow:0 2px 6px rgba(160,100,70,.1);padding:8px 2px}
+#box .cgi.no{opacity:1;filter:none;background:repeating-linear-gradient(45deg,#f6ece2 0 6px,#f1e4d7 6px 12px);border:1px dashed rgba(190,150,120,.5);box-shadow:none;color:#b8a090}
+#box .cgi.no b{opacity:.5;font-size:20px}
+/* date inputs */
+#box input[type=date]{width:100%;font-family:inherit;font-size:14px;color:var(--ink);padding:9px 12px;min-height:40px;box-sizing:border-box}
+#box input[type=date]::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer}
+#box .sub[style*="font-weight:700"]{margin-top:12px;padding-left:2px;color:#9a6a50}
 </style></style></head><body>
 <canvas id="cv"></canvas>
 <div id="top"><div class="trow"><div class="pill hp" id="lvp"><span id="lvt">Lv.1</span><div class="pbar"><i id="lvb"></i></div></div><button class="pill hp" id="who">…</button></div><div class="trow"><div class="pill hp">💰 <span id="coins">0</span></div><div class="pill hp" id="swp">💗 <span id="swt">0</span><div class="pbar"><i id="swb"></i></div></div><button class="pill hp" id="bld" style="display:none;width:auto;padding:0 10px">🔨 装修</button></div><div class="trow" id="jchips"></div><div id="seeds"></div></div>
@@ -811,7 +832,7 @@ function chKey(){return"kgc_"+(CODE||"")}
 function chSeen(){try{return+localStorage.getItem(chKey())||0}catch(e){return 0}}
 function chMark(){var m=0;CHT.forEach(function(x){if(x.t>m)m=x.t});try{localStorage.setItem(chKey(),String(Math.max(m,Date.now())))}catch(e){}}
 function chUn(){var sn=chSeen();return CHT.filter(function(m){return m.f!=uid&&m.t>sn}).length}
-function chHtml(){var L=CHT.slice().sort(function(a,b){return a.t-b.t}),h="",ld="";if(!L.length)return'<p class="sub" style="text-align:center;margin-top:30px">还没有消息，说句话吧 💬</p>';L.forEach(function(m){var d=new Date(m.t),dd=iso(d);if(dd!=ld){ld=dd;h+='<div class="chd">'+(dd==iso()?"今天":dd)+"</div>"}h+='<div class="chm'+(m.f==uid?" me":"")+'"><div class="chb">'+esc(m.x)+'</div><div class="cht">'+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+"</div></div>"});return h}
+function chHtml(){var L=CHT.slice().sort(function(a,b){return a.t-b.t}),h="",ld="";if(!L.length)return'<div class="chempty"><div class="ce1">💌</div><b>这里还是空空的</b><span>跟 TA 说一句悄悄话吧，<br>点下面的小气泡也可以～</span></div>';L.forEach(function(m){var d=new Date(m.t),dd=iso(d);if(dd!=ld){ld=dd;h+='<div class="chd">'+(dd==iso()?"今天":dd)+"</div>"}h+='<div class="chm'+(m.f==uid?" me":"")+'"><div class="chb">'+esc(m.x)+'</div><div class="cht">'+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+"</div></div>"});return h}
 function chRender(){var l=$("chl");if(!l)return;l.innerHTML=chHtml();l.scrollTop=l.scrollHeight}
 function chat(){if(!ref)return toast("先绑定小家哦");chMark();var q=["在干嘛呀","想你了 💕","吃饭了吗","晚安 🌙","来找我玩"];ov('<b style="font-size:18px">💬 和 '+esc(pName())+' 聊天</b><div id="chl" class="chl"></div><div class="chq">'+q.map(function(x){return'<button class="ch" data-h="chq:'+esc(x)+'">'+esc(x)+"</button>"}).join("")+'</div><div class="row" style="gap:6px;margin-top:6px"><input id="chi" maxlength="200" placeholder="说点什么…" style="flex:1;margin:0"><button class="btn" data-h="chs">发送</button></div>',"chat");chRender();var i=$("chi");i.onkeydown=function(e){if(e.key=="Enter"){e.preventDefault();chSend(i.value)}};updAct()}
 function chSend(t){t=String(t||"").trim().slice(0,200);if(!t||!ref)return;if(Date.now()-(chSend.l||0)<400)return;chSend.l=Date.now();ref.collection("chat").add({f:uid,t:Date.now(),x:t}).then(function(){MYAC.chat=(MYAC.chat||0)+1;saveLater()}).catch(function(){toast("发送失败，检查网络")});snd("send");var i=$("chi");if(i)i.value="";sendEv("emo",{e:"💬"})}
@@ -2693,7 +2714,7 @@ var s2=await oref.get(),d2=JSON.parse(JSON.stringify(s2.data()));delete d2.mig;a
 await oref.update({mig:nc});await migSwitch(old,nc)}
 catch(e){try{logErr("mig",e)}catch(x){}}finally{MIGB=0}}
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=104;
+var APPV=105;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function chk(){if(shown||!/^https?:/.test(location.protocol))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()};document.body.appendChild(b)}).catch(function(){})}setTimeout(chk,3000);setInterval(chk,180000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()})})();
