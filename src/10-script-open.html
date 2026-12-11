@@ -32,7 +32,7 @@ var SH=[{id:"cafe",n:"咖啡店",e:"☕",x:190,y:1330,c:"#d9a066",d:"打工赚�
 {id:"carou",n:"旋转木马",e:"🎠",x:1900,y:500,c:"#e87a9a",d:"一起转圈圈",it:[{n:"一起坐旋转木马",e:"🎠",cost:30,sw:7}]},
 {id:"night",n:"夜市",e:"🏮",x:1110,y:450,c:"#e8484f",d:"消费：逛夜市吃小吃，增加亲密值",it:[]},
 {id:"park",n:"公园",e:"🌳",x:1340,y:450,c:"#7fcf80",d:"一起荡秋千、坐长椅",it:[]},
-{id:"hotair",n:"热气球",e:"🎈",x:2040,y:500,c:"#ff8fb1",d:"升空看全景",it:[{n:"热气球观光",e:"🎈",cost:80,sw:16}]});SH.forEach(function(h){SHM[h.id]=h});(function(){var POS={cafe:[800,230],flower:[940,230],bakery:[1080,230],ice:[1220,230],resto:[880,450],claw:[880,760],wheel:[1020,760],ring:[1160,760],cinema:[1368,960],ferris:[880,960],photo:[1020,960],fw:[1160,960],flowers:[1580,235],spa:[1740,235],star:[1900,235],tree:[2040,235],golf:[1580,468],arch:[1740,468],carou:[1900,468],hotair:[2040,468]};SH.forEach(function(h){var p=POS[h.id];if(p){h.x=p[0];h.y=p[1]}})})();
+{id:"hotair",n:"热气球",e:"🎈",x:2040,y:500,c:"#ff8fb1",d:"升空看全景",it:[{n:"热气球观光",e:"🎈",cost:80,sw:16}]});SH.forEach(function(h){SHM[h.id]=h});(function(){var POS={cafe:[800,230],flower:[940,230],bakery:[1080,230],ice:[1220,230],resto:[880,450],claw:[880,760],wheel:[1020,760],ring:[1160,760],cinema:[1300,760],ferris:[880,960],photo:[1020,960],fw:[1160,960],flowers:[1580,235],spa:[1740,235],star:[1900,235],tree:[2040,235],golf:[1580,468],arch:[1740,468],carou:[1900,468],hotair:[2040,468]};SH.forEach(function(h){var p=POS[h.id];if(p){h.x=p[0];h.y=p[1]}})})();
 (function(){var D=function(n,e,g,m,ds){return{n:n,e:e,g:g,m:m,ds:ds}},IT2={
 ice:[D("冰淇淋叠叠乐","🍦","ice","solo","冰淇淋球左右摇摆，看准时机叠高")],
 claw:[D("抓娃娃","🧸","claw","solo","瞄准放下爪子，抓到的娃娃换金币")],
@@ -51,7 +51,7 @@ flowers:[D("花海合影","🌸","flowerp","duo","在花海里拍张合照")],
 spa:[D("双人温泉","♨️","spa","duo","泡着温泉看飘雪")],
 star:[D("一起观星","🔭","stars","duo","连成一颗心的星座")],
 carou:[D("旋转木马","🎠","carou","duo","一起转圈圈")],
-night:[{n:"一起吃烤串",e:"🍢",cost:15,sw:2},{n:"双份珍珠奶茶",e:"🧋",cost:20,sw:3},{n:"芒果冰",e:"🥭",cost:12,sw:2},D("夜市摘灯笼","🏮","lantern","solo","点灯笼得分，别碰幽灵灯")],
+night:[{n:"一起吃烤串",e:"🍢",cost:15,sw:2},{n:"双份珍珠奶茶",e:"🧋",cost:20,sw:3},{n:"芒果冰",e:"🥭",cost:12,sw:2},D("夜市套圈圈","⭕","ringtoss","solo","看准圈圈的位置点击，套中小摊上的奖品")],
 park:[D("一起荡秋千","🎠","swing","duo","荡到同一个节奏"),D("长椅看夕阳","🪑","bench","duo","靠在一起看天黑"),D("共同画板","🎨","draw","duo","两个人一起自由涂鸦"),D("你画我猜","🖍️","guess","duo","轮流画画、轮流猜词"),D("狼人杀","🐺","wolf","duo","和 TA 加机器人一起玩"),D("狼人杀·人机局","🐺","wolf","solo","一个人也能玩，机器人陪你")],
 hotair:[D("热气球观光","🎈","hotair","duo","升空看全景")]};SH.forEach(function(h){if(IT2[h.id])h.it=IT2[h.id]})})();
 function rr(c,x,y,w,h,r,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();if(typeof f=="string"&&f.charAt(0)=="#"){c.save();c.clip();c.fillStyle="rgba(255,255,255,.14)";c.fillRect(x,y,w,h*.4);c.fillStyle="rgba(70,35,20,.09)";c.fillRect(x,y+h*.72,w,h*.28);c.restore();c.strokeStyle="rgba(90,50,30,.32)";c.lineWidth=1.3;c.stroke()}}
@@ -146,7 +146,7 @@ var $=function(i){return document.getElementById(i)},cv=$("cv"),g=cv.getContext(
 function prog(p){return Math.min(1,(Date.now()-p.t)/(CR[p.c].ms*(Date.now()<(S.bf||0)?.5:1)))}
 function fmt(s){return s<60?s+"s":Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function plotPos(i){return{x:210+(i%4)*110,y:770+((i/4)|0)*100}}
-var DOOR={x:300,y:445},STALL={x:1100,y:555},DOCK={x:750,y:1545},EXIT={x:320,y:872},WATER=[[330,1130,106,54],[70,150,60,38],[-130,840,114,66],[750,648,62,32],[1330,780,58,28]],PET={x:330,y:520,m:0,f:1},stuckN=0,lastPlay=0,camFree=null,mmDrag=false,MYXP=0,XPT=0,MYDQ={d:"",c:{},cl:{},z:{}},MYAC={cl:{}},lastXL=0,dqt=null,selChar=false,pdn=null;
+var DOOR={x:300,y:445},STALL={x:1100,y:555},DOCK={x:750,y:1545},EXIT={x:320,y:872},WATER=[[330,1130,106,54],[70,150,60,38],[-130,840,114,66],[750,648,62,32],[1300,966,58,28]],PET={x:330,y:520,m:0,f:1},stuckN=0,lastPlay=0,camFree=null,mmDrag=false,MYXP=0,XPT=0,MYDQ={d:"",c:{},cl:{},z:{}},MYAC={cl:{}},lastXL=0,dqt=null,selChar=false,pdn=null;
 function toast(t){if(/不够|失败/.test(t))snd("err");if(document.hidden)ntf(t);var e=$("toast");e.textContent=t;e.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(function(){e.style.opacity=0},1600)}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function save(k){$("coins").textContent=S.coins;if(!ref)return;var o={};(k||["coins"]).forEach(function(x){if(x=="coins")o["cn_"+uid]=S.coins-OTH;else if(x=="q")o["q_"+uid]=MYQ;else if(x=="sw")o["sw_"+uid]=MYSW;else if(x=="jb")o["jb_"+uid]=MYJB;else if(x=="st")o["st_"+uid]=MYST;else if(x=="xp")o["xp_"+uid]=MYXP;else if(x=="lg")o["lg_"+uid]=MYLG;else if(x=="md")o["md_"+uid]=MYMD;else if(x=="dq")o["dq_"+uid]=MYDQ;else if(x=="ac")o["ac_"+uid]=MYAC;else if(x=="wk")o["wk_"+uid]=MYWK;else if(x=="pet"){o.pets=S.pets;o.pa=S.pa}else if(x=="wh")o["wh_"+uid]=MYWH;else if(x=="od")o["od_"+uid]=MYOD;else if(/^p\d+$/.test(x))o[x]=S.plots[+x.slice(1)];else o[x]=S[x]});ref.update(o).catch(function(e){toast("保存失败（"+(e&&e.code||"无权限")+"）：请让对方给你「可编辑」权限")})}

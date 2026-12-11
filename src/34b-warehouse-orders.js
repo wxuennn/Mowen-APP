@@ -45,3 +45,8 @@ if(a.ph=="moor"&&o){var s2=wantTxt(o);c.save();c.font="bold 13px sans-serif";var
 if(a.ph=="load"){var n=a.ic.length;for(var j=0;j<n;j++){var u3=(el-j*.2)/.8;if(u3<=0||u3>=1)continue;var sx0=782,sy0=b[1]-14,ex=b[0]-8,ey=b[1]-44;c.font="18px serif";c.textAlign="center";c.fillText(a.ic[j],sx0+(ex-sx0)*u3,sy0+(ey-sy0)*u3-Math.sin(u3*Math.PI)*36)}
 if(el>1.2&&!a.pp){a.pp=1;pop("+"+a.pay+"🪙",(b[0]-cam.x)*Z,(b[1]-95-cam.y)*Z)}}}}
 ordEnsure();
+
+/* tapping a moored ship opens its order; dock button shows ready orders */
+function shipTap(w){if(!MYOD)return false;for(var i=0;i<3;i++){var o=MYOD.l[i];if(o&&SA[i].ph=="moor"&&Math.abs(w.x-BERTH[i][0])<100&&Math.abs(w.y-(BERTH[i][1]-20))<60){whUI("o");return true}}return false}
+function whBadge(){var el=$("whb");if(!el||!MYOD)return;var n=0;for(var i=0;i<3;i++){var o=MYOD.l[i];if(o&&ordHave(o))n++}var full=whCnt()>=whCap(),t=n?String(n):full?"!":"",s=el.querySelector(".bdg");if(!t){if(s)s.remove();return}if(!s){s=document.createElement("s");s.className="bdg";el.appendChild(s)}s.textContent=t}
+if($("whb")){$("whb").onclick=function(){whUI("w")};setInterval(whBadge,1500)}

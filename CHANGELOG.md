@@ -2,6 +2,17 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v68
+
+- Marshmallow roasting starts faster and speeds up quicker.
+- Piano: hearts no longer come back from combos (3 hearts per run); instructions updated.
+- Fixed the phone/unread badge numbers being struck through (the badge used an `<s>` tag).
+- Added a warehouse button in the right dock with a badge showing ready orders (or "!" when full); moored ships can be tapped to open their order.
+- Cinema is back at its original upper spot; the fountain returned to its old place.
+- Mini golf is easier (bigger hole, slower power bar, 5 strokes, bigger near-miss window).
+- Night market: lantern picking replaced by ring toss (aim a swinging hoop at moving prizes on three shelves).
+- Ice cream stacking got a new look (round scoops, waffle cone, bunting, sprinkles, cherry on top).
+
 ## v67
 
 - Joint decisions now need your partner's approval (a banner asks them "agree / think again"): adopting a pet, summoning another pet, buying home furniture, and shop purchases of 100 coins or more. Earning money never needs approval. If your partner is offline, the decision waits until they are online.
