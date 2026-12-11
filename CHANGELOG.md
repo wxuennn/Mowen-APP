@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v109
+- Fix: pinch zoom and the zoom buttons did nothing since v85 (the no-op resize guard also swallowed zoom changes); zoom can reach whole-map view again.
+- Popups are vertically centred again (removed the stale bottom padding).
+
 ## v108
 - Butterflies now rest on little flower tufts, fan their wings, and flutter away when you or your partner walk close; they only come out in daytime.
 
