@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v89
+- The sky now has room above the map so it is actually visible; night skies are brighter.
+
+## v88
+- Fix: the rainbow event no longer paints a huge arc over the street.
+- Daily sky: each day gets a different feature (rainbow, cotton-candy sky, birds, light rays, balloons by day; shooting stars, aurora, milky way, glowing moon by night) and dusk always glows.
+
 ## v87
 - Flicker diagnostics moved into the bug report text.
 - Top-left chips show only what is in progress; finished jobs (mine and my partner's) appear as tappable pills on the right under the dock, and the finished-job toasts are gone.
