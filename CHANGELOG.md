@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v94
+- Fix: tapping the map threw "editing is not defined" whenever a pet existed (found via the in-game bug report).
+
 ## v93
 - Falling petals only appear in sunny weather (snow stays in the Christmas season unless it rains).
 
