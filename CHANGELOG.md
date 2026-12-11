@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v84
+- Three new adventure games, each solo and duo: boat dash (boat shop), lost-pet search (pet salon), gift sokoban with 3 levels (gift shop).
+
 ## v83
 - Shop interiors come alive: shopkeeper speech bubbles, wandering pet/butterfly cameos, dusk and night lighting.
 - New mini-game genre: hedge maze (solo treasure hunt and duo race) at the play shop; tap a cell and the character auto-walks.
