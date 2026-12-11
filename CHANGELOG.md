@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v114
+- Android flicker (the real cause): the pre-rendered town was one ~4800x2300 px canvas, far larger than a phone GPU texture, so Chrome re-uploaded it every frame. It is now sliced into 1024 px tiles and only the tiles on screen are drawn; backdrop blur is also disabled on Android.
+- Shop buildings are solid: the character slides along them, and tap-to-walk finds a route around buildings (grid A*) instead of walking through them or giving up.
+
 ## v113
 - Sitting together on a bench or swing slowly raises closeness (+1 every ~100 s each, no daily cap).
 - Benches and swings get a parasol/roof: shade in strong daytime sun, rain cover in rain and storms; seated people put their own umbrella away.
