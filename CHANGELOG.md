@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v100
+- Cinema really moved left (earlier nudges had not been applied); balloon stall nudged left to keep a gap.
+
 ## v99
 - Buying food, gifts, tickets and pet care now plays a short tap-along scene (bites, unwrapping, tossing, releasing, shows, pet play) instead of only adding closeness.
 - Cinema moved further left.
