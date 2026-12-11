@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v79
+- The three classic cinema films (romance, comedy, adventure) are scripted story films like the daily ones.
+- Pop-up panels now stay clear of the bottom toast, so buttons at the bottom are no longer covered on small phones.
+
 ## v78
 - Every shop that used to be "buy it, get closeness" is now playable: cake decorating (dessert shop), gift wrapping (gift shop), wishing pond coin toss (wish pond), balloon inflating (balloon stall), book shelving (bookshop), nail painting (salon), gem cutting (jeweller), dolphin hoops (aquarium), BBQ skewers (night market) and a four-step pet spa (scrub, rinse, trim, photos). Each has a solo and a two-player (team score) version, except the pet spa.
 - Cinema: the twelve daily films are real animated short films now, with a title card, five story scenes, acting characters (the couple plus creatures), dialogue subtitles, camera moves, music and an end card (src/21b-films.js).
