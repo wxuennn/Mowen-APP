@@ -2,6 +2,16 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v113
+- Sitting together on a bench or swing slowly raises closeness (+1 every ~100 s each, no daily cap).
+- Benches and swings get a parasol/roof: shade in strong daytime sun, rain cover in rain and storms; seated people put their own umbrella away.
+- A "watch the sunset" chip appears while seated on a bench; the scene follows the current weather (sun, cloud, rain with umbrella, storm) and a daily palette and feature (balloon, shooting star or town lights).
+- The couple's shared daily goal (10 joint actions) shows progress on the Today board, rewards both partners (also the one who did not trigger it) and offers a group photo.
+- The group photo can be saved to the shared album and to the phone; every polaroid now carries a "茉温 Mowen" watermark in the corner.
+- Renamed the "东苑" area label to "小镇东边" (no real-world district names).
+- Android flicker when entering a game: backdrop blur is switched off and the world HUD hidden while a game is open, the game canvas gets its own layer and draws its first frame immediately.
+- Game scene subtitles moved up so they no longer cover the characters.
+
 ## v112
 - Night: dimmer street lamps; fence string lights now a single soft warm white.
 
