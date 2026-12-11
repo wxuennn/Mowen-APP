@@ -28,7 +28,8 @@ var NEW=[
 {id:"ktv",n:"唱歌屋",e:"🎤",c:"#d9509a",d:"一起唱歌 · 约会"},
 {id:"bowling",n:"保龄球馆",e:"🎳",c:"#e0604a",d:"一起打保龄球 · 约会"},
 {id:"bookshop",n:"书店",e:"📚",c:"#7a9a5a",d:"一起读一本书 · 约会"},
-{id:"salon",n:"造型屋",e:"💇",c:"#f08aa8",d:"一起做造型、美甲"},
+{id:"salon",n:"美甲店",e:"💅",c:"#f08aa8",d:"情侣美甲 · 单人或双人"},
+{id:"boutique",n:"服装店",e:"👗",c:"#9a6ad8",d:"帽子、披风、翅膀 · 买了就能穿"},
 {id:"jewel",n:"珠宝店",e:"💍",c:"#3a4a8a",d:"挑一件定情信物"},
 {id:"choco",n:"巧克力工坊",e:"🍫",c:"#8a5a3a",d:"打工赚钱：做巧克力卖给货船"},
 {id:"toy",n:"玩具店",e:"🧩",c:"#f0b840",d:"积木、玩偶 · 一起玩"},
@@ -39,7 +40,7 @@ NEW.forEach(function(h){h.x=0;h.y=0;h.it=[];SH.push(h);SHM[h.id]=h});
 var P={ /* work: west block, 3 columns x 3 rows */
 cafe:[-570,235],flower:[-370,235],bakery:[-170,235],ice:[-570,468],tea:[-370,468],bento:[-170,468],boba:[-570,706],noodle:[-370,706],boat:[-170,706],
 /* date: top street + plaza */
-petshop:[2570,235],petsalon:[2730,235],aquarium:[2890,235],ktv:[3050,235],bowling:[3210,235],bookshop:[2570,468],salon:[2730,468],jewel:[2890,468],boardg:[3050,468],mahjong:[2890,701],toy:[3210,468],dessert:[855,468],gift:[1125,468],wish:[1395,468],balloon:[1180,760],flowers:[800,235],spa:[940,235],star:[1080,235],tree:[1220,235],park:[1360,235],resto:[990,468],night:[1260,468],
+petshop:[2570,235],petsalon:[2730,235],aquarium:[2890,235],ktv:[3050,235],bowling:[3210,235],bookshop:[2570,468],salon:[2730,468],jewel:[2890,468],boardg:[3050,468],mahjong:[2890,701],boutique:[2730,701],toy:[3210,468],dessert:[855,468],gift:[1125,468],wish:[1395,468],balloon:[1180,760],flowers:[800,235],spa:[940,235],star:[1080,235],tree:[1220,235],park:[1360,235],resto:[990,468],night:[1260,468],
 carou:[880,760],hotair:[1030,760],cinema:[1330,760],ferris:[880,960],photo:[1030,960],fw:[1180,960],
 /* solo games: east block, upper half */
 claw:[1620,235],wheel:[1790,235],ring:[1960,235],play:[2130,235],golf:[2300,235],arch:[1620,468],piano:[1790,468],kite:[1960,468],marsh:[2130,468],gym:[2300,468],choco:[-370,940],
@@ -48,7 +49,7 @@ draw:[1620,706],wolf:[1790,706],race:[1960,706],duelarch:[2130,706],dragon:[2300
 var Z={cafe:"work",flower:"work",bakery:"work",ice:"work",tea:"work",bento:"work",boba:"work",noodle:"work",boat:"work",
 claw:"solo",wheel:"solo",ring:"solo",play:"solo",golf:"solo",arch:"solo",piano:"solo",kite:"solo",marsh:"solo",gym:"solo",
 draw:"duo",wolf:"duo",race:"duo",duelarch:"duo",dragon:"duo",camp:"duo",picnic:"duo",stage:"duo",
-petshop:"shop",petsalon:"shop",aquarium:"shop",ktv:"shop",bowling:"shop",bookshop:"shop",salon:"shop",jewel:"shop",choco:"work",boardg:"shop",mahjong:"shop",toy:"shop",dessert:"date",gift:"date",wish:"date",balloon:"date",flowers:"date",spa:"date",star:"date",tree:"date",resto:"date",night:"date",park:"date",carou:"date",hotair:"date",cinema:"date",ferris:"date",photo:"date",fw:"date",pet:"util"};
+petshop:"shop",petsalon:"shop",boutique:"shop",aquarium:"shop",ktv:"shop",bowling:"shop",bookshop:"shop",salon:"shop",jewel:"shop",choco:"work",boardg:"shop",mahjong:"shop",toy:"shop",dessert:"date",gift:"date",wish:"date",balloon:"date",flowers:"date",spa:"date",star:"date",tree:"date",resto:"date",night:"date",park:"date",carou:"date",hotair:"date",cinema:"date",ferris:"date",photo:"date",fw:"date",pet:"util"};
 SH.forEach(function(h){if(P[h.id]){h.x=P[h.id][0];h.y=P[h.id][1]}h.z=Z[h.id]||"util"});
 /* ---- art for the new shops: one hand-built look per shop, same watercolor style as the old ones ---- */
 function puff(c,x,y,r,col){blob(c,x,y,r,r*.85,col)}
@@ -132,8 +133,11 @@ rr(c,x+18,y-4,26,52,[6,6,0,0],"#546e3a");rr(c,x+22,y,18,44,[4,4,0,0],"#fff3d0");
 a:function(x,y,t){for(var i=0;i<2;i++){var p=(t*.3+i/2)%1;g.font="12px serif";g.textAlign="center";g.globalAlpha=1-p;g.fillText(i?"📖":"✨",x-20+i*40+Math.sin(t+i)*6,y-60-p*30);g.globalAlpha=1}}};
 SD.salon={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,74,10,"#fff0f4");poly(c,[[x-62,y-24],[x-36,y-58],[x+36,y-58],[x+62,y-24]],"#f08aa8");rr(c,x-60,y-26,120,8,4,"#d86a8a");
 rr(c,x-42,y-6,44,34,[16,16,4,4],"#d9ecff");rr(c,x-38,y-2,36,26,[13,13,3,3],"#eef8ff");c.font="16px serif";c.textAlign="center";c.fillText("💅",x-20,y+16);rr(c,x+10,y-4,28,52,[8,8,0,0],"#d86a8a");rr(c,x+14,y,20,44,[6,6,0,0],"#fff7fa");
-rr(c,x+48,y-36,8,76,3,"#fff");plaque(c,x,y-92,"造型屋")},
-a:function(x,y,t){var o=(t*30)%16;g.save();g.beginPath();g.roundRect(x+48,y-36,8,76,3);g.clip();for(var i=-2;i<8;i++){var yy=y-36+i*16+o;poly(g,[[x+48,yy],[x+56,yy-8],[x+56,yy],[x+48,yy+8]],i%2?"#e8484f":"#4f86c6")}g.restore();blob(g,x+52,y-40,6,5,"#f0c040");for(var j=0;j<3;j++){g.globalAlpha=.5+.5*Math.sin(t*3+j*2);g.font="11px serif";g.textAlign="center";g.fillText("✨",x-40+j*30,y-62+(j%2)*8);g.globalAlpha=1}}};
+rr(c,x+46,y+8,12,22,4,"#e8484f");rr(c,x+48,y,8,10,2,"#3a2a2a");rr(c,x+62,y+14,10,16,3,"#7ac0f0");rr(c,x+64,y+7,6,8,2,"#3a2a2a");plaque(c,x,y-92,"美甲店")},
+a:function(x,y,t){for(var j=0;j<3;j++){g.globalAlpha=.5+.5*Math.sin(t*3+j*2);g.font="11px serif";g.textAlign="center";g.fillText("✨",x-40+j*30,y-62+(j%2)*8);g.globalAlpha=1}}};
+SD.boutique={s:function(c,x,y){sh(c,x,y);rr(c,x-52,y-28,104,76,8,"#f6ecff");poly(c,[[x-64,y-26],[x-38,y-60],[x+38,y-60],[x+64,y-26]],"#9a6ad8");for(var i=0;i<6;i++)poly(c,[[x-64+i*21.3,y-26],[x-64+(i+.5)*21.3,y-26],[x-38+i*12.7,y-60]],i%2?"#b98af0":"#8a5ac8");rr(c,x-62,y-28,124,8,4,"#7a4ab0");
+rr(c,x-44,y-8,50,38,6,"#dfeeff");rr(c,x-40,y-4,42,30,4,"#f2f9ff");c.fillStyle="#e86a9a";c.beginPath();c.moveTo(x-23,y);c.lineTo(x-14,y);c.lineTo(x-8,y+24);c.lineTo(x-30,y+24);c.closePath();c.fill();blob(c,x-19,y-3,5,5,"#ffd8b8");rr(c,x+12,y-6,30,52,[8,8,0,0],"#7a4ab0");rr(c,x+16,y-2,22,46,[6,6,0,0],"#fff7fa");plaque(c,x,y-92,"服装店")},
+a:function(x,y,t){g.save();g.translate(x-52,y-14);g.rotate(Math.sin(t*2)*.12);g.font="15px serif";g.textAlign="center";g.fillText("👗",0,8);g.restore();for(var j=0;j<3;j++){g.globalAlpha=.5+.5*Math.sin(t*3+j*2);g.font="11px serif";g.textAlign="center";g.fillText("✨",x-40+j*30,y-66+(j%2)*8);g.globalAlpha=1}}};
 SD.jewel={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-30,100,78,8,"#2f3a6a");rr(c,x-52,y-32,104,8,3,"#e8c040");rr(c,x-52,y+40,104,8,3,"#e8c040");poly(c,[[x-62,y-30],[x-36,y-58],[x+36,y-58],[x+62,y-30]],"#3a4a8a");rr(c,x-60,y-32,120,6,3,"#e8c040");
 poly(c,[[x-14,y-64],[x+14,y-64],[x+20,y-76],[x,y-92],[x-20,y-76]],"#8ae0ff");poly(c,[[x-20,y-76],[x+20,y-76],[x,y-92]],"#c8f2ff");poly(c,[[x-20,y-76],[x+20,y-76],[x+14,y-64],[x-14,y-64]],"#5ac0e8");
 rr(c,x-42,y-10,50,36,5,"#1a2248");rr(c,x-38,y-6,42,28,4,"#2a3470");blob(c,x-24,y+10,6,4,"#8ae0ff");blob(c,x-8,y+10,5,3,"#ffb3c7");blob(c,x+0,y+4,2,2,"#e8c040");rr(c,x+16,y-6,28,54,[6,6,0,0],"#e8c040");rr(c,x+20,y-2,20,46,[4,4,0,0],"#1a2248");plaque(c,x,y-110,"珠宝店")},

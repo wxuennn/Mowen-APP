@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v80
+- Shop names, buildings and games now match: the old stylist is split into a nail salon (nail painting only) and a new clothing shop (costumes, west of the mahjong house); flower pairs moved to the flower shop and bubble match to the balloon stall, so the ring stall only has ring toss.
+- Costumes: the clothing shop sells santa hat, witch hat, chef hat, bunny ears, halo, hero cape, scarf and wings. Worn costumes show on the map and on the partner's screen (LK.ct travels with presence). Tap an owned item again to take it off.
+- Memory polaroids: finished films and good or two-player games save a polaroid-style keepsake photo to the shared album automatically (at most 8 a day).
+
 ## v79
 - The three classic cinema films (romance, comedy, adventure) are scripted story films like the daily ones.
 - Pop-up panels now stay clear of the bottom toast, so buttons at the bottom are no longer covered on small phones.

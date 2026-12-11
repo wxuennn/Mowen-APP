@@ -34,7 +34,7 @@ if(a.w=="A"||a.w=="B"){var bob=a.sw?Math.sin(t*2.4)*7:0;c.translate(0,bob);if(fl
 else{c.font=(a.sz||44)+"px serif";c.textAlign="center";var bob2=a.sw?Math.sin(t*2.4)*7:moving?Math.abs(Math.sin(t*9))*5:Math.sin(t*3)*2;c.translate(0,-bob2+(a.jmp?-Math.abs(Math.sin(t*6))*16:0));if(fl)c.scale(-1,1);if(a.rot)c.rotate(a.rot);c.fillText(a.w,0,0)}
 c.restore()}
 function mkFilm(idx,f,sc){var dur=0,starts=[];sc.forEach(function(s){starts.push(dur);dur+=s.d});var TD=2.4,ED=2.2,tot=dur+TD+ED,mel=[],sd=0;for(var q=0;q<f[0].length;q++)sd+=f[0].charCodeAt(q)*(q+3);for(q=0;q<16;q++){sd=(sd*1103515245+12345)>>>0;mel.push([60,62,64,67,69,72,74,76,64,69,67,72][(sd>>8)%12])}
-return{n:"《"+f[0]+"》",dur:tot,scene:1,init:function(G){G.mb=-1},
+return{n:"《"+f[0]+"》",dur:tot,scene:1,snapAt:TD+dur*.62,init:function(G){G.mb=-1},
 step:function(G){if(G.t>=0){var b=Math.floor(G.t/.6);if(b>G.mb){G.mb=b;var m=mel[b%mel.length];if(m&&b%2==0)ptone(m,.55);else if(m&&b%4==1)ptone(m-12,.4)}}if(G.t>=tot)gmFinish(G)},
 draw:function(c,w,h,t0,G){var t=Math.max(0,G.t),nm={A:(LK&&LK.n)||"小茉",B:(PL&&PL.n)||"小温"};c.fillStyle="#150d1c";c.fillRect(0,0,w,h);
 var k=Math.min((w-16)/VW,h*.64/VH),sw=VW*k,sh=VH*k,sx=(w-sw)/2,sy=Math.max(64,h*.075);
