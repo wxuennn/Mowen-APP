@@ -8,7 +8,7 @@ await p.goto('file://'+require('path').resolve(__dirname,'../index.html')+'');aw
 const ids=await p.evaluate("Object.keys(GAMES).map(function(k){return k+':'+(['movieR','movieC','movieA','ferris','spa','stars','fw','camp','picnic','carou','hotair','photo','flowerp','dinner','concert','quiz','archd','race','boatg'].indexOf(k)>=0?1:0)})");
 console.log(ids.join(' '));
 for(const it of ids){const [id,d]=it.split(':');
- try{await p.evaluate(`gmStart('${id}',${d=='1'},12345)`);await p.waitForTimeout(1800);
+ try{await p.evaluate(`S.coins=99999;gmStart('${id}',${d=='1'},12345)`);await p.waitForTimeout(1800);
  await p.touchscreen.tap(195,450);await p.waitForTimeout(300);await p.touchscreen.tap(120,500);await p.waitForTimeout(700);
  await p.screenshot({path:'g_'+id+'.png'});await p.evaluate("gmClose(true)")}catch(e){console.log('FAIL',id,e.message.slice(0,120));process.exitCode=1}}
 console.log('ERRS',JSON.stringify(errs.slice(0,5)));if(errs.length)process.exitCode=1;await b.close()})();

@@ -8,6 +8,7 @@
 - Horizon redesign: soft layered hills that fade into the sky, a ground edge that fades in instead of a hard line and a gentler haze band (also fixes the odd dark half-ellipses at night).
 - Area names shown for pet whereabouts now come from the real districts (打工街, 单人游戏区, 双人游戏区, 约会区, 购物街) instead of old hard-coded names.
 - Sky clouds no longer have a stray pointed tail (stray path segment between the ellipses), and hill/haze colours now change smoothly through dawn, day, dusk and night instead of jumping.
+- Games now cost an entry fee (solo 5, duo 8, films and scenes 12 coins; pet play stays free) so work income has a sink; games still only give closeness. The fee is shown on each game row, and a duo invite is declined when the partner cannot afford it.
 
 ## v113
 - Sitting together on a bench or swing slowly raises closeness (+1 every ~100 s each, no daily cap).
