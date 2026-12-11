@@ -14,4 +14,8 @@ check('every costume draws without errors',await p.evaluate("(function(){var c=d
 await p.evaluate("window.__ph=[];ref.collection=function(){return{add:function(d){window.__ph.push(d);return Promise.resolve({})}}}");
 await p.evaluate("gmStart('film3',false,5)");await p.waitForTimeout(300);await p.evaluate("G.xpre&&gmGo();G.t=28");await p.waitForTimeout(600);await p.evaluate("G.t=60");await p.waitForTimeout(1200);
 check('a finished film saves a polaroid to the album',await p.evaluate("window.__ph.length==1&&window.__ph[0].u.indexOf('data:image/jpeg')==0"));
+await p.evaluate("closeOv();if(G)gmClose(false);gmStart('film7',false,5)");await p.waitForTimeout(300);await p.evaluate("G.xpre&&gmGo();G.t=28.4");await p.waitForTimeout(700);
+check('interactive film waits for a choice',await p.evaluate("G.pk==-1&&G.off>0&&!G.ended"));
+await p.mouse.click(195,300);await p.waitForTimeout(400);
+check('tapping a choice button picks an ending',await p.evaluate("G.pk>=0"));
 console.log('ERRS',JSON.stringify(E));if(E.length)process.exitCode=1;await b.close()})();

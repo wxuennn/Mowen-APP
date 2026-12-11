@@ -11,7 +11,9 @@ wings:{n:"天使翅膀",e:"🪽",cost:70,b:function(x,y,m,t){var f=Math.sin(t*(m
 };
 function bobOf(m,t){return m?Math.abs(Math.sin(t*11))*4:Math.sin(t*2)*1.2}
 function hyOf(y,m,t){return y-41-bobOf(m,t)}
-function person(x,y,k,m,t,name){var c=k&&k.ct&&COS[k.ct];if(c&&c.b)c.b(x,y,m,t,k);person0(x,y,k,m,t,name);if(c&&c.f)c.f(x,y,m,t,k)}
+var UMB=0;
+function umbrella(x,y,m,t,k){var hy=hyOf(y,m,t),col=k&&k.g==1?"#ff7a9a":"#4f8fe0";g.strokeStyle="#6a4a3a";g.lineWidth=2;g.beginPath();g.moveTo(x+9,y-27);g.lineTo(x+4,hy-30);g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x-30,hy-30);g.quadraticCurveTo(x,hy-62,x+30,hy-30);g.quadraticCurveTo(x+15,hy-36,x,hy-30);g.quadraticCurveTo(x-15,hy-36,x-30,hy-30);g.fill();g.strokeStyle="rgba(255,255,255,.55)";g.lineWidth=1.2;g.beginPath();g.moveTo(x,hy-30);g.lineTo(x,hy-52);g.moveTo(x,hy-30);g.lineTo(x-18,hy-44);g.moveTo(x,hy-30);g.lineTo(x+18,hy-44);g.stroke()}
+function person(x,y,k,m,t,name){var c=k&&k.ct&&COS[k.ct];if(c&&c.b)c.b(x,y,m,t,k);person0(x,y,k,m,t,name);if(c&&c.f)c.f(x,y,m,t,k);if(UMB&&(k===LK||k===PL))umbrella(x,y,m,t,k)}
 function csList(){return Object.keys(COS).map(function(id){var c=COS[id];return{n:c.n,e:c.e,cost:c.cost,cs:id}})}
 function csAct(it){var own=MYAC.cos=MYAC.cos||{},id=it.cs;if(own[id]){LK.ct=LK.ct==id?"":id;persist();if(nr)nr.presence({lk:LK}).catch(function(){});toast(LK.ct?it.e+" 穿上了「"+it.n+"」，TA 也能看到":"脱下了「"+it.n+"」");return shop(curShop)}
 if(S.coins<it.cost)return toast("金币不够啦");S.coins-=it.cost;own[id]=1;LK.ct=id;persist();if(nr)nr.presence({lk:LK}).catch(function(){});save(["coins","ac"]);snd("buy");qc("buy");addXP(2);pop("-"+it.cost+"🪙",innerWidth/2,innerHeight*.45);toast(it.e+" 买到了「"+it.n+"」，已经穿上啦");for(var z=0;z<4;z++)setTimeout(function(){fx(innerWidth*(.3+Math.random()*.4),innerHeight*.5)},z*120);shop(curShop)}

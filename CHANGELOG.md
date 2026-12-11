@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v82
+- The map darkens into a blue night after dusk (using the existing time-of-day tint, which was computed but never drawn) and every shop gets a warm glow while it is dark.
+- When it rains the two characters carry umbrellas (pink or blue).
+
+## v81
+- Interactive films: eight films pause before the final scene and let you pick one of two endings (each with its own last scene and end card). In a two-player screening the first choice is synced to the partner; with no choice after 14 seconds one is picked at random.
+
 ## v80
 - Shop names, buildings and games now match: the old stylist is split into a nail salon (nail painting only) and a new clothing shop (costumes, west of the mahjong house); flower pairs moved to the flower shop and bubble match to the balloon stall, so the ring stall only has ring toss.
 - Costumes: the clothing shop sells santa hat, witch hat, chef hat, bunny ears, halo, hero cape, scarf and wings. Worn costumes show on the map and on the partner's screen (LK.ct travels with presence). Tap an owned item again to take it off.
