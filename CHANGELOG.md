@@ -2,6 +2,15 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v70
+
+- Room codes are now 8 characters. Existing rooms are upgraded automatically and nobody has to leave or start over: the first member to open the new version copies the room (main data, chat, album, journal, ledger, letters, Q&A) into a fresh random 8-character room and marks the old room with the new code. The partner follows by itself the next time they open the game. The nickname and encryption key move with the room. Joining with an old code that was already upgraded lands in the new room.
+- Tapping the day counter (top left) opens the "together" page (anniversary, milestones, journal) instead of showing the partner's online state.
+- Tapping your partner's line in the top-left chips opens their profile: online state and activity, weather, level, original name, and the nickname field (moved out of settings).
+
+- Filled the empty spots: four new dating shops with their own art and animation: dessert shop, gift shop, wishing well and a balloon stall in the plaza. They sell closeness for coins (cake, sundae, roses, teddy bear, wish lanterns, balloons, popcorn).
+- Removed the loose decorative hot-air balloon next to the dating street, which looked like the balloon ride game.
+
 ## v69
 
 - Map rebuilt: work shops on the left, games on the right, dating places in the middle. No more zone signboards or zone names in shop panels.
