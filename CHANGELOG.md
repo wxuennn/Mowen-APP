@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v106
+- Games: new audio layer for every mini-game (countdown ticks, GO chime, music-box background track with its own key and tempo per game, score sparkle and combo sounds, miss and lose sounds, tap feedback; all follow the sound switch).
+- Games: animated 3-2-1 countdown ring and a refined result card.
+
 ## v105
 - Popups: polished collection, chat (cozy wallpaper, gradient bubbles, friendly empty state), challenges (card rows, reward chips, pulsing claim buttons) and anniversary date fields.
 
