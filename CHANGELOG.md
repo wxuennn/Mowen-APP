@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v108
+- Butterflies now rest on little flower tufts, fan their wings, and flutter away when you or your partner walk close; they only come out in daytime.
+
 ## v107
 - Night shows fireflies only; petals fall only on sunny daytime and fade in and out smoothly instead of vanishing.
 - Phone reorganised into sections (daily check-in, memories, together); chat lives only in the dock.
