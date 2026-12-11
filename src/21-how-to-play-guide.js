@@ -131,7 +131,7 @@ function lunar(d){try{var p=new Intl.DateTimeFormat("en-u-ca-chinese",{month:"nu
 function season(d){d=d||new Date();var m=d.getMonth()+1,dd=d.getDate(),l=lunar(d);if(m==12&&dd>=20&&dd<=27)return"xmas";if(l[0]==12&&l[1]>=24||l[0]==1&&l[1]<=8)return"cny";if(l[0]==8&&l[1]>=12&&l[1]<=17)return"mid";if(m==2&&dd>=11&&dd<=15)return"val";if(m==8&&dd>=28||m==9&&dd<=1)return"mer";if(m==10&&dd>=25||m==11&&dd<=1)return"hal";return""}
 var SEAS=season(),SEMO={xmas:["🎄","⛄","🎁","🔔"],cny:["🏮","🧧","🏮","🐉"],mid:["🏮","🥮","🌕","🏮"],val:["💝","🌹","💌","💝"],mer:["🇲🇾","🎆","🇲🇾","🎇"],hal:["🎃","👻","🎃","🦇"]},SEHI={xmas:"🎄 圣诞快乐！雪花飘起来啦",cny:"🏮 新春快乐！村里挂满了灯笼",mid:"🥮 中秋快乐！一起赏月吧",val:"💝 情人节快乐！",mer:"🇲🇾 独立日快乐！",hal:"🎃 万圣节到啦，小心南瓜~"};
 setInterval(function(){SEAS=season()},600000);
-function dayHello(){if(!CODE||!MYAC||G||sc!="w"||MYAC.dh==iso())return;MYAC.dh=iso();var dl=dayDeal(),sh=dl&&SHM[dl.s],lc=CR[luckyCrop()];saveLater();toast((SEAS?SEHI[SEAS]+"　":"")+"今日："+(sh?sh.e+sh.n+" "+Math.round(dl.p*10)+"折":"")+(lc?"　🍀幸运作物 "+lc.e+" ×2":""));setTimeout(function(){var e=evnt();if(e)toast(e.e+" 天上出现了"+(["流星","彩虹","旅行商队"][e.ty])+"，去地图上找找看！")},4500)}
+function dayHello(){if(!CODE||!MYAC||G||sc!="w"||MYAC.dh==iso())return;MYAC.dh=iso();saveLater();if(SEAS&&SEHI[SEAS])toast(SEHI[SEAS])}
 setInterval(dayHello,20000);
 /* Daily showtimes: the cinema screens different films each day */
 var FILMS=[

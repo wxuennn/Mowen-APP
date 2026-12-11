@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v107
+- Night shows fireflies only; petals fall only on sunny daytime and fade in and out smoothly instead of vanishing.
+- Phone reorganised into sections (daily check-in, memories, together); chat lives only in the dock.
+- New "Today" board at the top of the phone: daily deal, lucky crop, visitor, sky events, festival, with go-there buttons and a badge on the phone button.
+- Dock slimmed down: guide and bug report moved into Settings (report badge on the settings button).
+
 ## v106
 - Games: new audio layer for every mini-game (countdown ticks, GO chime, music-box background track with its own key and tempo per game, score sparkle and combo sounds, miss and lose sounds, tap feedback; all follow the sound switch).
 - Games: animated 3-2-1 countdown ring and a refined result card.
