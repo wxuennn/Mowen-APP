@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v75
+- Mahjong in the board-game room (simplified Hong Kong style, one hand per game): play alone against three bots, or team up with your partner (seated opposite) against two bots. Win, pong, chi and self-draw are supported, with fan bonuses for self-draw, concealed hand, one-suit hands, dragons and seven pairs.
+
 ## v74
 - Toy shop now has real games: a block puzzle (solo) and a puzzle race where both players solve the same picture and the faster one wins.
 - New board-game room with aeroplane chess: play against a bot or against your partner (dice are seeded so both phones agree; roles are agreed automatically).

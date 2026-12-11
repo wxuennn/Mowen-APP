@@ -43,6 +43,20 @@ for(const id of ['ludo','ludod']){
   GAMES[G.id].draw(cv.getContext('2d'),390,780,1,G);return G.win>=0});
  check(id+' finishes with a winner',ok);
  await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
+// mahjong: solo vs bots and duo with a scripted partner both finish a hand
+for(const id of ['mj','mjd']){
+ await p.evaluate("gmStart('"+id+"',"+(id=='mjd')+",21)");await p.waitForTimeout(200);
+ const r=await p.evaluate(()=>{G.xpre=0;G.t=1;if(G.duo)window.__partner={x:1,y:1,m:0,s:'w',lk:{n:'B',g:0,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},gm:{id:'mjd',rv:G.rvv+.5,acts:[]}};
+  var cv=document.createElement('canvas');cv.width=390;cv.height=780;var ctx=cv.getContext('2d');
+  function pick(s){var h=G.hd[s];return h[h.length-1]}
+  for(var i=0;i<40000&&G&&G.ph!='end';i++){G.t+=.05;G.def.step(G,.05);
+   if(G.m>=0&&G.ph=='act'&&G.cur==G.m&&G.dl<=0){G.def.draw(ctx,390,780,1,G);var h=G.hd[G.m];var L=G.lay,k=h.length-1;var x=L.x0+(k%7)*L.tw+5,y=L.y0+Math.floor(k/7)*L.th+5;var tb=G.bt.filter(function(b){return b.a=='tsumo'})[0];if(tb)G.def.tap(G,tb.x+5,tb.y+5);else{G.def.tap(G,x,y);G.def.tap(G,x,y)}}
+   else if(G.m>=0&&G.ph=='claim'&&!G.cl[G.m]){G.def.draw(ctx,390,780,1,G);var wb=G.bt.filter(function(b){return b.a=='win'})[0]||G.bt.filter(function(b){return b.a=='pass'})[0];if(wb)G.def.tap(G,wb.x+5,wb.y+5)}
+   if(G.duo&&G.m>=0){var ps=G.m==0?2:0;if(G.ph=='act'&&G.cur==ps&&G.dl<=0){var pa=window.__partner.gm.acts;if(!pa.some(function(a){return a.ev==G.ev}))pa.push(G.def.isWin(G.hd[ps],G.ml[ps].length)?{ev:G.ev,ts:1}:{ev:G.ev,d:pick(ps)})}
+    if(G.ph=='claim'&&!G.cl[ps]){var pa2=window.__partner.gm.acts;if(!pa2.some(function(a){return a.ev==G.ev}))pa2.push({ev:G.ev,r:'pass'})}}}
+  return G.ph=='end'&&G.rv.length>0});
+ check(id+' hand reaches the end',r);
+ await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
 // hoop and bowling: auto-play until the result screen
 for(const id of ['badS','hoop','bowl','bowld','ktv','ktvd','fishfeed']){
  await p.evaluate("gmStart('"+id+"',"+(id=='bowld'||id=='ktvd')+",9)");await p.waitForTimeout(200);
