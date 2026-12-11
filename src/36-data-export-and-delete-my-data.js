@@ -5,4 +5,10 @@ function delMine(btn){if(!ref||!uid)return toast("还没有绑定小家");if(!wi
 
 
 /* Copy a problem report (version, device, recent errors) to the clipboard */
-function repBug(){var r="Mowen problem report\nversion: v"+APPV+"\nscreen: "+innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio+"\nua: "+navigator.userAgent+"\nroom: "+(CODE?"yes":"no")+"\nerrors ("+ERL.length+"):\n"+(ERL.join("\n")||"none");try{navigator.clipboard.writeText(r).then(function(){toast("问题报告已复制，发给开发者吧")},function(){prompt("复制这段报告",r)})}catch(x){toast("复制失败")}}
+function repText(){return"Mowen problem report\nversion: v"+APPV+"\nscreen: "+innerWidth+"x"+innerHeight+" dpr "+devicePixelRatio+"\nua: "+navigator.userAgent+"\nroom: "+(CODE?"yes":"no")+"\nerrors ("+ERL.length+"):\n"+(ERL.join("\n")||"none")}
+function repBug(){var r=repText();try{navigator.clipboard.writeText(r).then(function(){toast("问题报告已复制，发给开发者吧")},function(){prompt("复制这段报告",r)})}catch(x){toast("复制失败")}}
+/* standalone problem-report button in the dock: shows what the report says, then copies it */
+function esc2(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function repUI(){var n=ERL.length;ov('<b style="font-size:17px">🐞 问题报告</b><p class="sub">'+(n?"发现 "+n+" 条异常，下面是详情。复制后发给开发者就能定位问题。":"目前没有发现异常 👍 如果遇到卡顿或打不开，也可以复制发给开发者。")+'</p><pre id="rptx" style="text-align:left;white-space:pre-wrap;word-break:break-all;max-height:42vh;overflow:auto;background:#fff8ee;border-radius:12px;padding:10px;font-size:11px;line-height:1.5;margin:8px 0">'+esc2(repText())+'</pre><div class="row"><button class="ch" id="rpc">📋 复制报告</button>'+(n?'<button class="ch" id="rpz">清除记录</button>':"")+'</div><button class="bt" id="x">关闭</button>','rpt');$("rpc").onclick=repBug;if($("rpz"))$("rpz").onclick=function(){ERL.length=0;try{localStorage.removeItem("kgerr")}catch(e){}rpBadge();repUI()}}
+function rpBadge(){var el=$("rpb");if(!el)return;var s=el.querySelector(".bdg"),n=ERL.length;if(!n){if(s)s.remove();return}if(!s){s=document.createElement("s");s.className="bdg";el.appendChild(s)}s.textContent=n>9?"9+":String(n)}
+(function(){var b=$("rpb");if(b)b.onclick=repUI;setInterval(rpBadge,1500)})();

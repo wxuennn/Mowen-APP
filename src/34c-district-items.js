@@ -9,5 +9,5 @@ ring:["套圈","ringtoss/solo","bubble/solo","pairs/solo"],play:["whack/solo","r
 draw:["draw/duo","guess/duo"],wolf:["wolf/duo","wolf/solo"],race:["race/duo"],duelarch:["archd/duo"],dragon:["boatg/duo"],camp:["camp/duo"],picnic:["picnic/duo"],stage:["concert/duo"],park:["swing/duo","bench/duo"],night:["一起吃烤串","双份珍珠奶茶","芒果冰"],carou:["carou/duo"],hotair:["hotair/duo"],flowers:["flowerp/duo"]};
 Object.keys(L).forEach(function(id){var h=SHM[id];if(!h)return;h.it=L[id].map(function(k){return cat[k]}).filter(Boolean)});
 /* wording: the ring stall hosts the ring toss now */
-SHM.ring.d="套中有奖 · 单人小游戏";SHM.play.d="打地鼠、跑酷、云朵跳跳";SHM.golf.d="高尔夫 · 单人";SHM.arch.d="射箭练习 · 单人";SHM.boat.d="钓鱼 · 单人";SHM.camp.d="篝火夜话 · 双人";SHM.picnic.d="草坪野餐 · 双人";SHM.stage.d="听音乐会 · 双人";SHM.park.d="荡秋千、长椅看夕阳";SHM.night.d="一起吃夜市小吃 · 约会";SHM.ice.d="打工赚钱：做冰淇淋 · 叠叠乐";
+SHM.ring.d="套中有奖 · 单人小游戏";SHM.play.d="打地鼠、跑酷、云朵跳跳";SHM.golf.d="高尔夫 · 单人";SHM.arch.d="射箭练习 · 单人";SHM.boat.d="钓鱼赚钱 · 鱼可以卖给货船";SHM.camp.d="篝火夜话 · 双人";SHM.picnic.d="草坪野餐 · 双人";SHM.stage.d="听音乐会 · 双人";SHM.park.d="荡秋千、长椅看夕阳";SHM.night.d="一起吃夜市小吃 · 约会";SHM.ice.d="打工赚钱：做冰淇淋 · 叠叠乐";
 })();

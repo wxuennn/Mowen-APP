@@ -4,11 +4,15 @@
 
 ## v69
 
-- Map restructured into districts: a work street (job shops), a solo games zone (west), a duo games zone (east) and a dating zone (flowers, spa, stargazing, tree, restaurant, night market, park, plaza with cinema, ferris wheel, hot-air balloon, fountain). Zone signboards mark each area; the world is wider.
-- One function per shop: new shops (bento, boba tea, noodles, piano room, kite hill, marshmallow house, drawing studio, werewolf hall, star race park, archery duel, dragon boat dock) with their own art.
-- Shop jobs now produce products (coffee, bread, cake, bento, etc.) that go into the warehouse and can be requested by ships.
-- Gamble prizes pay closeness instead of coins; marshmallow, flower pairs and order taking are leisure games.
-- Cinema and fountain moved right, away from neighbouring shops. Palm trees no longer overlap shops or roads.
+- Map rebuilt: work shops on the left, games on the right, dating places in the middle. No more zone signboards or zone names in shop panels.
+- Work block (west): cafe, flowers, bakery, ice cream, tea, bento, boba, noodles and the lake cabin in a neat 3x3 grid with roads between rows and a lakeside park below.
+- Games block (east): single-player stalls on the top half, two-player houses on the bottom half, each half with its own ground colour (no more blue floor).
+- Dating street (middle top): flowers, hot spring, stargazing, wish tree, park, restaurant, night market. The plaza keeps the cinema, ferris wheel, balloon and fireworks.
+- All 11 new shops have hand-built art in the old watercolor style, each with its own animation (bento steam, boba bubbles, noodle steam, piano notes, kite, campfire, painter, bat and moon, falling stars, arrow, dragon boat).
+- Shop jobs produce goods for the dock orders; the lake cabin (fishing) is now a work shop.
+- The world is narrower again (no big empty field in the south-east); trees, ponds and flower beds fill the edges.
+- Settings moved under the warehouse button in the dock; the 🐞 problem report is its own dock button with a badge, and it shows the report text before you copy it.
+- Fixed the plain background showing above the sky when zoomed all the way out on tall phones.
 
 ## v68
 
