@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v77
+- Visual audit of all 45 games on a phone-sized screen; fixed the jigsaw target thumbnail overlapping the board.
+
 ## v76
 - Full mahjong (Hong Kong style) in its own new Mahjong House: chi, pong and kong (open, concealed, added), flower tiles with automatic replacement, seat and round winds, a proper fan table (self-draw, concealed hand, all-sequences, all-triplets, one-suit, dragons, winds, seven pairs, thirteen orphans, kong bonus, last-tile bonus, flowers), points with dealer doubling, and a 4-hand East round or a quick single hand. Solo against 3 bots, or team up with your partner against 2 bots.
 - The warehouse and cargo orders are now shared by the couple (legacy per-person warehouses are merged once), so you can fill orders together.
