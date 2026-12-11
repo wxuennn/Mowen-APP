@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v72
+- Every shop now opens with an animated interior picture (counter shops with lamps, shelves and staff, neon arcade booths, stages and cinema halls, outdoor and night scenes, an aquarium) with steam, bubbles, petals, stars, fire and fireworks effects.
+- Shop fronts get a doormat and flower pots so the streets look more lived in.
+
 ## v71
 
 - New bag (🎒 in the dock): coins, closeness, every pet with hunger and food stock, warehouse goods and orders, plus quick buttons that walk your character to the pet shop, the dock, the farm, home, the restaurant, the cinema and the work street. A red "!" shows on the bag when a hungry pet has no food.
