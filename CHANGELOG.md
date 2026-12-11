@@ -12,6 +12,7 @@
 - Android flicker when entering a game: backdrop blur is switched off and the world HUD hidden while a game is open, the game canvas gets its own layer and draws its first frame immediately.
 - Removed the four old decorative short benches that could not be sat on.
 - Tap-to-walk now routes around shop buildings instead of through them.
+- Calmer town: far fewer palms, trees and flower rings, smaller wildflowers, only six sittable seats (benches and swings) placed on road sides, and the old non-sittable decorative swings are gone.
 - Game scene subtitles moved up so they no longer cover the characters.
 
 ## v112
