@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v93
+- Falling petals only appear in sunny weather (snow stays in the Christmas season unless it rains).
+
 ## v92
 - Rainbow after rain, festival fireworks at night, evening fireflies.
 - Pet accessories (bought once, switchable) shown on the map and in the pet panel.
