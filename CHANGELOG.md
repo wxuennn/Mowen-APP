@@ -15,6 +15,7 @@
 - Calmer town: far fewer palms, trees and flower rings, smaller wildflowers, only six sittable seats (benches and swings) placed on road sides, and the old non-sittable decorative swings are gone.
 - Far fewer grass blades on the ground and along the road edges.
 - Removed the town greenery (trees, palms, bushes, hedge row, grass blades); the bench sunset button was removed again, the scene stays in the park shop.
+- A few tiny wildflowers dot the road edges; three seats moved to the seaside, the rest stay on road sides.
 - Game scene subtitles moved up so they no longer cover the characters.
 
 ## v112
