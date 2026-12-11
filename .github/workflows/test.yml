@@ -31,6 +31,7 @@ jobs:
           node tests/flow-costumes.js
           node tests/flow-tap-pet.js
           node tests/flow-seats.js
+          node tests/flow-path.js
           node tests/flow-migrate.js
           node tests/flow-pets.js
       - name: Smoke test every mini-game

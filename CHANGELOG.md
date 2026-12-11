@@ -10,6 +10,8 @@
 - The group photo can be saved to the shared album and to the phone; every polaroid now carries a "茉温 Mowen" watermark in the corner.
 - Renamed the "东苑" area label to "小镇东边" (no real-world district names).
 - Android flicker when entering a game: backdrop blur is switched off and the world HUD hidden while a game is open, the game canvas gets its own layer and draws its first frame immediately.
+- Removed the four old decorative short benches that could not be sat on.
+- Tap-to-walk now routes around shop buildings instead of through them.
 - Game scene subtitles moved up so they no longer cover the characters.
 
 ## v112
