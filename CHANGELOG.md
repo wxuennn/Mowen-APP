@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v102
+- Every popup panel: themed animated banner, spring-in entrance with staggered items, sparkles drifting behind the panel, blurred backdrop.
+
 ## v101
 - Purchase scenes polished: themed rooms and meadows, string lights, window, table with plate, glow, progress dots, nicer result banner.
 
