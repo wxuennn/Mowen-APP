@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v73
+- New sports games: co-op doubles badminton (two players, agree who guards which side; partner covers your misses and perfect timing earns bonus points), solo badminton practice, basketball shooting with a timing meter, and bowling (solo, plus a two-player score duel).
+- New gym building (badminton and basketball) in the games block; the bowling alley now hosts the bowling games.
+- Toast messages moved to the bottom of the screen and wrap on narrow phones so they no longer cover panel titles.
+
 ## v72
 - Every shop now opens with an animated interior picture (counter shops with lamps, shelves and staff, neon arcade booths, stages and cinema halls, outdoor and night scenes, an aquarium) with steam, bubbles, petals, stars, fire and fireworks effects.
 - Shop fronts get a doormat and flower pots so the streets look more lived in.

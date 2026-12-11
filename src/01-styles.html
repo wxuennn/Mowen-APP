@@ -23,7 +23,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:#f6c9a0;font-family:-a
 .star{position:absolute;font-size:34px;border:0;background:none;padding:0}
 .heart{position:fixed;font-size:28px;pointer-events:none;animation:up 1.8s ease-out forwards;z-index:9}
 @keyframes up{to{transform:translateY(-200px) scale(1.6);opacity:0}}
-#toast{position:fixed;top:92px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast{position:fixed;top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;text-align:center;line-height:1.35;z-index:80;background:var(--ink);color:#fff;padding:8px 16px;border-radius:18px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
 input{font:inherit;font-size:15px;padding:10px 12px;border-radius:14px;border:2px solid rgba(255,127,110,.35);background:#fff8;color:var(--ink);width:100%;margin:6px 0;user-select:text;-webkit-user-select:text}
 .row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}.row>span{font-size:13px;color:var(--sub);width:44px}
 .ch{border:2px solid transparent;background:#fff7;border-radius:14px;padding:7px 10px;font-size:14px;color:var(--ink);font-family:inherit;flex:none}.ch.on{border-color:var(--acc);background:#fff}.ch small{display:block;font-size:11px;color:var(--sub)}

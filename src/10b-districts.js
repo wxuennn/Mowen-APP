@@ -31,7 +31,8 @@ var NEW=[
 {id:"salon",n:"造型屋",e:"💇",c:"#f08aa8",d:"一起做造型、美甲"},
 {id:"jewel",n:"珠宝店",e:"💍",c:"#3a4a8a",d:"挑一件定情信物"},
 {id:"choco",n:"巧克力工坊",e:"🍫",c:"#8a5a3a",d:"手工巧克力 · 约会"},
-{id:"toy",n:"玩具店",e:"🧩",c:"#f0b840",d:"积木、玩偶 · 一起玩"}];
+{id:"toy",n:"玩具店",e:"🧩",c:"#f0b840",d:"积木、玩偶 · 一起玩"},
+{id:"gym",n:"体育馆",e:"🏸",c:"#4fa56a",d:"羽毛球双打、投篮 · 运动一下"}];
 NEW.forEach(function(h){h.x=0;h.y=0;h.it=[];SH.push(h);SHM[h.id]=h});
 var P={ /* work: west block, 3 columns x 3 rows */
 cafe:[-570,235],flower:[-370,235],bakery:[-170,235],ice:[-570,468],tea:[-370,468],bento:[-170,468],boba:[-570,706],noodle:[-370,706],boat:[-170,706],
@@ -39,11 +40,11 @@ cafe:[-570,235],flower:[-370,235],bakery:[-170,235],ice:[-570,468],tea:[-370,468
 petshop:[2570,235],petsalon:[2730,235],aquarium:[2890,235],ktv:[3050,235],bowling:[3210,235],bookshop:[2570,468],salon:[2730,468],jewel:[2890,468],choco:[3050,468],toy:[3210,468],dessert:[855,468],gift:[1125,468],wish:[1395,468],balloon:[1180,760],flowers:[800,235],spa:[940,235],star:[1080,235],tree:[1220,235],park:[1360,235],resto:[990,468],night:[1260,468],
 carou:[880,760],hotair:[1030,760],cinema:[1330,760],ferris:[880,960],photo:[1030,960],fw:[1180,960],
 /* solo games: east block, upper half */
-claw:[1620,235],wheel:[1790,235],ring:[1960,235],play:[2130,235],golf:[2300,235],arch:[1620,468],piano:[1790,468],kite:[1960,468],marsh:[2130,468],
+claw:[1620,235],wheel:[1790,235],ring:[1960,235],play:[2130,235],golf:[2300,235],arch:[1620,468],piano:[1790,468],kite:[1960,468],marsh:[2130,468],gym:[2300,468],
 /* duo games: east block, lower half */
 draw:[1620,706],wolf:[1790,706],race:[1960,706],duelarch:[2130,706],dragon:[2300,706],camp:[1705,940],picnic:[1960,940],stage:[2215,940]};
 var Z={cafe:"work",flower:"work",bakery:"work",ice:"work",tea:"work",bento:"work",boba:"work",noodle:"work",boat:"work",
-claw:"solo",wheel:"solo",ring:"solo",play:"solo",golf:"solo",arch:"solo",piano:"solo",kite:"solo",marsh:"solo",
+claw:"solo",wheel:"solo",ring:"solo",play:"solo",golf:"solo",arch:"solo",piano:"solo",kite:"solo",marsh:"solo",gym:"solo",
 draw:"duo",wolf:"duo",race:"duo",duelarch:"duo",dragon:"duo",camp:"duo",picnic:"duo",stage:"duo",
 petshop:"shop",petsalon:"shop",aquarium:"shop",ktv:"shop",bowling:"shop",bookshop:"shop",salon:"shop",jewel:"shop",choco:"shop",toy:"shop",dessert:"date",gift:"date",wish:"date",balloon:"date",flowers:"date",spa:"date",star:"date",tree:"date",resto:"date",night:"date",park:"date",carou:"date",hotair:"date",cinema:"date",ferris:"date",photo:"date",fw:"date",pet:"util"};
 SH.forEach(function(h){if(P[h.id]){h.x=P[h.id][0];h.y=P[h.id][1]}h.z=Z[h.id]||"util"});
@@ -77,6 +78,8 @@ SD.wolf={s:function(c,x,y){sh(c,x,y);rr(c,x-48,y-26,96,74,6,"#4a3f6a");for(var i
 a:function(x,y,t){blob(g,x,y-50,30,26,"rgba(255,233,168,"+(.12+Math.sin(t*2)*.05)+")");var bx=x+Math.cos(t*.9)*60,by=y-76+Math.sin(t*1.8)*8;g.fillStyle="#2f2850";g.beginPath();g.ellipse(bx,by,5,3,0,0,7);g.fill();var w=Math.sin(t*16)*5;poly(g,[[bx-2,by],[bx-12,by-w-3],[bx-7,by+2]],"#2f2850");poly(g,[[bx+2,by],[bx+12,by-w-3],[bx+7,by+2]],"#2f2850");if(Math.sin(t*3)>.4){blob(g,x-28,y+4,2.5,2.5,"#fff")}}};
 SD.race={s:function(c,x,y){sh(c,x,y);poly(c,[[x-56,y+48],[x-46,y-14],[x,y-52],[x+46,y-14],[x+56,y+48]],"#3a5ab0");poly(c,[[x-56,y+48],[x-46,y-14],[x-20,y-34],[x-14,y+48]],"#4a6ac4");for(var i=0;i<6;i++)blob(c,x-34+i*14,y-4+(i%2)*14,2.4,2.4,"#fff");rr(c,x-14,y+4,28,44,[14,14,0,0],"#ffd36e");rr(c,x-10,y+10,20,38,[10,10,0,0],"#2a2650");rr(c,x-4,y-70,8,22,2,"#8a5a3a");poly(c,[[x,y-96],[x+7,y-80],[x+24,y-78],[x+11,y-68],[x+15,y-52],[x,y-62],[x-15,y-52],[x-11,y-68],[x-24,y-78],[x-7,y-80]],"#ffd36e");[-1,1].forEach(function(d){poly(c,[[x+d*60,y+48],[x+d*60,y+20],[x+d*72,y+48]],"#f0b840")});plaque(c,x,y-110,"抢星星乐园")},
 a:function(x,y,t){for(var i=0;i<5;i++){var p=(t*.3+i*.2)%1;g.font=(10+i%3*3)+"px serif";g.textAlign="center";g.globalAlpha=Math.sin(p*3.14);g.fillText("⭐",x-50+i*25+Math.sin(t+i)*4,y-70+p*100);g.globalAlpha=1}blob(g,x,y-72,22,18,"rgba(255,230,120,"+(.14+Math.sin(t*4)*.06)+")")}};
+SD.gym={s:function(c,x,y){sh(c,x,y);rr(c,x-56,y-22,112,72,8,"#eaf6ec");rr(c,x-60,y-34,120,18,7,"#4fa56a");rr(c,x-60,y-34,120,6,3,"#6fc486");[-1,0,1].forEach(function(k){rr(c,x+k*34-12,y-6,24,22,4,"#bfe3f5");c.strokeStyle="#fff";c.lineWidth=2;c.beginPath();c.moveTo(x+k*34,y-6);c.lineTo(x+k*34,y+16);c.stroke()});rr(c,x-12,y+14,24,36,[10,10,0,0],"#7a5a3a");rr(c,x-8,y+18,16,32,[7,7,0,0],"#f6e2b8");c.strokeStyle="#c0392b";c.lineWidth=2;c.beginPath();c.ellipse(x-46,y+36,7,10,.5,0,7);c.stroke();c.strokeStyle="#6b4a32";c.beginPath();c.moveTo(x-42,y+44);c.lineTo(x-36,y+52);c.stroke();blob(c,x+46,y+38,9,9,"#ff9a4a");c.strokeStyle="#7a3a10";c.lineWidth=1;c.beginPath();c.arc(x+46,y+38,9,0,7);c.moveTo(x+37,y+38);c.lineTo(x+55,y+38);c.stroke();plaque(c,x,y-60,"体育馆")},
+a:function(x,y,t){var k=(t*.9)%1;g.font="18px serif";g.textAlign="center";g.fillText("🏸",x-30+k*60,y-44-Math.sin(k*3.14)*18)}};
 SD.duelarch={s:function(c,x,y){sh(c,x,y);rr(c,x-52,y-24,104,72,8,"#f2ead0");poly(c,[[x-62,y-22],[x,y-62],[x+62,y-22]],"#4f9a62");poly(c,[[x-62,y-22],[x-44,y-22],[x,y-52]],"#6ab87c");[-1,1].forEach(function(d){blob(c,x+d*30,y+8,19,19,"#fff");blob(c,x+d*30,y+8,15,15,"#e8484f");blob(c,x+d*30,y+8,10,10,"#fff");blob(c,x+d*30,y+8,5,5,"#e8484f");rr(c,x+d*30-2,y+26,4,22,1,"#8a5a3a")});rr(c,x-8,y-8,16,56,[8,8,0,0],"#7a4a32");c.strokeStyle="#6b4a32";c.lineWidth=3;c.beginPath();c.arc(x-52,y+34,14,-1.3,1.3);c.stroke();c.lineWidth=1;c.beginPath();c.moveTo(x-52+Math.cos(-1.3)*14,y+34+Math.sin(-1.3)*14);c.lineTo(x-52+Math.cos(1.3)*14,y+34+Math.sin(1.3)*14);c.stroke();plaque(c,x,y-88,"射箭对决")},
 a:function(x,y,t){var p=(t*.7)%1,ax=x-30+p*60,ay=y+8-Math.sin(p*3.14)*16;g.strokeStyle="#6b4a32";g.lineWidth=2;g.beginPath();g.moveTo(ax-10,ay);g.lineTo(ax+4,ay);g.stroke();poly(g,[[ax+4,ay-3],[ax+10,ay],[ax+4,ay+3]],"#888");blob(g,x+30,y+8,22,22,"rgba(255,230,120,"+(Math.max(0,p-.8)*1.5)+")")}};
 SD.dragon={s:function(c,x,y){sh(c,x,y);rr(c,x-50,y-26,100,48,6,"#e0604a");rr(c,x-56,y-34,112,10,4,"#b8402e");[-36,-12,12,36].forEach(function(dx){rr(c,x+dx-3,y-24,6,44,1,"#ffd36e")});rr(c,x-18,y-6,36,28,[18,18,0,0],"#7a2a22");rr(c,x-14,y-2,28,24,[14,14,0,0],"#ffe9a8");poly(c,[[x-62,y-30],[x,y-66],[x+62,y-30]],"#f4a03a");for(var i=0;i<5;i++)blob(c,x-40+i*20,y-34,5,5,"#e0604a");
