@@ -20,9 +20,32 @@ await p.evaluate("var s=G.sh[2];G.t=s.t0+s.F+.5;window.__partner.gm.h='001';G.de
 check('partner cover keeps the rally',await p.evaluate("G.lives==4&&G.combo==1"));
 await p.evaluate("var c=document.createElement('canvas');c.width=390;c.height=780;G.def.draw(c.getContext('2d'),390,780,1,G)");
 await p.evaluate("G.ended=true;G=null;document.getElementById('gm').style.display='none'");
+// pet salon needs a pet; chocolate workshop is a paid job with warehouse products
+await p.evaluate("S.pets=[];S.pet=null;S.coins=500;closeOv();shop('petsalon')");
+check('pet salon refuses without a pet',await p.evaluate("(function(){var c=S.coins;shopAct('b:0');return S.coins==c})()"));
+await p.evaluate("S.pets=[{id:'p1',t:'cat',n:'咪咪',fed:Date.now(),md:'f',love:0}];S.pa=0;S.pet=S.pets[0];shop('petsalon');shopAct('b:0')");
+check('pet salon with a pet raises love',await p.evaluate("S.pets[0].love>=6&&S.coins<500"));
+check('chocolate workshop is a work shop with products',await p.evaluate("SHM.choco.x<0&&SHM.choco.it.every(function(i){return i.ms&&PRD[i.pr]})"));
+// puzzle: solve by swapping, solo + duo
+for(const id of ['puzzle','puzzled']){
+ await p.evaluate("gmStart('"+id+"',"+(id=='puzzled')+",3)");await p.waitForTimeout(200);
+ const ok=await p.evaluate(()=>{G.xpre=0;G.t=1;var q=GAMES[G.id].draw;var cv=document.createElement('canvas');cv.width=390;cv.height=780;q(cv.getContext('2d'),390,780,1,G);
+  for(var s=0;s<12;s++){var j=G.pm.indexOf(s);if(j!=s){var g0=G.def.geo(G),a=[g0.ox+(s%3+.5)*g0.ts,g0.oy+(Math.floor(s/3)+.5)*g0.ts],b=[g0.ox+(j%3+.5)*g0.ts,g0.oy+(Math.floor(j/3)+.5)*g0.ts];G.def.tap(G,a[0],a[1]);G.def.tap(G,b[0],b[1])}}
+  return G.dn>0});
+ check(id+' can be solved',ok);
+ await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
+// aeroplane chess: solo vs bot plays to the end; duo roles from random values
+for(const id of ['ludo','ludod']){
+ await p.evaluate("gmStart('"+id+"',"+(id=='ludod')+",5)");await p.waitForTimeout(200);
+ const ok=await p.evaluate(()=>{G.xpre=0;G.t=1;if(G.duo){window.__partner={x:1,y:1,m:0,s:'w',lk:{n:'B',g:0,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},gm:{id:'ludod',rv:G.rv+.5,mv:null}}}
+  var cv=document.createElement('canvas');cv.width=390;cv.height=780;for(var i=0;i<30000&&G&&G.win<0;i++){G.t+=.05;G.def.step(G,.05);if(G.m>=0&&G.cp==G.m){if(G.st=='roll'||G.st=='pick'){if(G.st=='roll')G.def.tap(G,10,10);else{var L=[0,1].filter(function(k){return G.ps[G.m][k]<26});for(var z=0;z<L.length;z++){var q=G.def.pxy(G,G.m,L[z]);G.def.tap(G,q[0],q[1])}}}}
+   else if(G.duo&&G.m>=0&&G.st=='pick'){var pp=G.cp;var Lg=[0,1].filter(function(k){return G.ps[pp][k]<26&&(G.ps[pp][k]>=0||G.d==6)});window.__partner.gm.mv={k:G.k,i:Lg.length?Lg[0]:-1}}}
+  GAMES[G.id].draw(cv.getContext('2d'),390,780,1,G);return G.win>=0});
+ check(id+' finishes with a winner',ok);
+ await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
 // hoop and bowling: auto-play until the result screen
-for(const id of ['badS','hoop','bowl','bowld']){
- await p.evaluate("gmStart('"+id+"',"+(id=='bowld')+",9)");await p.waitForTimeout(200);
+for(const id of ['badS','hoop','bowl','bowld','ktv','ktvd','fishfeed']){
+ await p.evaluate("gmStart('"+id+"',"+(id=='bowld'||id=='ktvd')+",9)");await p.waitForTimeout(200);
  const ok=await p.evaluate(async()=>{G.xpre=0;G.t=0;for(var i=0;i<9000&&G&&!G.ended;i++){G.t+=.05;G.last=performance.now();if(i%9==0&&G.def.tap)G.def.tap(G,G.w*.5,G.h*.5);G.def.step(G,.05);}return !!(G&&G.ended)});
  check(id+' reaches the end screen',ok);
  await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}

@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v74
+- Toy shop now has real games: a block puzzle (solo) and a puzzle race where both players solve the same picture and the faster one wins.
+- New board-game room with aeroplane chess: play against a bot or against your partner (dice are seeded so both phones agree; roles are agreed automatically).
+- Chocolate workshop is now a paid job (chocolates, truffles, chocolate fondue) that fills the warehouse and cargo orders; it moved into the work block, which gained a fourth row and a southern road.
+- Pet salon only serves people who own a pet, and its services raise the pets' affection.
+- KTV hosts a rhythm game (solo or duet), and the aquarium has a fish-feeding game.
+
 ## v73
 - New sports games: co-op doubles badminton (two players, agree who guards which side; partner covers your misses and perfect timing earns bonus points), solo badminton practice, basketball shooting with a timing meter, and bowling (solo, plus a two-player score duel).
 - New gym building (badminton and basketball) in the games block; the bowling alley now hosts the bowling games.

@@ -82,7 +82,7 @@ SI.bento=C(["wood","#fbeed6","#f0dcb4"],WD,["#a84e2c","#c9663a"],["🍱","🍙",
 SI.boba=C(["dots","#fdeaf1","#f9d4e2"],["check","#fff","#fcd9e6"],["#c85f8a","#f2a0c0"],["🧋","🍹","🧊"],["🧋","🍵","🍓","🥭"],"🧑‍🍳","bubbles","奶茶");
 SI.noodle=C(["wood","#8a5a3a","#6a4228"],["wood","#a8764a","#8a5a3a"],["#3f4a5e","#5a6a82"],["🍜","🥟","🥢"],["🏮","🍜","🏮","🍶"],"👨‍🍳","steam","面馆",{lg:"255,170,100"});
 SI.dessert=C(["dots","#ffeef4","#fbd9e6"],["check","#fff","#f9d4e2"],["#c85f8a","#f2a0c0"],["🍰","🍨","🧁"],["🍰","🧁","🍩","🍓"],"🧑‍🍳","hearts","甜点");
-SI.choco=C(["brick","#7a4a30","#5a3422"],WD,["#4a2a1a","#6a3e28"],["🍫","🫕","☕"],["🍫","🍬","🍭","🍩"],"🧑‍🍳","steam","巧克力");
+SI.choco=C(["brick","#7a4a30","#5a3422"],WD,["#4a2a1a","#6a3e28"],["🍫","🫕","🍬"],["🍫","🍬","🍭","🍩"],"🧑‍🍳","steam","巧克力");
 SI.tea=C(["stripe","#e8dcf8","#cdb8ee"],["carpet","#7a62b8","#5a4a98"],["#6a52a8","#8a72c8"],["🫖","🍵","🔮"],["🔮","📜","🧪","🍃"],"🧙","sparkle","魔法",{night:1});
 SI.resto=C(["stripe","#f0d4c8","#e0b8a8"],["check","#8a3a30","#6a2a24"],["#7a3a30","#a8584a"],["🕯️","🍷","🍽️"],["🍷","🍾","🥂","🍇"],"🤵","candle","餐厅",{lg:"255,180,100"});
 SI.gift=C(["dots","#efe6fb","#dccbf5"],["carpet","#b8a0e8","#9a82d0"],["#7a5ab8","#a98ae0"],["🎁","🧸","💐"],["🎀","🧸","🎁","💝"],"🧑‍💼","sparkle","礼物");
@@ -125,6 +125,7 @@ SI.balloon=O(["#ffd9ec","#fff6f9"],GR,[["🎠",60,96,34,"none"],["🍿",250,106,
 SI.aquarium=Wt("#6fc8e8","#1f5a9a",["🐠","🐟","🐡","🦈","🐬"],[["🪸",40,116,26],["🪸",300,118,26],["🌿",90,120,22]],"");
 SI.ktv=Hl(320,"🎤","KTV","notes");
 SI.bowling=S(["stripe","#fff3ea","#f0d8c8"],["wood","#e0b878","#c8985a"],"🎳",["🏆","🎳","🥇","🎳"],"sparkle");
+SI.boardg=S(["dots","#e8f0fb","#d0e0f6"],["check","#fff","#cfe0f6"],"🎲",["✈️","♟️","🎴","🏁"],"confetti",{z:60});
 SI.gym=S(["stripe","#eaf6ec","#cfe8d4"],["wood","#e0b878","#c8985a"],"🏸",["🏀","🏆","🏸","🥇"],"sparkle",{z:64});
 })();
 function siHtml(id){return'<canvas id="sci" width="680" height="280" style="width:100%;height:auto;aspect-ratio:680/280;border-radius:16px;display:block;margin:6px 0 4px;box-shadow:0 2px 10px rgba(90,50,20,.18)"></canvas>'}

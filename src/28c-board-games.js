@@ -1,0 +1,59 @@
+/* ---- Board and puzzle games: block puzzle (solo / duo race) and aeroplane chess (vs bot / vs partner) ---- */
+(function(){
+function lerp(a,b,k){return a+(b-a)*k}
+function hsh(a,b){var x=Math.imul(a^0x9e3779b9,2246822507)^Math.imul(b+0x7f4a7c15,3266489909);x=Math.imul(x^x>>>15,2246822507);x=Math.imul(x^x>>>13,3266489909);return((x^x>>>16)>>>0)/4294967296}
+/* ===== block puzzle: 3 x 4 tiles, tap two tiles to swap them ===== */
+var PW=240,PH=320;
+function pic(c,k){var i,g2;
+if(k==0){g2=c.createLinearGradient(0,0,0,PH*.6);g2.addColorStop(0,"#ffb199");g2.addColorStop(1,"#ffe3b8");c.fillStyle=g2;c.fillRect(0,0,PW,PH);blob(c,170,90,34,34,"#fff3c0");blob(c,170,90,50,50,"rgba(255,243,192,.35)");cloud(c,50,60,.9);cloud(c,120,40,.6);c.fillStyle="#8fcf86";c.beginPath();c.moveTo(0,190);c.quadraticCurveTo(80,150,160,190);c.quadraticCurveTo(210,175,240,190);c.lineTo(240,PH);c.lineTo(0,PH);c.fill();c.fillStyle="#6fb872";c.beginPath();c.moveTo(0,240);c.quadraticCurveTo(120,205,240,245);c.lineTo(240,PH);c.lineTo(0,PH);c.fill();rr(c,60,170,90,80,6,"#fff0d8");poly(c,[[50,172],[105,120],[160,172]],"#e0604a");rr(c,92,205,26,45,[12,12,0,0],"#7a4a32");rr(c,70,185,18,18,3,"#9fd8ff");rr(c,122,185,18,18,3,"#9fd8ff");rr(c,160,100,10,60,3,"#8a5a3a");blob(c,165,96,28,26,"#5fa860");rr(c,190,275,6,25,2,"#fff");[[20,270,"#ff7a8a"],[50,290,"#ffd36e"],[200,262,"#c79bff"],[225,298,"#ff7a8a"]].forEach(function(f){flower(c,f[0],f[1],f[2],7)})}
+else if(k==1){g2=c.createLinearGradient(0,0,0,PH*.5);g2.addColorStop(0,"#8fd0ff");g2.addColorStop(1,"#e8f6ff");c.fillStyle=g2;c.fillRect(0,0,PW,PH);cloud(c,60,50,1);cloud(c,170,90,.7);blob(c,190,40,22,22,"#ffe27a");g2=c.createLinearGradient(0,150,0,PH);g2.addColorStop(0,"#5ab8e0");g2.addColorStop(1,"#2f7ab0");c.fillStyle=g2;c.fillRect(0,150,PW,PH-150);c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=2;for(i=0;i<8;i++){c.beginPath();c.moveTo(10+i*30,175+(i%3)*40);c.quadraticCurveTo(25+i*30,168+(i%3)*40,40+i*30,175+(i%3)*40);c.stroke()}poly(c,[[110,100],[110,190],[165,190]],"#fff");poly(c,[[104,110],[104,190],[70,190]],"#ffb3c7");rr(c,60,190,120,18,[0,0,10,10],"#c0604a");rr(c,108,90,3,100,1,"#8a5a3a");c.fillStyle="#f3dca0";c.beginPath();c.ellipse(120,PH,150,60,0,Math.PI,0,false);c.fill();c.font="30px serif";c.textAlign="center";c.fillText("🐚",40,290);c.fillText("⭐",200,300);c.fillText("🦀",150,285)}
+else{g2=c.createLinearGradient(0,0,0,PH);g2.addColorStop(0,"#d9f0ff");g2.addColorStop(1,"#c8ecc0");c.fillStyle=g2;c.fillRect(0,0,PW,PH);cloud(c,150,40,.8);c.fillStyle="#8fd08a";c.fillRect(0,170,PW,150);var cs=["#ff7a8a","#ffd36e","#c79bff","#fff","#ffb3c7","#7aa8ff"];for(i=0;i<26;i++){var fx=(i*53)%230+10,fy=185+((i*37)%125);rr(c,fx-1,fy,2,18,1,"#5a9a52");flower(c,fx,fy,cs[i%6],8+(i%3))}c.font="34px serif";c.textAlign="center";c.fillText("🦋",70,110);c.fillText("🐝",170,140);c.fillText("🌈",120,70)}}
+function cloud(c,x,y,s){blob(c,x-14*s,y+3*s,16*s,10*s,"rgba(255,255,255,.95)");blob(c,x+14*s,y+3*s,18*s,11*s,"rgba(255,255,255,.95)");blob(c,x,y-5*s,18*s,13*s,"rgba(255,255,255,.95)")}
+function pzOk(G){for(var i=0;i<12;i++)if(G.pm[i]!=i)return false;return true}
+function pzRight(G){var n=0;for(var i=0;i<12;i++)if(G.pm[i]==i)n++;return n}
+function pzGeo(G){var ts=Math.min(G.w*.28,(G.h-170)/4);return{ts:ts,ox:(G.w-ts*3)/2,oy:92}}
+function mkPuzzle(duo){return{geo:pzGeo,n:duo?"拼图比赛":"积木拼图",e:"🧩",again:duo?0:1,st:[70,120],
+how:["点一块拼图，再点另一块，它们会互换位置","把所有拼块换回正确位置，拼出右上角那幅画","越快、步数越少，分数越高"],
+init:function(G){G.pk=Math.floor(G.rnd()*3);var a=[0,1,2,3,4,5,6,7,8,9,10,11],i,j,t;do{for(i=11;i>0;i--){j=Math.floor(G.rnd()*(i+1));t=a[i];a[i]=a[j];a[j]=t}}while(pzRight({pm:a})>2);G.pm=a;G.sel=-1;G.mv=0;G.dn=0;G.fl=0;G.t0=0},
+pub:function(G){return{pr:pzRight(G),dn:G.dn||0}},
+tap:function(G,x,y){if(G.dn)return;var q=pzGeo(G),cx=Math.floor((x-q.ox)/q.ts),cy=Math.floor((y-q.oy)/q.ts);if(cx<0||cx>2||cy<0||cy>3)return;var s=cy*3+cx;if(G.sel<0){G.sel=s;snd("harvest")}else if(G.sel==s)G.sel=-1;else{var t=G.pm[G.sel];G.pm[G.sel]=G.pm[s];G.pm[s]=t;G.fl=G.t;G.fs=[G.sel,s];G.sel=-1;G.mv++;snd("coin");buz();if(pzOk(G)){G.dn=Math.round(G.t*10)/10;G.pops.push({t:G.t,x:G.w/2,y:G.h*.5,s:"拼好啦！"});fxp(G,G.w/2,G.h*.45,"#ffd36e",24);snd("win")}}},
+step:function(G,dt){if(G.t<0)return;if(G.dn){G.et=(G.et||0)+dt;if(G.et>1.2)gmFinish(G);return}var p=duo?pgm():null;if(p&&p.dn&&G.t>p.dn+12){G.dn=0;G.lost=1;gmFinish(G)}},
+draw:function(c,w,h,t,G){dsky(c,w,h,[255,243,222],[250,220,180]);var q=pzGeo(G),ts=q.ts,i;rr(c,q.ox-8,q.oy-8,ts*3+16,ts*4+16,16,"#c98a52");rr(c,q.ox-4,q.oy-4,ts*3+8,ts*4+8,12,"#f6e2b8");
+for(i=0;i<12;i++){var tx=q.ox+(i%3)*ts,ty=q.oy+Math.floor(i/3)*ts,id=G.pm[i];c.save();c.beginPath();c.roundRect(tx+1.5,ty+1.5,ts-3,ts-3,7);c.clip();c.translate(tx-(id%3)*ts+1.5,ty-Math.floor(id/3)*ts+1.5);c.scale(ts*3/PW,ts*4/PH);var sc=1;c.save();pic(c,G.pk);c.restore();c.restore();c.save();c.strokeStyle=G.sel==i?"#ff5a7a":id==i&&!G.dn?"rgba(90,200,110,.9)":"rgba(255,255,255,.7)";c.lineWidth=G.sel==i?4:id==i?3:1.5;c.beginPath();c.roundRect(tx+1.5,ty+1.5,ts-3,ts-3,7);c.stroke();if(G.sel==i){c.fillStyle="rgba(255,90,122,.18)";c.fill()}c.restore()}
+rr(c,w-76,60,64,84,8,"#fff");c.save();c.beginPath();c.roundRect(w-72,64,56,76,5);c.clip();c.translate(w-72,64);c.scale(56/PW,76/PH);pic(c,G.pk);c.restore();c.fillStyle="#7a4a3a";c.font="bold 10px sans-serif";c.textAlign="center";c.fillText("目标",w-44,154);
+var pg=duo?pgm():null,tm=G.dn||Math.max(0,G.t);ghud(c,G,"步数 "+G.mv+" · 正确 "+pzRight(G)+"/12",Math.floor(tm)+" 秒");if(duo){var pr=pg?pg.pr||0:0;rr(c,16,h-34,w-32,10,5,"rgba(255,255,255,.4)");rr(c,16,h-34,(w-32)*pzRight(G)/12,10,5,"#ff9db4");rr(c,16,h-20,(w-32)*pr/12,10,5,"#7aa8ff");c.fillStyle="#7a4a3a";c.font="11px sans-serif";c.textAlign="left";c.fillText("我",16,h-38);c.fillText("TA "+pr+"/12",16,h-4)}},
+fin:function(G){if(duo){var p=pgm(),pd=p&&p.dn?p.dn:0,win=G.dn&&(!pd||G.dn<pd),tie=G.dn&&pd&&G.dn==pd;return{title:win?"🏆 你先拼好啦":tie?"🤝 同时完成":"💪 TA 更快",lines:["你："+(G.dn?G.dn+" 秒 · "+G.mv+" 步":"没拼完")+"　TA："+(pd?pd+" 秒":"还没拼完")],coins:win?24:10,sweet:6,xp:3}}var sc=Math.max(10,Math.round(200-G.dn*1.5-G.mv));G.score=sc;return{title:"🧩 拼好啦",lines:["用时 "+G.dn+" 秒 · "+G.mv+" 步","得分 "+sc],coins:Math.min(50,Math.round(sc/3)),sweet:0,xp:2}}}}
+GAMES.puzzle=mkPuzzle(0);GAMES.puzzled=mkPuzzle(1);
+/* ===== aeroplane chess (2 planes each, ring of 24 cells + 2 home cells) ===== */
+var ST=[0,12],HOME=[[[1,1],[2,2]],[[5,5],[4,4]]],DONE=26,LC=["#ff7a9a","#5a9ae8"];
+function rc(i){return i<=6?[i,0]:i<=12?[6,i-6]:i<=18?[6-(i-12),6]:[0,6-(i-18)]}
+function die(G,k){return 1+Math.floor(hsh(G.sd,k)*6)}
+function ring(p,pos){return(ST[p]+pos)%24}
+function legal(G,p,d){var r=[];for(var i=0;i<2;i++){var s=G.ps[p][i];if(s>=DONE)continue;if(s<0){if(d==6)r.push(i)}else r.push(i)}return r}
+function sim(G,p,i,d){var a=G.ps[p][i],b=a<0?0:a+d,cap=-1;if(b<24){var o=G.ps[1-p];for(var j=0;j<2;j++)if(o[j]>=0&&o[j]<24&&ring(1-p,o[j])==ring(p,b))cap=j}return{to:b,cap:cap}}
+function apply(G,i){var p=G.cp,d=G.d,ex=d==6;if(i>=0){var r=sim(G,p,i,d);G.ps[p][i]=Math.min(DONE,r.to);if(r.cap>=0){G.ps[1-p][r.cap]=-1;G.pops.push({t:G.t,x:G.w/2,y:G.h*.4,s:"撞飞对手！"});snd("err")}else snd("harvest");if(G.ps[p][0]>=DONE&&G.ps[p][1]>=DONE){G.win=p;G.et=0}}G.k++;if(!ex)G.cp=1-G.cp;G.st="roll";G.wt=0;G.d=die(G,G.k)}
+function cell(G,gx,gy){var s=Math.min(G.w*.92,G.h*.56),u=s/7,ox=(G.w-s)/2,oy=G.h*.2;if(G.m==1){gx=6-gx;gy=6-gy}return[ox+gx*u+u/2,oy+gy*u+u/2,u]}
+function pxy(G,p,i){var s=G.ps[p][i];if(s<0){var base=cell(G,3,3),u=base[2],y=p==G.m?G.h*.9:G.h*.1+20;return[G.w/2+(i?1:-1)*u*1.0,y,u]}if(s>=DONE){var c0=cell(G,3,3);return[c0[0]+(i?1:-1)*c0[2]*.22,c0[1]+(p==G.m?1:-1)*c0[2]*.1,c0[2]]}var g2=s<24?rc(ring(p,s)):HOME[p][s-24];return cell(G,g2[0],g2[1])}
+function mkLudo(duo){return{pxy:pxy,n:duo?"飞机棋对战":"飞机棋",e:"✈️",again:duo?0:1,
+how:["每个人有 2 架飞机，先把两架都飞到中间的终点就赢","掷到 6 才能起飞，而且 6 可以再掷一次","落在对手的飞机上，会把它撞回机场","点骰子掷骰，再点要走的飞机"],
+init:function(G){G.sd=Math.floor(G.rnd()*1e9);G.ps=[[-1,-1],[-1,-1]];G.k=0;G.cp=0;G.d=die(G,0);G.st="roll";G.wt=0;G.win=-1;G.rv=Math.random();G.m=duo?-1:0;G.mvr=null;G.et=0;G.ra=0},
+pub:function(G){return{rv:G.rv,mv:G.mvr}},
+tap:function(G,x,y){if(G.m<0||G.win>=0||G.cp!=G.m)return;if(G.st=="roll"){G.st="rolling";G.wt=0;snd("harvest");return}if(G.st=="pick"){var L=legal(G,G.m,G.d);for(var n=0;n<L.length;n++){var q=pxy(G,G.m,L[n]);if(Math.hypot(q[0]-x,q[1]-y)<q[2]*.75){G.mvr={k:G.k,i:L[n]};apply(G,L[n]);return}}}},
+step:function(G,dt){if(G.t<0)return;if(G.win>=0){G.et+=dt;if(G.et>1.4)gmFinish(G);return}var p=duo?pgm():null;if(G.m<0){if(p&&p.rv!=null)G.m=G.rv<p.rv?0:1;return}G.wt+=dt;var mine=G.cp==G.m;
+if(G.st=="roll"){if(!mine&&G.wt>1)G.st="rolling",G.wt=0}
+else if(G.st=="rolling"){if(G.wt>.7){G.st="pick";G.wt=0;var L=legal(G,G.cp,G.d);if(!L.length){G.pops.push({t:G.t,x:G.w/2,y:G.h*.45,s:"没有能走的飞机"});G.st="pass"}}}
+else if(G.st=="pass"){if(G.wt>1){if(mine)G.mvr={k:G.k,i:-1};apply(G,-1)}}
+else if(G.st=="pick"){var L2=legal(G,G.cp,G.d);if(mine){if(L2.length==1&&G.wt>.7){G.mvr={k:G.k,i:L2[0]};apply(G,L2[0])}}else if(!duo){if(G.wt>.9){var best=L2[0],sc=-1;L2.forEach(function(i){var r=sim(G,G.cp,i,G.d),v=(r.cap>=0?100:0)+(r.to>=DONE?50:0)+(G.ps[G.cp][i]<0?40:0)+r.to;if(v>sc){sc=v;best=i}});apply(G,best)}}else if(p&&p.mv&&p.mv.k==G.k)apply(G,p.mv.i)}},
+draw:function(c,w,h,t,G){dsky(c,w,h,[210,235,255],[255,236,214]);cloud(c,w*.2,h*.1,.8);cloud(c,w*.8,h*.14,.6);var s=Math.min(w*.92,h*.56),u=s/7,ox=(w-s)/2,oy=h*.2,i,k;rr(c,ox-10,oy-10,s+20,s+20,22,"rgba(120,80,50,.18)");rr(c,ox-6,oy-6,s+12,s+12,20,"#fff8ee");
+function cp(gx,gy,col,r){var q=cell(G,gx,gy);blob(c,q[0],q[1],u*.4,u*.4,col);if(r){c.strokeStyle="rgba(120,80,50,.25)";c.lineWidth=1.5;c.beginPath();c.arc(q[0],q[1],u*.4,0,7);c.stroke()}}
+for(i=0;i<24;i++){var g2=rc(i);cp(g2[0],g2[1],i==ST[0]?LC[0]:i==ST[1]?LC[1]:i%2?"#fdebd0":"#f6dcb0",1)}
+for(var pp=0;pp<2;pp++)HOME[pp].forEach(function(g2){cp(g2[0],g2[1],LC[pp]+"88",1)});var cc=cell(G,3,3);blob(c,cc[0],cc[1],u*.62,u*.62,"#ffe27a");c.font=(u*.7)+"px serif";c.textAlign="center";c.fillText("🏁",cc[0],cc[1]+u*.25);
+[0,1].forEach(function(pl){var hy=pl==G.m?h*.9:h*.1+20;rr(c,w/2-u*1.7,hy-u*.6,u*3.4,u*1.2,u*.6,LC[pl]+"44");c.fillStyle="#7a4a3a";c.font="bold 11px sans-serif";c.textAlign="center";c.fillText(pl==G.m?"我的机场":"TA 的机场",w/2,hy+u*.95)});
+var L=G.m>=0&&G.cp==G.m&&G.st=="pick"?legal(G,G.m,G.d):[];
+for(var q=0;q<2;q++)for(i=0;i<2;i++){var xy=pxy(G,q,i),lift=Math.sin(t*3+i+q)*2,hi=q==G.m&&L.indexOf(i)>=0;if(hi){c.fillStyle="rgba(255,255,255,.7)";c.beginPath();c.arc(xy[0],xy[1],u*.55+Math.sin(t*6)*2,0,7);c.fill()}blob(c,xy[0],xy[1]+u*.2,u*.3,u*.1,"rgba(0,0,0,.18)");blob(c,xy[0],xy[1]+lift,u*.38,u*.38,LC[q]);c.font=(u*.52)+"px serif";c.textAlign="center";c.fillText("✈️",xy[0],xy[1]+lift+u*.18)}
+var dx=w/2,dy=h*.2+s+u*.9,rolling=G.st=="rolling",dv=rolling?1+Math.floor(t*14)%6:G.d,sh2=rolling?Math.sin(t*40)*3:0;rr(c,dx-24+sh2,dy-24,48,48,10,"#fff");c.strokeStyle="#c98a52";c.lineWidth=2;c.beginPath();c.roundRect(dx-24+sh2,dy-24,48,48,10);c.stroke();var P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};P[dv].forEach(function(a){blob(c,dx+a[0]*12+sh2,dy+a[1]*12,4,4,dv==6?"#e8484f":"#3a2a30")});
+var msg=G.m<0?"正在确定先后手…":G.win>=0?"":G.cp==G.m?(G.st=="roll"?"轮到你了，点一下掷骰子":G.st=="pick"?"点一架要走的飞机":G.st=="pass"?"这次没法走":""):(duo?"TA 在思考…":"对手在思考…");c.font="bold 14px sans-serif";c.fillStyle="#7a4a3a";c.textAlign="center";c.fillText(msg,w/2,dy+44);
+var m=G.m<0?0:G.m,dn=function(q){return G.ps[q].filter(function(z){return z>=DONE}).length};ghud(c,G,"我 "+dn(m)+"/2 到达",(duo?"TA ":"对手 ")+dn(1-m)+"/2")},
+fin:function(G){var win=G.win==G.m;return{title:win?"🏆 你赢啦":"💪 "+(duo?"TA":"对手")+"赢了",lines:["飞机棋 "+G.k+" 回合"],coins:win?(duo?30:20):8,sweet:duo?6:3,xp:duo?3:2}}}}
+GAMES.ludo=mkLudo(0);GAMES.ludod=mkLudo(1);
+})();

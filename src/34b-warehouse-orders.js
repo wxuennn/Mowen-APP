@@ -4,7 +4,7 @@
 var MYWH={},MYOD=null,SA=[{ph:"moor",t:0},{ph:"moor",t:0},{ph:"moor",t:0}],BERTH=[[880,1300],[880,1410],[880,1520]],
 OSH=[{n:"海风号",c:"#ff8fa3",cp:"小海"},{n:"白鸥号",c:"#6fb7e9",cp:"阿鸥"},{n:"珍珠号",c:"#b79af0",cp:"珍珠姐"},{n:"朝阳号",c:"#ffb347",cp:"老张"},{n:"星河号",c:"#58c9a6",cp:"星星"},{n:"椰风号",c:"#e58f6a",cp:"阿椰"}],
 whTab="o",whQ={},whDel=null;
-var PRD={coffee:{n:"美式咖啡",e:"☕",sell:11,lv:1},latte:{n:"拿铁",e:"🥛",sell:27,lv:2},bouquet:{n:"花束",e:"💐",sell:19,lv:1},arrange:{n:"插花",e:"🌷",sell:44,lv:3},bread:{n:"面包",e:"🥐",sell:15,lv:1},cake:{n:"蛋糕",e:"🎂",sell:41,lv:2},icecream:{n:"冰淇淋",e:"🍦",sell:27,lv:2},onigiri:{n:"饭团",e:"🍙",sell:12,lv:1},bento:{n:"便当",e:"🍱",sell:34,lv:3},boba:{n:"珍珠奶茶",e:"🧋",sell:20,lv:2},fruittea:{n:"水果茶",e:"🍹",sell:38,lv:3},noodles:{n:"拉面",e:"🍜",sell:23,lv:2},dumpling:{n:"水饺",e:"🥟",sell:50,lv:3},fish:{n:"鲜鱼",e:"🐟",sell:12,lv:1}};
+var PRD={coffee:{n:"美式咖啡",e:"☕",sell:11,lv:1},latte:{n:"拿铁",e:"🥛",sell:27,lv:2},bouquet:{n:"花束",e:"💐",sell:19,lv:1},arrange:{n:"插花",e:"🌷",sell:44,lv:3},bread:{n:"面包",e:"🥐",sell:15,lv:1},cake:{n:"蛋糕",e:"🎂",sell:41,lv:2},icecream:{n:"冰淇淋",e:"🍦",sell:27,lv:2},onigiri:{n:"饭团",e:"🍙",sell:12,lv:1},bento:{n:"便当",e:"🍱",sell:34,lv:3},boba:{n:"珍珠奶茶",e:"🧋",sell:20,lv:2},fruittea:{n:"水果茶",e:"🍹",sell:38,lv:3},noodles:{n:"拉面",e:"🍜",sell:23,lv:2},dumpling:{n:"水饺",e:"🥟",sell:50,lv:3},fish:{n:"鲜鱼",e:"🐟",sell:12,lv:1},chocbar:{n:"手工巧克力",e:"🍫",sell:14,lv:1},truffle:{n:"松露巧克力",e:"🍬",sell:30,lv:2},fondue:{n:"巧克力火锅",e:"🫕",sell:50,lv:3}};
 function ITM(k){return CR[k]||PRD[k]||{n:k,e:"📦",sell:5,lv:99}}
 function whCap(){return 20+6*(LVL()-1)}
 function whCnt(){var n=0;for(var k in MYWH)n+=MYWH[k]||0;return n}
