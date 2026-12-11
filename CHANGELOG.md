@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v86
+- Settings: flicker diagnostics panel (launch count, resize events, foreground/background switches) to pin down the Android home-screen issue.
+- Panels keep more bottom clearance so toasts no longer cover tall dialogs.
+
 ## v85
 - Either partner can collect a finished shop job (guarded by a transaction so it is paid only once).
 - Dark mode no longer changes the design: the app always uses the light look and opts out of forced dark.
