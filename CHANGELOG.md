@@ -2,6 +2,14 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v69
+
+- Map restructured into districts: a work street (job shops), a solo games zone (west), a duo games zone (east) and a dating zone (flowers, spa, stargazing, tree, restaurant, night market, park, plaza with cinema, ferris wheel, hot-air balloon, fountain). Zone signboards mark each area; the world is wider.
+- One function per shop: new shops (bento, boba tea, noodles, piano room, kite hill, marshmallow house, drawing studio, werewolf hall, star race park, archery duel, dragon boat dock) with their own art.
+- Shop jobs now produce products (coffee, bread, cake, bento, etc.) that go into the warehouse and can be requested by ships.
+- Gamble prizes pay closeness instead of coins; marshmallow, flower pairs and order taking are leisure games.
+- Cinema and fountain moved right, away from neighbouring shops. Palm trees no longer overlap shops or roads.
+
 ## v68
 
 - Marshmallow roasting starts faster and speeds up quicker.
