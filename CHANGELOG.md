@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v103
+- Popup polish pass: settings panel grouped into cards, banner icons no longer collide with the close button or titles.
+
 ## v102
 - Every popup panel: themed animated banner, spring-in entrance with staggered items, sparkles drifting behind the panel, blurred backdrop.
 
