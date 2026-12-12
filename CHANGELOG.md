@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v119
+- The update check now runs every 30 seconds (and on focus, reconnect and page show, plus 2 s after start) instead of every 3 minutes; tapping the update button first flushes pending saves.
+
 ## v118
 - Every shop block is now a strict grid: shared rows (y 235 / 475 / 715 / 945), even column spacing inside each block, shop doors a fixed distance above the street, and the plaza streets moved to match.
 - Daily tasks have a "前往" button that walks the player to where the task can be done (farm, dock, a game shop, the pet, or the interaction panel).
