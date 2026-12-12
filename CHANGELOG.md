@@ -10,6 +10,7 @@
 - Sky clouds no longer have a stray pointed tail (stray path segment between the ellipses), and hill/haze colours now change smoothly through dawn, day, dusk and night instead of jumping.
 - Games now cost an entry fee (solo 5, duo 8, films and scenes 12 coins; pet play stays free) so work income has a sink; games still only give closeness. The fee is shown on each game row, and a duo invite is declined when the partner cannot afford it.
 - Horizon haze rebuilt from soft, full cloud puffs (they used to be flat half-ellipses that cut off at the ground), more of them and blended into the hills, so there is no visible dividing line.
+- Bigger horizon: much taller layered hills in front of the sky and a larger, thicker mist band that covers more of the transition (shops stay clear).
 
 ## v113
 - Sitting together on a bench or swing slowly raises closeness (+1 every ~100 s each, no daily cap).
