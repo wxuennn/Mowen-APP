@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v116
+- In rain and storms the sun (or moon) is hidden behind dark clouds; about one rain in eight is a sun shower where the sun stays visible.
+- The sandy shore between hills and ground is thinner.
+
 ## v115
 - Horizon redesign: soft layered hills that fade into the sky, a ground edge that fades in instead of a hard line and a gentler haze band (also fixes the odd dark half-ellipses at night).
 - Area names shown for pet whereabouts now come from the real districts (打工街, 单人游戏区, 双人游戏区, 约会区, 购物街) instead of old hard-coded names.
