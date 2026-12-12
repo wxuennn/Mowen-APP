@@ -2,7 +2,7 @@
 /* fences are walls too; only the gate gaps can be walked through */
 function fenceRects(){var o=[];function H(xa,xb,y){o.push({x0:xa,x1:xb,y0:y-5,y1:y+5})}function V(x,ya,yb){o.push({x0:x-5,x1:x+5,y0:ya,y1:yb})}
 H(146,340,690);H(450,624,690);H(146,624,1034);H(440,640,252);V(440,252,404);V(640,252,404);H(440,495,404);H(565,640,404);
-H(2510,3290,1150);V(3290,880,1150);return o}
+H(2570,3240,1150);V(3240,880,1150);return o}
 function shopRects(){if(!shopRects.c)shopRects.c=SH.map(function(h){return{x0:h.x-56,x1:h.x+56,y0:h.y-66,y1:h.y+36}}).concat([{x0:172,x1:432,y0:150,y1:420},{x0:648,x1:692,y0:650,y1:740}],fenceRects());return shopRects.c}
 function inRect(r,x,y,m){return x>r.x0-m&&x<r.x1+m&&y>r.y0-m&&y<r.y1+m}
 function solidAt(x,y,m){var R=shopRects();for(var i=0;i<R.length;i++)if(inRect(R[i],x,y,m))return true;return false}

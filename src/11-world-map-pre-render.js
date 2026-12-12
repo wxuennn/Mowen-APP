@@ -53,24 +53,24 @@ c.fillStyle="rgba(90,60,30,.1)";c.beginPath();c.roundRect(150,702,470,340,40);c.
 function fence(x0,y0,x1,y1,gap){var n=Math.round(Math.hypot(x1-x0,y1-y0)/26),prev=-9,pp=null;c.strokeStyle="#b98355";c.lineWidth=3;for(var q=0;q<=n;q++){var px=x0+(x1-x0)*q/n,py=y0+(y1-y0)*q/n;if(gap&&(gap.h?px>gap[0]&&px<gap[1]:py>gap[0]&&py<gap[1]))continue;if(pp&&prev==q-1){c.beginPath();c.moveTo(pp[0],pp[1]-4);c.lineTo(px,py-4);c.moveTo(pp[0],pp[1]+4);c.lineTo(px,py+4);c.stroke()}rr(c,px-3,py-12,6,22,2,"#c99a68");prev=q;pp=[px,py]}}
 (function(){var g1=[340,450];g1.h=1;fence(146,690,624,690,g1);var g2=[495,565];g2.h=1;fence(440,404,640,404,g2)})();fence(146,1034,624,1034);fence(440,252,640,252);fence(440,252,440,404);fence(640,252,640,404);
 // Pet pasture (south-east corner): fenced meadow with toys; pets sent there by the player play here
-(function(){c.save();c.translate(-10,0);var x0=2470,y0=880,w=830,h=270,i;
+(function(){c.save();c.translate(-10,0);var x0=2520,y0=880,w=730,h=270,i;
 c.fillStyle="rgba(70,110,50,.14)";c.beginPath();c.roundRect(x0-4,y0+8,w+8,h+6,46);c.fill();
 var pg=c.createLinearGradient(0,y0,0,y0+h);pg.addColorStop(0,"#c4ec98");pg.addColorStop(1,"#aee084");c.fillStyle=pg;c.beginPath();c.roundRect(x0,y0,w,h,44);c.fill();
 c.save();c.beginPath();c.roundRect(x0,y0,w,h,44);c.clip();c.fillStyle="rgba(255,255,255,.16)";for(i=0;i<14;i+=2)c.fillRect(x0+i*60,y0,60,h);c.restore();
 for(i=0;i<46;i++)flower(c,x0+30+rnd()*(w-60),y0+24+rnd()*(h-48),["#fff","#ffe28a","#ffc2d4"][i%3],2.2+rnd()*1.2);
 // pond, bed, tunnel, ramp, hoop, bowls, toys
-blob(c,3150,1080,70,28,"#e9dcb0");blob(c,3150,1078,60,22,"#9fdcec");blob(c,3140,1072,28,8,"rgba(255,255,255,.4)");
-blob(c,3260,1000,34,20,"rgba(120,70,50,.18)");blob(c,3260,996,32,19,"#f2b8c8");blob(c,3260,994,20,11,"#ffe3ea");
+blob(c,3100,1080,70,28,"#e9dcb0");blob(c,3100,1078,60,22,"#9fdcec");blob(c,3090,1072,28,8,"rgba(255,255,255,.4)");
+blob(c,3190,1000,34,20,"rgba(120,70,50,.18)");blob(c,3190,996,32,19,"#f2b8c8");blob(c,3190,994,20,11,"#ffe3ea");
 c.fillStyle="#e8863a";c.beginPath();c.ellipse(2660,1070,52,40,0,Math.PI,0);c.fill();c.fillStyle="#f6a65c";c.beginPath();c.ellipse(2660,1070,38,28,0,Math.PI,0);c.fill();c.fillStyle="#5a3a28";c.beginPath();c.ellipse(2660,1070,26,20,0,Math.PI,0);c.fill();blob(c,2660,1072,52,7,"rgba(70,40,20,.2)");
 poly(c,[[2850,1100],[2930,1100],[2930,1066]],"#7ab0e8");poly(c,[[2850,1100],[2900,1100],[2930,1066]],"#9cc6f2");
 c.strokeStyle="#e0604a";c.lineWidth=6;c.beginPath();c.ellipse(3020,990,22,26,0,0,7);c.stroke();rr(c,3015,1014,10,26,2,"#8a5a3a");
 rr(c,2590,1000,26,9,4,"#e88a8a");rr(c,2590,1009,26,4,2,"rgba(0,0,0,.14)");blob(c,2600,1004,7,2.5,"#c06a50");
 c.save();c.translate(2780,1010);c.rotate(-.4);rr(c,-16,-4,32,8,4,"#fff7ea");blob(c,-16,-4,6,5,"#fff7ea");blob(c,-16,4,6,5,"#fff7ea");blob(c,16,-4,6,5,"#fff7ea");blob(c,16,4,6,5,"#fff7ea");c.restore();
 blob(c,2960,1060,18,6,"#ffd36e");blob(c,2960,1058,13,4,"#fff1b0");
-[[2560,960,"#ff7a8a"],[3110,950,"#6fb0f0"],[2880,1120,"#ffd84a"]].forEach(function(q){blob(c,q[0],q[1]+7,9,3,"rgba(0,0,0,.14)");blob(c,q[0],q[1],8,8,q[2]);blob(c,q[0]-3,q[1]-3,3,2.5,"rgba(255,255,255,.7)")});
+[[2600,960,"#ff7a8a"],[3110,950,"#6fb0f0"],[2880,1120,"#ffd84a"]].forEach(function(q){blob(c,q[0],q[1]+7,9,3,"rgba(0,0,0,.14)");blob(c,q[0],q[1],8,8,q[2]);blob(c,q[0]-3,q[1]-3,3,2.5,"rgba(255,255,255,.7)")});
 // fence with a gate gap, sign at the gate
 /* open on the top and left so nobody gets stuck: fence only the back (bottom and right) */fence(x0+60,y0+h,x0+w,y0+h);fence(x0+w,y0,x0+w,y0+h);
-rr(c,2493,y0+10,74,24,7,"#c98a52");rr(c,2493,y0+10,74,5,2,"#dcb182");c.fillStyle="#fff7ea";c.font="bold 13px sans-serif";c.textAlign="center";c.fillText("🐾 宠物草场",2530,y0+27);rr(c,2518,y0+34,4,22,1,"#8a5a3a");rr(c,2538,y0+34,4,22,1,"#8a5a3a");c.restore()})();
+rr(c,2533,y0+10,74,24,7,"#c98a52");rr(c,2533,y0+10,74,5,2,"#dcb182");c.fillStyle="#fff7ea";c.font="bold 13px sans-serif";c.textAlign="center";c.fillText("🐾 宠物草场",2570,y0+27);rr(c,2558,y0+34,4,22,1,"#8a5a3a");rr(c,2578,y0+34,4,22,1,"#8a5a3a");c.restore()})();
 var NODR={carou:1,hotair:1,cinema:1,ferris:1,fw:1,photo:1,park:1,tree:1,flowers:1,star:1,spa:1,camp:1,picnic:1,stage:1,boat:1,wish:1,balloon:1,night:1,pet:1};
 var PADW={cafe:[51,73,48],flower:[53,52,52],bakery:[51,61,48],ice:[57,56,56],cinema:[77,90,76],resto:[54,53,48],claw:[49,48,48],wheel:[44,43,52],ring:[51,50,48],ferris:[63,95,58],fw:[49,48,48],photo:[37,36,50],tea:[58,66,49],camp:[63,84,66],picnic:[74,70,46],stage:[66,65,56],play:[64,60,52],boat:[49,48,60],flowers:[61,60,46],spa:[57,56,50],star:[41,40,50],tree:[52,50,50],golf:[59,58,50],arch:[57,56,50],carou:[60,59,54],night:[59,58,48],park:[66,65,54],hotair:[40,40,46],bento:[65,64,48],boba:[49,48,48],noodle:[69,68,48],piano:[51,50,48],kite:[74,73,58],marsh:[47,66,48],draw:[61,52,48],wolf:[59,58,48],race:[72,71,48],duelarch:[53,52,48],dragon:[70,65,60],dessert:[55,54,48],gift:[47,46,48],wish:[60,59,56],balloon:[62,61,58],petshop:[54,53,49],petsalon:[51,50,48],aquarium:[53,52,48],ktv:[51,50,48],bowling:[51,50,48],bookshop:[51,48,48],salon:[49,48,48],boutique:[55,54,48],jewel:[51,51,48],choco:[47,69,48],toy:[53,52,48],boardg:[51,50,48],mahjong:[59,58,50],gym:[61,60,57],hoopcourt:[73,72,64]};
 /* soft sand lot under each shop: sized from the real footprint (PADW), wobbly edge, no hard rim */

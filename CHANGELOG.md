@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v128
+- Pet pasture narrowed so its edges sit inside the two trunk roads instead of on them.
+
 ## v127
 - Lakeside cottage: the lake is now a small pond right in front of the house so it no longer runs into the street.
 
