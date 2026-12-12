@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v136
+- Boutique now sells everything: 12 designer outfits, base clothes, hairstyles, accessories and costumes, bought with coins and worn for real, with a live try-on preview.
+- Character creator trimmed to a few free basics (name, gender, skin, hair colour, 4 hairstyles, 3 eyes, outfit colour).
+- Items already worn by existing players are grandfathered as owned.
+
 ## v135
 - Tapping empty ground no longer walks there (shops, plots, seats, the door and the dock still do); the guide and hint text were updated.
 - Neighbouring sand lots always keep a strip of grass between them (the cinema lot no longer crowds the hot spring).
