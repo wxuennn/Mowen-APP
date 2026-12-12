@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v135
+- Tapping empty ground no longer walks there (shops, plots, seats, the door and the dock still do); the guide and hint text were updated.
+- Neighbouring sand lots always keep a strip of grass between them (the cinema lot no longer crowds the hot spring).
+- Popup backdrop is now a neutral dark dim instead of pink.
+
 ## v134
 - Desktop: mouse wheel and trackpad pinch now zoom the map toward the pointer (the browser page no longer zooms), and + / - keys zoom too.
 

@@ -15,6 +15,6 @@ await p.evaluate(()=>{QT=10;MYQ={d:today(),n:3,got:0};checkQ()});await p.waitFor
 await p.evaluate(()=>hubAct("gl:ph"));await p.waitForTimeout(300);const ph=await p.evaluate(()=>!!GPH&&GPH.u.length>5000&&GPH.f.length>GPH.u.length*.8);console.log(ph?'PASS group photo made':'FAIL photo');if(!ph)E.push('photo');
 await p.screenshot({path:process.env.SHOT||'/tmp/goal.png'});
 await p.evaluate(()=>closeOv());
-await p.touchscreen.tap(60,600);await p.waitForTimeout(500);const up=await p.evaluate(()=>!P.sit);console.log(up?'PASS stands up':'FAIL still sitting');if(!up)E.push('stand');
+await p.evaluate(()=>{keys.ArrowRight=1});await p.waitForTimeout(500);await p.evaluate(()=>{keys.ArrowRight=0});const up=await p.evaluate(()=>!P.sit);console.log(up?'PASS stands up':'FAIL still sitting');if(!up)E.push('stand');
 await p.evaluate(()=>{P.x=300;P.y=1100;tgt={x:300,y:1550,a:null}});await p.waitForTimeout(3500);const ended=await p.evaluate(()=>!tgt);console.log(ended?'PASS sea target gives up':'FAIL keeps walking');if(!ended)E.push('sea');
 console.log('ERRS',JSON.stringify(E));if(E.length)process.exitCode=1;await b.close()})();
