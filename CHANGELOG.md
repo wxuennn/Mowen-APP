@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v122
+- Swapped the closeness (💗) and coins (💰) pills in the top-left bar.
+
 ## v121
 - New pet pasture in the south-east corner: a fenced meadow with a pond, tunnel, ramp, hoop, bed, bowls and balls. Any pet can be sent there ("去草场玩") and no longer has to follow the player; pets in the pasture wander, chase the ball and kick it around.
 - Redesigned the pet house as a round thatched cottage with cat ears (no longer shop-shaped).
