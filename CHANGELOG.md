@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v118
+- Every shop block is now a strict grid: shared rows (y 235 / 475 / 715 / 945), even column spacing inside each block, shop doors a fixed distance above the street, and the plaza streets moved to match.
+- Daily tasks have a "前往" button that walks the player to where the task can be done (farm, dock, a game shop, the pet, or the interaction panel).
+- Date-street shops moved right so they no longer overlap the north-south road.
+- The bench by the farm road moved off the road onto its edge.
+
 ## v117
 - All district grounds now use the same cream flagstone paving (no more pink, purple and orange panels or pastel plaza tiles).
 - Roads are straight and orthogonal, including the path from the home door to the main street and to the pet house and farm gate.

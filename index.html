@@ -75,6 +75,7 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 #box .chm.me .chb{background:linear-gradient(135deg,#ffb3c6,#f6b07a);color:#fff;border-radius:16px 16px 4px 16px;text-shadow:0 1px 1px rgba(150,70,60,.25)}
 .chempty{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:34px;text-align:center;color:#8a6050}.chempty .ce1{font-size:46px;animation:ovfl 3.2s ease-in-out infinite}.chempty b{font-size:15px}.chempty span{font-size:12.5px;line-height:1.6;opacity:.8}
 /* tasks and achievements */
+#box .ent .tdg{padding:7px 12px;font-size:13px;height:auto;min-height:0;width:auto;align-self:center}
 #box .ent{background:linear-gradient(180deg,#fff,#fff7f0);border:1px solid rgba(226,176,140,.35);border-radius:14px;padding:9px 12px;margin:6px 0;box-shadow:0 2px 6px rgba(160,100,70,.08)}
 #box .ent .barbg{background:#f3e4d6;height:9px;box-shadow:inset 0 1px 2px rgba(120,70,40,.15)}
 #box .ent>span:not(.sub){font-size:20px}
@@ -377,15 +378,65 @@ var NEW=[
 {id:"gym",n:"羽毛球馆",e:"🏸",c:"#4fa56a",d:"羽毛球双打、接球练习 · 室内运动"},
 {id:"hoopcourt",n:"篮球场",e:"🏀",c:"#e58f55",d:"投篮挑战、双人投篮赛 · 户外运动"}];
 NEW.forEach(function(h){h.x=0;h.y=0;h.it=[];SH.push(h);SHM[h.id]=h});
-var P={ /* work: west block, 3 columns x 3 rows */
-cafe:[-570,235],flower:[-370,235],bakery:[-170,235],ice:[-570,468],tea:[-370,468],bento:[-170,468],boba:[-570,706],noodle:[-370,706],boat:[-170,706],
-/* date: top street + plaza */
-petshop:[2570,235],petsalon:[2730,235],aquarium:[2890,235],ktv:[3050,235],bowling:[3210,235],bookshop:[2570,468],salon:[2730,468],jewel:[2890,468],boardg:[3050,468],mahjong:[2890,701],boutique:[2730,701],toy:[3210,468],dessert:[855,468],gift:[1125,468],wish:[1395,468],balloon:[1160,760],flowers:[800,235],spa:[940,235],star:[1080,235],tree:[1220,235],park:[1360,235],resto:[990,468],night:[1260,468],
-carou:[880,760],hotair:[1030,760],cinema:[1335,760],ferris:[880,960],photo:[1030,960],fw:[1180,960],
-/* solo games: east block, upper half */
-claw:[1620,235],wheel:[1790,235],ring:[1960,235],play:[2130,235],golf:[2300,235],arch:[1620,468],piano:[1790,468],kite:[1960,468],marsh:[2130,468],gym:[2300,468],hoopcourt:[2570,701],choco:[-370,940],
-/* duo games: east block, lower half */
-draw:[1620,706],wolf:[1790,706],race:[1960,706],duelarch:[2130,706],dragon:[2300,706],camp:[1705,940],picnic:[1960,940],stage:[2215,940]};
+var P={ /* every block is a regular grid: rows y=235/475/715/945, shop doors sit 41 px above the street */
+cafe:[-570,235],
+flower:[-370,235],
+bakery:[-170,235],
+ice:[-570,475],
+tea:[-370,475],
+bento:[-170,475],
+boba:[-570,715],
+noodle:[-370,715],
+boat:[-170,715],
+choco:[-370,945],
+flowers:[845,235],
+spa:[985,235],
+star:[1125,235],
+tree:[1265,235],
+park:[1405,235],
+dessert:[845,475],
+resto:[985,475],
+gift:[1125,475],
+night:[1265,475],
+wish:[1405,475],
+carou:[880,715],
+hotair:[1030,715],
+balloon:[1180,715],
+cinema:[1330,715],
+ferris:[880,945],
+photo:[1030,945],
+fw:[1180,945],
+claw:[1620,235],
+wheel:[1790,235],
+ring:[1960,235],
+play:[2130,235],
+golf:[2300,235],
+arch:[1620,475],
+piano:[1790,475],
+kite:[1960,475],
+marsh:[2130,475],
+gym:[2300,475],
+draw:[1620,715],
+wolf:[1790,715],
+race:[1960,715],
+duelarch:[2130,715],
+dragon:[2300,715],
+camp:[1790,945],
+picnic:[1960,945],
+stage:[2130,945],
+petshop:[2570,235],
+petsalon:[2730,235],
+aquarium:[2890,235],
+ktv:[3050,235],
+bowling:[3210,235],
+bookshop:[2570,475],
+salon:[2730,475],
+jewel:[2890,475],
+boardg:[3050,475],
+toy:[3210,475],
+hoopcourt:[2570,715],
+boutique:[2730,715],
+mahjong:[2890,715]};
 var Z={cafe:"work",flower:"work",bakery:"work",ice:"work",tea:"work",bento:"work",boba:"work",noodle:"work",boat:"work",
 claw:"solo",wheel:"solo",ring:"solo",play:"solo",golf:"solo",arch:"solo",piano:"solo",kite:"solo",marsh:"solo",gym:"solo",hoopcourt:"solo",
 draw:"duo",wolf:"duo",race:"duo",duelarch:"duo",dragon:"duo",camp:"duo",picnic:"duo",stage:"duo",
@@ -532,9 +583,9 @@ function(c){c.moveTo(395,570);c.lineTo(395,690)},
 function(c){c.moveTo(755,330);c.lineTo(755,1190)},
 function(c){c.moveTo(-660,570);c.lineTo(3300,570)},
 function(c){c.moveTo(755,330);c.lineTo(3300,330)},
-function(c){c.moveTo(755,860);c.lineTo(1430,860)},function(c){c.moveTo(755,1060);c.lineTo(1430,1060)},
+function(c){c.moveTo(755,810);c.lineTo(1430,810)},function(c){c.moveTo(755,1040);c.lineTo(1430,1040)},
 function(c){c.moveTo(530,570);c.lineTo(530,412)},
-function(c){c.moveTo(-660,330);c.lineTo(-80,330)},function(c){c.moveTo(-660,810);c.lineTo(-80,810)},function(c){c.moveTo(-660,1040);c.lineTo(-80,1040)},function(c){c.moveTo(-470,330);c.lineTo(-470,1040)},function(c){c.moveTo(-270,330);c.lineTo(-270,1040)},function(c){c.moveTo(1500,330);c.lineTo(1500,860);c.lineTo(1430,860)},function(c){c.moveTo(1500,810);c.lineTo(2400,810)},function(c){c.moveTo(2400,330);c.lineTo(2400,810)},function(c){c.moveTo(3350,330);c.lineTo(3350,795)},function(c){c.moveTo(2400,795);c.lineTo(3350,795)}];
+function(c){c.moveTo(-660,330);c.lineTo(-80,330)},function(c){c.moveTo(-660,810);c.lineTo(-80,810)},function(c){c.moveTo(-660,1040);c.lineTo(-80,1040)},function(c){c.moveTo(-470,330);c.lineTo(-470,1040)},function(c){c.moveTo(-270,330);c.lineTo(-270,1040)},function(c){c.moveTo(1500,330);c.lineTo(1500,810);c.lineTo(1430,810)},function(c){c.moveTo(1500,810);c.lineTo(2400,810)},function(c){c.moveTo(2400,330);c.lineTo(2400,810)},function(c){c.moveTo(3350,330);c.lineTo(3350,810)},function(c){c.moveTo(2400,810);c.lineTo(3350,810)}];
 function samplePath(f){var pts=[],cx=0,cy=0;f({moveTo:function(x,y){cx=x;cy=y;pts.push([x,y])},lineTo:function(x,y){var n=Math.max(1,Math.ceil(Math.hypot(x-cx,y-cy)/10));for(var i=1;i<=n;i++)pts.push([cx+(x-cx)*i/n,cy+(y-cy)*i/n]);cx=x;cy=y},bezierCurveTo:function(a,b,c2,d,x,y){var x0=cx,y0=cy;for(var i=1;i<=30;i++){var u=i/30,v=1-u;pts.push([v*v*v*x0+3*v*v*u*a+3*v*u*u*c2+u*u*u*x,v*v*v*y0+3*v*v*u*b+3*v*u*u*d+u*u*u*y])}cx=x;cy=y}});var o=[pts[0]],acc=0;for(var i=1;i<pts.length;i++){acc+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(acc>=10){o.push(pts[i]);acc=0}}return o}
 (function(){var c=bg.getContext("2d"),r=11,i,k;c.scale(RSW,RSW);c.translate(-X0,-Y0);function rnd(){r=(r*9301+49297)%233280;return r/233280}
 // Sandy shore between the hills and the town: sand strip, soft inner shadow, pale rim at the hill side, then the grass
@@ -781,7 +832,7 @@ function csAct(it){var own=MYAC.cos=MYAC.cos||{},id=it.cs;if(own[id]){LK.ct=LK.c
 if(S.coins<it.cost)return toast("金币不够啦");S.coins-=it.cost;own[id]=1;LK.ct=id;persist();if(nr)nr.presence({lk:LK}).catch(function(){});save(["coins","ac"]);snd("buy");qc("buy");addXP(2);pop("-"+it.cost+"🪙",innerWidth/2,innerHeight*.45);toast(it.e+" 买到了「"+it.n+"」，已经穿上啦");for(var z=0;z<4;z++)setTimeout(function(){fx(innerWidth*(.3+Math.random()*.4),innerHeight*.5)},z*120);shop(curShop)}
 /* ---- Seats on the town map: tap a bench or swing, walk over and sit down (no page change).
    Two people fit on each; sit together and little hearts float up. Walk or tap elsewhere to stand up. ---- */
-var SEATS=[{id:"b1",k:"bench",x:750,y:652},{id:"b2",k:"bench",x:900,y:1166},{id:"s1",k:"swing",x:330,y:1158},{id:"b3",k:"bench",x:70,y:160},{id:"b5",k:"bench",x:2200,y:1166},{id:"s2",k:"swing",x:2700,y:1164}];
+var SEATS=[{id:"b1",k:"bench",x:668,y:648},{id:"b2",k:"bench",x:900,y:1166},{id:"s1",k:"swing",x:330,y:1158},{id:"b3",k:"bench",x:70,y:160},{id:"b5",k:"bench",x:2200,y:1166},{id:"s2",k:"swing",x:2700,y:1164}];
 function seatSlotX(s,i){return s.x+(i?17:-17)}
 function seatOcc(s,i){var q=partner&&(partner.s||"w")=="w"&&partner.sit;return q&&q==s.id+":"+i}
 function seatTap(w){for(var i=0;i<SEATS.length;i++){var s=SEATS[i];if(Math.abs(w.x-s.x)<58&&w.y>s.y-70&&w.y<s.y+30){var sl=-1;if(P.sit&&P.sit.id==s.id)return true;for(var k=0;k<2;k++)if(!seatOcc(s,k)&&sl<0)sl=k;if(sl<0){toast("坐满啦，等一下～");return true}if(sl==0&&!seatOcc(s,1)&&w.x>s.x)sl=1;camFree=null;tgt={x:seatSlotX(s,sl),y:s.y+12,a:"sit:"+s.id+":"+sl};return true}}return false}
@@ -1658,12 +1709,21 @@ function dailyOpen(){return!!ref&&MYLG.d!=iso()}
 function daily(){dqEnsure();var td=iso(),y=iso(new Date(Date.now()-864e5)),claimed=MYLG.d==td,cur=claimed?MYLG.n:(MYLG.d==y?(MYLG.n%7)+1:1),h='<b style="font-size:18px">🎁 每日</b><div class="hsec">📆 登录奖励</div><div class="card2 lgc"><div class="lgr">';
 LGR.forEach(function(r,i){var n=i+1,st=n<cur||(claimed&&n==cur)?"d":n==cur?"n":"";h+='<div class="lgd '+st+'"><i>'+(st=="d"?"✅":n==7?"🎁":"🪙")+"</i><span>第"+n+"天</span><b>+"+r+"</b></div>"});
 h+='</div>'+(claimed?'<div class="sub" style="text-align:center;margin:8px 0 0">今天已领取 ✅ 明天是第 '+((cur%7)+1)+" 天（+"+LGR[cur%7]+"🪙）</div>":'<div style="text-align:center;margin-top:8px"><button class="btn" data-h="lgc:'+cur+'">领取今天 +'+LGR[cur-1]+"🪙</button></div>")+"</div>";
-h+='<div class="hsec">📅 今日任务（每天刷新）</div>';var done=0;dqList().forEach(function(q,i){var c=Math.min(MYDQ.c[q.k]||0,q.n),cl=MYDQ.cl[i];if(cl)done++;h+='<div class="ent"><b>'+q.t+" "+c+"/"+q.n+'<div class="barbg"><div style="width:'+Math.round(c/q.n*100)+'%"></div></div></b>'+(cl?"<span>✅</span>":c>=q.n?'<button class="btn" data-h="dqc:'+i+'">领 '+q.r+"🪙</button>":'<span class="sub">'+q.r+"🪙</span>")+"</div>"});
+h+='<div class="hsec">📅 今日任务（每天刷新）</div>';var done=0;dqList().forEach(function(q,i){var c=Math.min(MYDQ.c[q.k]||0,q.n),cl=MYDQ.cl[i];if(cl)done++;h+='<div class="ent"><b>'+q.t+" "+c+"/"+q.n+'<div class="barbg"><div style="width:'+Math.round(c/q.n*100)+'%"></div></div></b>'+(cl?"<span>✅</span>":c>=q.n?'<button class="btn" data-h="dqc:'+i+'">领 '+q.r+"🪙</button>":(dqDest(q.k)?'<button class="ch tdg" data-h="dqg:'+q.k+'">前往</button>':"")+'<span class="sub">'+q.r+"🪙</span>")+"</div>"});
 h+='<div class="ent"><b>全部完成奖励 '+done+"/5</b>"+(MYDQ.cl.b?"<span>✅</span>":done>=5?'<button class="btn" data-h="dqb">领 100🪙</button>':'<span class="sub">100🪙</span>')+"</div>";
 ov(h,"daily");dyBadge()}
 function dyN(){dqEnsure();var n=dailyOpen()?1:0,done=0;dqList().forEach(function(q,i){if(MYDQ.cl[i])done++;else if((MYDQ.c[q.k]||0)>=q.n)n++});if(done>=5&&!MYDQ.cl.b)n++;return n}
 function dyBadge(){var el=$("dyb");if(!el)return;var s=el.querySelector(".bdg"),n=0;try{n=dyN()}catch(e){}if(!n){if(s)s.remove();return}if(!s){s=document.createElement("s");s.className="bdg";el.appendChild(s)}s.textContent=n}
 $("dyb").onclick=function(){em.style.display="none";daily()};setInterval(dyBadge,1500);
+
+/* ---- "前往" button on each daily task: walks the player to where the task can be done ---- */
+function dqDest(k){return{game:1,duo:1,harvest:1,plant:1,water:1,job:1,ord:1,feed:1,buy:1,kind:1}[k]}
+function dqGo(k){closeOv();if(k=="kind")return interact();camFree=null;
+if(k=="harvest"||k=="plant"||k=="water"){var q=plotPos(0);return goTo(q.x,q.y+36,"p0","去农田 🌾")}
+if(k=="ord")return goTo(DOCK.x,DOCK.y,"dock","去码头 🚢");
+if(k=="feed"){if(S.pets&&S.pets.length){PVI=0;return pet()}return goShop("pet")}
+var sh={game:"claw",duo:"draw",job:"cafe",buy:"gift"}[k];if(sh)goShop(sh)}
+var _hubAct1=hubAct;hubAct=function(v){if(typeof v=="string"&&v.indexOf("dqg:")==0)return dqGo(v.slice(4));return _hubAct1(v)};
 /* ---- Shared daily goal (the couple's 10 joint actions) -> reward -> group photo with a game watermark ---- */
 var GPH=null,LASTPL=null;
 setInterval(function(){try{if(PL&&PL.sk!=null){LASTPL=PL;if(MYAC)MYAC.pl=PL}}catch(e){}},3000);
@@ -3024,7 +3084,7 @@ var s2=await oref.get(),d2=JSON.parse(JSON.stringify(s2.data()));delete d2.mig;a
 await oref.update({mig:nc});await migSwitch(old,nc)}
 catch(e){try{logErr("mig",e)}catch(x){}}finally{MIGB=0}}
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=117;
+var APPV=118;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function chk(){if(shown||!/^https?:/.test(location.protocol))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()};document.body.appendChild(b)}).catch(function(){})}setTimeout(chk,3000);setInterval(chk,180000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()})})();
