@@ -2,8 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v140
+- NPC ships redrawn as proper cargo vessels (small freighter, wooden sail cargo boat, barge, steam freighter with crane, container ship, timber boat) instead of fantasy boats.
+
 ## v139
-- Each of the six NPC cargo ships now has its own hand-drawn design (sloop, schooner, pearl-shell yacht, steamer, starry night sail, bamboo raft), its own captain and a name plate.
+- Each of the six NPC cargo ships now has its own hand-drawn design (see v140 for the final cargo designs), its own captain and a name plate.
 
 ## v138
 - Mini-games get a shared watercolor skin: vignette, warm light, drifting motes, a double frame with corner blossoms and a ribbon title.
