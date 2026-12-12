@@ -2,6 +2,14 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v121
+- New pet pasture in the south-east corner: a fenced meadow with a pond, tunnel, ramp, hoop, bed, bowls and balls. Any pet can be sent there ("去草场玩") and no longer has to follow the player; pets in the pasture wander, chase the ball and kick it around.
+- Redesigned the pet house as a round thatched cottage with cat ears (no longer shop-shaped).
+- Purely buy-only shops (pet food, gifts, clothes, jewellery) no longer animate.
+- Sand pads no longer touch the roads: every street moved 12 px down to leave a grass gap.
+- Benches and swings: only one bench (top-left of the farm) and one swing (below the farm) remain.
+- Added a coconut palm on the sea island.
+
 ## v120
 - Shops regrouped by function into seven blocks of two streets; every street now has exactly four shops, 180 px apart: work (food jobs), shopping, dating food, scenery, solo games, duo games, indoor fun. The wishing well and wishing tree stand together as the last two landmarks.
 - Removed the big flagstone district panels; each shop now stands on its own small sandy pad.

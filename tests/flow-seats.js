@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const REPO=require('path').resolve(__dirn
 await p.addInitScript({path:REPO+'/tests/mock-claude-runtime.js'});await p.addInitScript(()=>{localStorage.setItem('kgv1',JSON.stringify({lk:{n:"A",g:1,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},code:"TEST01"}))});
 await p.goto('file://'+REPO+'/index.html');await p.waitForTimeout(1800);
 const hide=()=>p.evaluate(()=>{document.getElementById('ov').style.display='none'});
-await p.evaluate(()=>{P.x=700;P.y=700;camFree=null});await hide();await p.waitForTimeout(800);await hide();
+await p.evaluate(()=>{P.x=300;P.y=640;camFree=null});await hide();await p.waitForTimeout(800);await hide();
 const sp=await p.evaluate(()=>{var s=SEATS[0];return{x:(s.x-cam.x)*Z,y:(s.y-8-cam.y)*Z}});
 await p.touchscreen.tap(sp.x,sp.y);await p.waitForTimeout(3000);
 const sat=await p.evaluate(()=>!!P.sit&&sc=="w");console.log(sat?'PASS sits on the bench':'FAIL did not sit');if(!sat)E.push('sit');
