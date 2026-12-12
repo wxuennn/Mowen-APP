@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v139
+- Each of the six NPC cargo ships now has its own hand-drawn design (sloop, schooner, pearl-shell yacht, steamer, starry night sail, bamboo raft), its own captain and a name plate.
+
 ## v138
 - Mini-games get a shared watercolor skin: vignette, warm light, drifting motes, a double frame with corner blossoms and a ribbon title.
 - 40 solo games get a small storyline: an intro, milestone lines as you score and an ending line on the result card.

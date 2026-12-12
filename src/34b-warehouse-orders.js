@@ -45,7 +45,7 @@ if(a.ph=="in"){var u=Math.min(1,el/4.5);x=b[0]+(1-ease(u))*760;mv=u<.97;if(u>=1)
 else if(a.ph=="load"){if(el>2.4){a.ph="out";a.t=now;continue}}
 else if(a.ph=="out"){if(el<1.1){var f=-Math.cos(Math.PI*el/1.1);sx=(f<0?-1:1)*Math.max(.3,Math.abs(f))}else{var u2=Math.min(1,(el-1.1)/4.5);sx=1;x=b[0]+u2*u2*900;mv=1;if(u2>=1){SA[i]={ph:"moor",t:now};ordEnsure();continue}}}
 if(a.ph=="out"&&!o&&el<1.1)col=OSH[a.sh||0].c;
-shipDraw(c,x,b[1],col,t,sx,mv);
+shipDraw(c,x,b[1],col,t,sx,mv,o?o.sh:(a.sh||0));
 if(a.ph=="moor"&&o){var s2=wantTxt(o);c.save();c.font="bold 13px sans-serif";var w=c.measureText(s2).width+16,by=b[1]-86+Math.sin(t*2+i)*2;rr(c,x-w/2,by,w,22,11,"rgba(255,255,255,.92)");c.fillStyle="#6b4a32";c.textAlign="center";c.fillText(s2,x,by+15);c.restore()}
 if(a.ph=="load"){var n=a.ic.length;for(var j=0;j<n;j++){var u3=(el-j*.2)/.8;if(u3<=0||u3>=1)continue;var sx0=782,sy0=b[1]-14,ex=b[0]-8,ey=b[1]-44;c.font="18px serif";c.textAlign="center";c.fillText(a.ic[j],sx0+(ex-sx0)*u3,sy0+(ey-sy0)*u3-Math.sin(u3*Math.PI)*36)}
 if(el>1.2&&!a.pp){a.pp=1;pop("+"+a.pay+"🪙",(b[0]-cam.x)*Z,(b[1]-95-cam.y)*Z)}}}}
