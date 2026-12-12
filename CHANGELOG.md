@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v120
+- Shops regrouped by function into seven blocks of two streets; every street now has exactly four shops, 180 px apart: work (food jobs), shopping, dating food, scenery, solo games, duo games, indoor fun. The wishing well and wishing tree stand together as the last two landmarks.
+- Removed the big flagstone district panels; each shop now stands on its own small sandy pad.
+- Roads redrawn as straight streets and trunks between the blocks; new zone names (fun street, scenery area).
+
 ## v119
 - The update check now runs every 30 seconds (and on focus, reconnect and page show, plus 2 s after start) instead of every 3 minutes; tapping the update button first flushes pending saves.
 

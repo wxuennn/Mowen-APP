@@ -38,69 +38,19 @@ var NEW=[
 {id:"gym",n:"羽毛球馆",e:"🏸",c:"#4fa56a",d:"羽毛球双打、接球练习 · 室内运动"},
 {id:"hoopcourt",n:"篮球场",e:"🏀",c:"#e58f55",d:"投篮挑战、双人投篮赛 · 户外运动"}];
 NEW.forEach(function(h){h.x=0;h.y=0;h.it=[];SH.push(h);SHM[h.id]=h});
-var P={ /* every block is a regular grid: rows y=235/475/715/945, shop doors sit 41 px above the street */
-cafe:[-570,235],
-flower:[-370,235],
-bakery:[-170,235],
-ice:[-570,475],
-tea:[-370,475],
-bento:[-170,475],
-boba:[-570,715],
-noodle:[-370,715],
-boat:[-170,715],
-choco:[-370,945],
-flowers:[845,235],
-spa:[985,235],
-star:[1125,235],
-tree:[1265,235],
-park:[1405,235],
-dessert:[845,475],
-resto:[985,475],
-gift:[1125,475],
-night:[1265,475],
-wish:[1405,475],
-carou:[880,715],
-hotair:[1030,715],
-balloon:[1180,715],
-cinema:[1330,715],
-ferris:[880,945],
-photo:[1030,945],
-fw:[1180,945],
-claw:[1620,235],
-wheel:[1790,235],
-ring:[1960,235],
-play:[2130,235],
-golf:[2300,235],
-arch:[1620,475],
-piano:[1790,475],
-kite:[1960,475],
-marsh:[2130,475],
-gym:[2300,475],
-draw:[1620,715],
-wolf:[1790,715],
-race:[1960,715],
-duelarch:[2130,715],
-dragon:[2300,715],
-camp:[1790,945],
-picnic:[1960,945],
-stage:[2130,945],
-petshop:[2570,235],
-petsalon:[2730,235],
-aquarium:[2890,235],
-ktv:[3050,235],
-bowling:[3210,235],
-bookshop:[2570,475],
-salon:[2730,475],
-jewel:[2890,475],
-boardg:[3050,475],
-toy:[3210,475],
-hoopcourt:[2570,715],
-boutique:[2730,715],
-mahjong:[2890,715]};
-var Z={cafe:"work",flower:"work",bakery:"work",ice:"work",tea:"work",bento:"work",boba:"work",noodle:"work",boat:"work",
-claw:"solo",wheel:"solo",ring:"solo",play:"solo",golf:"solo",arch:"solo",piano:"solo",kite:"solo",marsh:"solo",gym:"solo",hoopcourt:"solo",
-draw:"duo",wolf:"duo",race:"duo",duelarch:"duo",dragon:"duo",camp:"duo",picnic:"duo",stage:"duo",
-petshop:"shop",petsalon:"shop",boutique:"shop",aquarium:"shop",ktv:"shop",bowling:"shop",bookshop:"shop",salon:"shop",jewel:"shop",choco:"work",boardg:"shop",mahjong:"shop",toy:"shop",dessert:"date",gift:"date",wish:"date",balloon:"date",flowers:"date",spa:"date",star:"date",tree:"date",resto:"date",night:"date",park:"date",carou:"date",hotair:"date",cinema:"date",ferris:"date",photo:"date",fw:"date",pet:"util"};
+/* Seven themed blocks, each = 2 streets x 4 shops (every street has exactly 4 shops, 180 px apart).
+   Block rows: top pair y=235/475 (streets below at y=330/570), bottom pair y=715/945 (streets at 810/1040). */
+var BLK=[
+["work",-660,235,"cafe","bakery","ice","tea","bento","boba","noodle","choco"],
+["shop",-660,715,"petshop","petsalon","boutique","jewel","bookshop","salon","toy","gift"],
+["date",860,235,"dessert","resto","night","balloon","cinema","spa","photo","flower"],
+["view",860,715,"flowers","star","park","carou","hotair","ferris","fw","boat"],
+["solo",1700,235,"claw","wheel","ring","golf","arch","piano","kite","marsh"],
+["duo",1700,715,"draw","wolf","race","duelarch","dragon","camp","picnic","stage"],
+["fun",2540,235,"aquarium","ktv","bowling","boardg","mahjong","play","gym","hoopcourt"]];
+var P={wish:[2630,715],tree:[2810,715]},Z={wish:"view",tree:"view"};
+BLK.forEach(function(b){for(var i=0;i<8;i++){var id=b[3+i];P[id]=[b[1]+(i%4)*180,b[2]+(i>>2)*240];Z[id]=b[0]}});
+ZONES.fun={n:"休闲娱乐街",e:"🎳",t:"室内玩乐 · 约会"};ZONES.view={n:"风景区",e:"🎡",t:"看风景 · 浪漫约会"};
 SH.forEach(function(h){if(P[h.id]){h.x=P[h.id][0];h.y=P[h.id][1]}h.z=Z[h.id]||"util"});
 /* ---- art for the new shops: one hand-built look per shop, same watercolor style as the old ones ---- */
 function puff(c,x,y,r,col){blob(c,x,y,r,r*.85,col)}
