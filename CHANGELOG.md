@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v130
+- Redrawn the rainbow as one soft pastel band with a gentle glow (no more stacked hard stripes and ghost arc).
+
 ## v129
 - Pet care: every pet now has stamina and mood. Following, roaming and playing drain stamina (playing the most); resting in the pet house refills it, and a pet that runs out goes home by itself. Mood drops when nobody strokes, feeds or plays with it, and an unhappy pet gives no gifts.
 - Pets remember their parents: every stroke, meal and game raises that person's bond with the pet; the pet page shows who it remembers best and roaming pets run over to greet a parent they know.
