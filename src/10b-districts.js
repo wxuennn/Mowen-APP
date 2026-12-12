@@ -43,12 +43,12 @@ NEW.forEach(function(h){h.x=0;h.y=0;h.it=[];SH.push(h);SHM[h.id]=h});
 var BLK=[
 ["work",-660,235,"cafe","bakery","ice","tea","bento","boba","noodle","choco"],
 ["shop",-660,715,"petshop","petsalon","boutique","jewel","bookshop","salon","toy","gift"],
-["date",860,235,"dessert","resto","night","balloon","cinema","spa","photo","flower"],
-["view",860,715,"flowers","star","park","carou","hotair","ferris","fw","boat"],
-["solo",1700,235,"claw","wheel","ring","golf","arch","piano","kite","marsh"],
-["duo",1700,715,"draw","wolf","race","duelarch","dragon","camp","picnic","stage"],
-["fun",2540,235,"aquarium","ktv","bowling","boardg","mahjong","play","gym","hoopcourt"]];
-var P={wish:[2630,715],tree:[2810,715]},Z={wish:"view",tree:"view"};
+["date",930,235,"dessert","resto","night","balloon","cinema","spa","photo","flower"],
+["view",930,715,"flowers","star","park","carou","hotair","ferris","fw","boat"],
+["solo",1770,235,"claw","wheel","ring","golf","arch","piano","kite","marsh"],
+["duo",1770,715,"draw","wolf","race","duelarch","dragon","camp","picnic","stage"],
+["fun",2610,235,"aquarium","ktv","bowling","boardg","mahjong","play","gym","hoopcourt"]];
+var P={wish:[2700,715],tree:[2880,715]},Z={wish:"view",tree:"view"};
 BLK.forEach(function(b){for(var i=0;i<8;i++){var id=b[3+i];P[id]=[b[1]+(i%4)*180,b[2]+(i>>2)*240];Z[id]=b[0]}});
 ZONES.fun={n:"休闲娱乐街",e:"🎳",t:"室内玩乐 · 约会"};ZONES.view={n:"风景区",e:"🎡",t:"看风景 · 浪漫约会"};
 SH.forEach(function(h){if(P[h.id]){h.x=P[h.id][0];h.y=P[h.id][1]}h.z=Z[h.id]||"util"});

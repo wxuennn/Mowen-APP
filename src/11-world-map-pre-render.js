@@ -4,16 +4,16 @@ var RD=[function(c){c.moveTo(300,582);c.lineTo(300,440)},
 function(c){c.moveTo(395,582);c.lineTo(395,690)},
 function(c){c.moveTo(530,582);c.lineTo(530,412)},
 /* spine under the second row */
-function(c){c.moveTo(-700,582);c.lineTo(3200,582)},
+function(c){c.moveTo(-700,582);c.lineTo(3290,582)},
 /* street under the first row (the west one stops short of the home) */
-function(c){c.moveTo(-700,342);c.lineTo(40,342)},function(c){c.moveTo(755,342);c.lineTo(3200,342)},
+function(c){c.moveTo(-700,342);c.lineTo(40,342)},function(c){c.moveTo(755,342);c.lineTo(3290,342)},
 /* streets under the bottom pair */
-function(c){c.moveTo(-700,822);c.lineTo(40,822)},function(c){c.moveTo(755,822);c.lineTo(3200,822)},
-function(c){c.moveTo(-700,1052);c.lineTo(40,1052)},function(c){c.moveTo(755,1052);c.lineTo(2390,1052)},
+function(c){c.moveTo(-700,822);c.lineTo(40,822)},function(c){c.moveTo(755,822);c.lineTo(3290,822)},
+function(c){c.moveTo(-700,1052);c.lineTo(40,1052)},function(c){c.moveTo(755,1052);c.lineTo(2460,1052)},
 /* trunks between the blocks */
 function(c){c.moveTo(40,342);c.lineTo(40,1052)},function(c){c.moveTo(755,342);c.lineTo(755,1190)},
-function(c){c.moveTo(1550,342);c.lineTo(1550,1052)},function(c){c.moveTo(2390,342);c.lineTo(2390,1052)},
-function(c){c.moveTo(3200,342);c.lineTo(3200,822)}];
+function(c){c.moveTo(1620,342);c.lineTo(1620,1052)},function(c){c.moveTo(2460,342);c.lineTo(2460,1052)},
+function(c){c.moveTo(3290,342);c.lineTo(3290,822)}];
 function samplePath(f){var pts=[],cx=0,cy=0;f({moveTo:function(x,y){cx=x;cy=y;pts.push([x,y])},lineTo:function(x,y){var n=Math.max(1,Math.ceil(Math.hypot(x-cx,y-cy)/10));for(var i=1;i<=n;i++)pts.push([cx+(x-cx)*i/n,cy+(y-cy)*i/n]);cx=x;cy=y},bezierCurveTo:function(a,b,c2,d,x,y){var x0=cx,y0=cy;for(var i=1;i<=30;i++){var u=i/30,v=1-u;pts.push([v*v*v*x0+3*v*v*u*a+3*v*u*u*c2+u*u*u*x,v*v*v*y0+3*v*v*u*b+3*v*u*u*d+u*u*u*y])}cx=x;cy=y}});var o=[pts[0]],acc=0;for(var i=1;i<pts.length;i++){acc+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);if(acc>=10){o.push(pts[i]);acc=0}}return o}
 (function(){var c=bg.getContext("2d"),r=11,i,k;c.scale(RSW,RSW);c.translate(-X0,-Y0);function rnd(){r=(r*9301+49297)%233280;return r/233280}
 // Sandy shore between the hills and the town: sand strip, soft inner shadow, pale rim at the hill side, then the grass
@@ -53,7 +53,7 @@ c.fillStyle="rgba(90,60,30,.1)";c.beginPath();c.roundRect(150,702,470,340,40);c.
 function fence(x0,y0,x1,y1,gap){var n=Math.round(Math.hypot(x1-x0,y1-y0)/26),prev=-9,pp=null;c.strokeStyle="#b98355";c.lineWidth=3;for(var q=0;q<=n;q++){var px=x0+(x1-x0)*q/n,py=y0+(y1-y0)*q/n;if(gap&&(gap.h?px>gap[0]&&px<gap[1]:py>gap[0]&&py<gap[1]))continue;if(pp&&prev==q-1){c.beginPath();c.moveTo(pp[0],pp[1]-4);c.lineTo(px,py-4);c.moveTo(pp[0],pp[1]+4);c.lineTo(px,py+4);c.stroke()}rr(c,px-3,py-12,6,22,2,"#c99a68");prev=q;pp=[px,py]}}
 (function(){var g1=[340,450];g1.h=1;fence(146,690,624,690,g1);var g2=[495,565];g2.h=1;fence(440,404,640,404,g2)})();fence(146,1034,624,1034);fence(440,252,640,252);fence(440,252,440,404);fence(640,252,640,404);
 // Pet pasture (south-east corner): fenced meadow with toys; pets sent there by the player play here
-(function(){var x0=2490,y0=880,w=840,h=270,i,gp=[2700,2800];gp.h=1;
+(function(){c.save();c.translate(-10,0);var x0=2470,y0=880,w=830,h=270,i;
 c.fillStyle="rgba(70,110,50,.14)";c.beginPath();c.roundRect(x0-4,y0+8,w+8,h+6,46);c.fill();
 var pg=c.createLinearGradient(0,y0,0,y0+h);pg.addColorStop(0,"#c4ec98");pg.addColorStop(1,"#aee084");c.fillStyle=pg;c.beginPath();c.roundRect(x0,y0,w,h,44);c.fill();
 c.save();c.beginPath();c.roundRect(x0,y0,w,h,44);c.clip();c.fillStyle="rgba(255,255,255,.16)";for(i=0;i<14;i+=2)c.fillRect(x0+i*60,y0,60,h);c.restore();
@@ -69,20 +69,44 @@ c.save();c.translate(2780,1010);c.rotate(-.4);rr(c,-16,-4,32,8,4,"#fff7ea");blob
 blob(c,2960,1060,18,6,"#ffd36e");blob(c,2960,1058,13,4,"#fff1b0");
 [[2560,960,"#ff7a8a"],[3110,950,"#6fb0f0"],[2880,1120,"#ffd84a"]].forEach(function(q){blob(c,q[0],q[1]+7,9,3,"rgba(0,0,0,.14)");blob(c,q[0],q[1],8,8,q[2]);blob(c,q[0]-3,q[1]-3,3,2.5,"rgba(255,255,255,.7)")});
 // fence with a gate gap, sign at the gate
-fence(x0,y0,x0+w,y0,gp);fence(x0,y0+h,x0+w,y0+h);fence(x0,y0,x0,y0+h);fence(x0+w,y0,x0+w,y0+h);
-rr(c,2713,y0-52,74,24,7,"#c98a52");rr(c,2713,y0-52,74,5,2,"#dcb182");c.fillStyle="#fff7ea";c.font="bold 13px sans-serif";c.textAlign="center";c.fillText("🐾 宠物草场",2750,y0-34);rr(c,2738,y0-28,4,26,1,"#8a5a3a");rr(c,2758,y0-28,4,26,1,"#8a5a3a")})();
+/* open on the top and left so nobody gets stuck: fence only the back (bottom and right) */fence(x0+60,y0+h,x0+w,y0+h);fence(x0+w,y0,x0+w,y0+h);
+rr(c,2493,y0+10,74,24,7,"#c98a52");rr(c,2493,y0+10,74,5,2,"#dcb182");c.fillStyle="#fff7ea";c.font="bold 13px sans-serif";c.textAlign="center";c.fillText("🐾 宠物草场",2530,y0+27);rr(c,2518,y0+34,4,22,1,"#8a5a3a");rr(c,2538,y0+34,4,22,1,"#8a5a3a");c.restore()})();
 var NODR={carou:1,hotair:1,cinema:1,ferris:1,fw:1,photo:1,park:1,tree:1,flowers:1,star:1,spa:1,camp:1,picnic:1,stage:1,boat:1,wish:1,balloon:1,night:1,pet:1};
-SH.forEach(function(h){if(h.id=="pet")return;var px=h.x,py=h.y+2;c.save();c.fillStyle="rgba(120,90,50,.16)";c.beginPath();c.roundRect(px-80,py-54,160,124,34);c.fill();var sgp=c.createLinearGradient(0,py-58,0,py+62);sgp.addColorStop(0,"#f1e0b4");sgp.addColorStop(1,"#e6cf9c");c.fillStyle=sgp;c.beginPath();c.roundRect(px-78,py-58,156,120,32);c.fill();c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=2.5;c.stroke();c.fillStyle="rgba(190,150,90,.28)";for(var q=0;q<9;q++){c.beginPath();c.ellipse(px-60+((q*37+px)%120),py-36+((q*53+py)%96),2.4,1.6,0,0,7);c.fill()}c.restore()});
+var PADW={cafe:[51,73,48],flower:[53,52,52],bakery:[51,61,48],ice:[57,56,56],cinema:[77,90,76],resto:[54,53,48],claw:[49,48,48],wheel:[44,43,52],ring:[51,50,48],ferris:[63,95,58],fw:[49,48,48],photo:[37,36,50],tea:[58,66,49],camp:[63,84,66],picnic:[74,70,46],stage:[66,65,56],play:[64,60,52],boat:[49,48,60],flowers:[61,60,46],spa:[57,56,50],star:[41,40,50],tree:[52,50,50],golf:[59,58,50],arch:[57,56,50],carou:[60,59,54],night:[59,58,48],park:[66,65,54],hotair:[40,40,46],bento:[65,64,48],boba:[49,48,48],noodle:[69,68,48],piano:[51,50,48],kite:[74,73,58],marsh:[47,66,48],draw:[61,52,48],wolf:[59,58,48],race:[72,71,48],duelarch:[53,52,48],dragon:[70,65,60],dessert:[55,54,48],gift:[47,46,48],wish:[60,59,56],balloon:[62,61,58],petshop:[54,53,49],petsalon:[51,50,48],aquarium:[53,52,48],ktv:[51,50,48],bowling:[51,50,48],bookshop:[51,48,48],salon:[49,48,48],boutique:[55,54,48],jewel:[51,51,48],choco:[47,69,48],toy:[53,52,48],boardg:[51,50,48],mahjong:[59,58,50],gym:[61,60,57],hoopcourt:[73,72,64]};
+/* soft sand lot under each shop: sized from the real footprint (PADW), wobbly edge, no hard rim */
+SH.forEach(function(h){if(h.id=="pet")return;var f=PADW[h.id]||[52,52,48],cx=h.x+(f[1]-f[0])/2,w=Math.min(88,Math.max(66,(f[0]+f[1])/2+17)),top=h.y-40,bot=h.y+Math.min(70,Math.max(f[2],54)+8),cy=(top+bot)/2,ry=(bot-top)/2,seed=h.x*.013+h.y*.007;
+function lot(sc2,col,al,dy){c.fillStyle=col;c.globalAlpha=al;c.beginPath();for(var q=0;q<40;q++){var a=q/40*6.2832,co=Math.cos(a),si=Math.sin(a),e=1+Math.sin(a*3+seed)*.025+Math.sin(a*5+seed*2)*.02,px=cx+Math.sign(co)*Math.pow(Math.abs(co),.62)*w*sc2*e,py=cy+dy+Math.sign(si)*Math.pow(Math.abs(si),.62)*ry*sc2*e;q?c.lineTo(px,py):c.moveTo(px,py)}c.closePath();c.fill();c.globalAlpha=1}
+lot(1.06,"#b99a62",.10,5);lot(1.04,"#e3cc98",.55,0);lot(1,"#ead6a4",.9,0);lot(.8,"#f1e2b8",.75,-2);
+c.fillStyle="rgba(180,140,85,.3)";for(var q=0;q<10;q++){c.beginPath();c.ellipse(cx-w*.7+((q*37+h.x)%(w*1.4)),cy-ry*.6+((q*53+h.y)%(ry*1.2)),2.2,1.5,0,0,7);c.fill()}});
 SH.forEach(function(h){SD[h.id].s(c,h.x,h.y);if(NODR[h.id])return;var x=h.x,y=h.y+54;c.save();c.fillStyle="rgba(120,70,40,.28)";c.beginPath();c.ellipse(x,y+8,26,7,0,0,7);c.fill();c.fillStyle="#d9a8a0";c.beginPath();c.roundRect(x-20,y+2,40,11,4);c.fill();c.fillStyle="rgba(255,255,255,.4)";c.fillRect(x-14,y+6,28,2);[-52,52].forEach(function(dx){c.fillStyle="#c98a5a";c.beginPath();c.roundRect(x+dx-8,y-2,16,12,3);c.fill();c.fillStyle="#7fc27a";c.beginPath();c.ellipse(x+dx,y-6,10,8,0,0,7);c.fill();c.fillStyle=["#ff9fb5","#ffd36e","#fff"][(Math.abs(Math.round(h.x+dx))%3)];c.beginPath();c.arc(x+dx-3,y-9,3,0,7);c.arc(x+dx+4,y-7,2.6,0,7);c.fill()});c.restore()});
-c.save();c.translate(-60,15);blob(c,360,402,170,18,"rgba(70,50,30,.2)");
-c.fillStyle="#c89a68";c.beginPath();c.roundRect(226,386,268,16,5);c.fill();c.fillStyle="#dcb182";c.fillRect(226,386,268,5);
-c.fillStyle="#e2b480";c.beginPath();c.roundRect(244,236,232,152,6);c.fill();c.strokeStyle="rgba(120,70,35,.22)";c.lineWidth=2;for(i=0;i<14;i++){c.beginPath();c.moveTo(256+i*16,240);c.lineTo(256+i*16,386);c.stroke()}
-c.fillStyle="#f3e6d3";c.beginPath();c.roundRect(292,150,150,90,6);c.fill();
-c.fillStyle="#5a4a42";c.beginPath();c.roundRect(232,224,256,16,4);c.fill();c.beginPath();c.roundRect(282,138,170,16,4);c.fill();
-[[262,262,70,86],[388,262,70,86],[316,168,80,52]].forEach(function(w){c.fillStyle="#4a3a32";c.beginPath();c.roundRect(w[0]-4,w[1]-4,w[2]+8,w[3]+8,6);c.fill();var gl=c.createLinearGradient(0,w[1],0,w[1]+w[3]);gl.addColorStop(0,"#fff0c8");gl.addColorStop(1,"#ffcf85");c.fillStyle=gl;c.beginPath();c.roundRect(w[0],w[1],w[2],w[3],4);c.fill();c.fillStyle="#4a3a32";c.fillRect(w[0]+w[2]/2-1.5,w[1],3,w[3])});
-c.fillStyle="#8a5a3a";c.beginPath();c.roundRect(338,296,44,92,5);c.fill();c.strokeStyle="rgba(255,230,190,.35)";c.lineWidth=2;for(i=0;i<4;i++){c.beginPath();c.moveTo(348+i*9,300);c.lineTo(348+i*9,386);c.stroke()}blob(c,374,344,3,3,"#f3d9a8");
-c.fillStyle="#d5a977";c.beginPath();c.roundRect(334,402,52,10,4);c.fill();c.beginPath();c.roundRect(328,412,64,10,4);c.fill();
-c.fillStyle="#7a5a42";c.beginPath();c.roundRect(236,366,34,22,4);c.fill();blob(c,253,362,16,14,"#6fbf6a");blob(c,246,356,8,8,"#86d078");
+c.save();c.translate(-60,15);
+/* our home: a cosy two-storey cottage with a tiled gable roof, shutters, flower boxes and an arched door */
+blob(c,360,404,176,18,"rgba(70,50,30,.2)");
+c.fillStyle="#d9bf94";c.beginPath();c.roundRect(222,392,276,16,6);c.fill();c.fillStyle="#ecd6ae";c.fillRect(224,392,272,5);
+c.fillStyle="#f7e6c8";c.beginPath();c.roundRect(240,236,240,156,6);c.fill();
+c.fillStyle="#e8cfa4";c.fillRect(240,360,240,32);c.strokeStyle="rgba(150,100,60,.25)";c.lineWidth=1.6;for(i=0;i<6;i++){c.beginPath();c.moveTo(240,362+i*6);c.lineTo(480,362+i*6);c.stroke()}
+c.strokeStyle="#b98355";c.lineWidth=5;[[240,236,240,392],[480,236,480,392],[360,236,360,296]].forEach(function(q){c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[2],q[3]);c.stroke()});c.beginPath();c.moveTo(240,236);c.lineTo(480,236);c.stroke();
+/* roof */
+c.fillStyle="rgba(90,50,40,.18)";c.beginPath();c.moveTo(216,248);c.lineTo(360,148);c.lineTo(504,248);c.closePath();c.fill();
+var rg=c.createLinearGradient(0,150,0,244);rg.addColorStop(0,"#d97a5a");rg.addColorStop(1,"#c4604a");c.fillStyle=rg;c.beginPath();c.moveTo(220,242);c.lineTo(360,144);c.lineTo(500,242);c.closePath();c.fill();
+c.strokeStyle="rgba(255,226,200,.45)";c.lineWidth=2;for(k=0;k<5;k++){var ry=170+k*17,hw=(ry-144)*1.43;c.beginPath();c.moveTo(360-hw,ry);for(i=0;i<=Math.floor(hw*2/18);i++)c.quadraticCurveTo(360-hw+i*18+9,ry+8,360-hw+(i+1)*18,ry);c.stroke()}
+c.fillStyle="#9a4a3a";c.beginPath();c.roundRect(214,238,292,10,5);c.fill();
+c.fillStyle="#a8a29a";c.beginPath();c.roundRect(424,150,24,52,3);c.fill();c.fillStyle="#8a847c";c.beginPath();c.roundRect(420,144,32,10,3);c.fill();
+/* attic window */
+blob(c,360,206,22,22,"#b98355");blob(c,360,206,17,17,"#ffe3a8");c.strokeStyle="#b98355";c.lineWidth=3;c.beginPath();c.moveTo(343,206);c.lineTo(377,206);c.moveTo(360,189);c.lineTo(360,223);c.stroke();
+/* windows with shutters and flower boxes */
+[[252,258],[398,258]].forEach(function(w,wi){c.fillStyle="#7fb7a8";c.beginPath();c.roundRect(w[0]-12,w[1]-4,12,74,4);c.fill();c.beginPath();c.roundRect(w[0]+70,w[1]-4,12,74,4);c.fill();c.fillStyle="#b98355";c.beginPath();c.roundRect(w[0]-2,w[1]-4,74,78,6);c.fill();var gl=c.createLinearGradient(0,w[1],0,w[1]+70);gl.addColorStop(0,"#fff4cf");gl.addColorStop(1,"#ffcf85");c.fillStyle=gl;c.beginPath();c.roundRect(w[0]+3,w[1]+1,64,68,4);c.fill();c.fillStyle="#b98355";c.fillRect(w[0]+34,w[1]+1,3,68);c.fillRect(w[0]+3,w[1]+33,64,3);
+c.fillStyle="#a8693a";c.beginPath();c.roundRect(w[0]-8,w[1]+70,86,12,3);c.fill();for(i=0;i<6;i++){blob(c,w[0]-2+i*14,w[1]+68,6,6,["#ff7a8a","#ffd36e","#ffb3c7","#fff","#c79bff","#ff9db4"][(i+wi*2)%6]);blob(c,w[0]-2+i*14,w[1]+74,4,3,"#6fbf6a")}});
+/* arched door, wreath, lantern, awning */
+c.fillStyle="#8a5a3a";c.beginPath();c.moveTo(336,392);c.lineTo(336,320);c.quadraticCurveTo(336,296,360,296);c.quadraticCurveTo(384,296,384,320);c.lineTo(384,392);c.closePath();c.fill();
+c.strokeStyle="rgba(255,230,190,.35)";c.lineWidth=2;for(i=0;i<3;i++){c.beginPath();c.moveTo(346+i*10,306);c.lineTo(346+i*10,390);c.stroke()}blob(c,376,346,3,3,"#f3d9a8");
+c.strokeStyle="#6fbf6a";c.lineWidth=5;c.beginPath();c.arc(360,322,9,0,7);c.stroke();blob(c,360,313,3,3,"#ff6f8f");blob(c,369,325,3,3,"#ffd36e");blob(c,351,325,3,3,"#fff");
+c.fillStyle="#c4604a";c.beginPath();c.moveTo(326,300);c.lineTo(394,300);c.lineTo(402,314);c.lineTo(318,314);c.closePath();c.fill();c.fillStyle="#fff7ea";for(i=0;i<5;i++)c.fillRect(322+i*16,303,8,10);
+c.fillStyle="#6b5a4a";c.fillRect(409,320,3,18);blob(c,410,343,6,7,"#ffe9a8");
+c.fillStyle="#d9bf94";c.beginPath();c.roundRect(330,404,60,9,4);c.fill();c.beginPath();c.roundRect(324,413,72,9,4);c.fill();
+/* little garden: mailbox, bushes and flowers at the foot of the walls */
+rr(c,244,380,4,24,1,"#8a5a3a");rr(c,236,368,20,14,[7,7,2,2],"#e88a8a");rr(c,246,371,6,3,1,"#fff7ea");
+[[262,398],[458,398],[300,404],[420,404]].forEach(function(q,qi){blob(c,q[0],q[1],17,12,"#78c47a");blob(c,q[0]-8,q[1]-4,10,8,"#92d68a");flower(c,q[0]+5,q[1]-4,["#ffb3c7","#ffd36e","#fff","#ff9db4"][qi],4);flower(c,q[0]-7,q[1]+1,["#ff7a8a","#c79bff","#ffd36e","#fff"][qi],3.5)});
 c.fillStyle="#6b4a3a";c.font="bold 15px sans-serif";c.textAlign="center";c.fillText("我们的家",360,124);c.restore();
 
 (window.LAMPS=SH.map(function(h){return[h.x+66,h.y+52]}).concat([[345,505]])).forEach(function(p){rr(c,p[0]-2,p[1]-34,4,36,1,"#6b5a4a");blob(c,p[0],p[1]-38,6,6,"#fff3c0")});

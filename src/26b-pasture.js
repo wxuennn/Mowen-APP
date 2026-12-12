@@ -1,6 +1,6 @@
 /* ---- Pet pasture (south-east meadow). A pet whose mode is "g" walks in through the gate and plays there:
    wanders, chases the shared ball and kicks it around. Works for the follower and for roaming pets. ---- */
-var PAS={x0:2490,y0:880,x1:3330,y1:1150,gx:2750},PB={x:2900,y:1010,vx:0,vy:0,z:0,vz:0};
+var PAS={x0:2460,y0:880,x1:3290,y1:1150,gx:2740},PB={x:2970,y:1010,vx:0,vy:0,z:0,vz:0};
 function pasIn(o){return o.x>PAS.x0+10&&o.x<PAS.x1-10&&o.y>PAS.y0+10&&o.y<PAS.y1-10}
 function pasStep(o,dt){var d,tx,ty,sp;
 if(!pasIn(o)){if(o.y<PAS.y0+10&&Math.abs(o.x-PAS.gx)>34){tx=PAS.gx;ty=PAS.y0-40}else if(o.y<PAS.y0+10){tx=PAS.gx;ty=PAS.y0+90}else{tx=o.x;ty=PAS.y0-40}

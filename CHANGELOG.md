@@ -2,6 +2,18 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v126
+- Redesigned our home: tiled gable roof, chimney, attic window, shutters with flower boxes, arched door with wreath and lantern, mailbox and garden bushes.
+- Bench moved right and the scarecrow now stands to its left (top-left of the farm); the windmill moved up.
+
+## v125
+- Sand lots under shops are now soft, organic patches sized from each building's real footprint (no hard white rim); big buildings like the cinema and ferris wheel fit on theirs.
+- East blocks moved 70 px to the right so the left column no longer stands on the road; trunks and the pet pasture re-aligned to the new road edges (pasture now spans exactly between the two trunk roads).
+- The pasture is open on the top and left (fence only on the back sides) so nobody gets stuck.
+
+## v124
+- Fences (farm, pet pen, pasture) are now solid: the player walks around them and only through the gates.
+
 ## v123
 - Removed the blurry pink/purple/yellow watercolor blotches from the ground; the grass is now a clean gradient.
 

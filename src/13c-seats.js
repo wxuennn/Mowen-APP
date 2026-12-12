@@ -1,6 +1,6 @@
 /* ---- Seats on the town map: tap a bench or swing, walk over and sit down (no page change).
    Two people fit on each; sit together and little hearts float up. Walk or tap elsewhere to stand up. ---- */
-var SEATS=[{id:"b1",k:"bench",x:130,y:662},{id:"s1",k:"swing",x:385,y:1132}]; /* bench: top-left of the farm; swing: below the farm */
+var SEATS=[{id:"b1",k:"bench",x:262,y:662},{id:"s1",k:"swing",x:385,y:1132}]; /* bench: top-left of the farm; swing: below the farm */
 function seatSlotX(s,i){return s.x+(i?17:-17)}
 function seatOcc(s,i){var q=partner&&(partner.s||"w")=="w"&&partner.sit;return q&&q==s.id+":"+i}
 function seatTap(w){for(var i=0;i<SEATS.length;i++){var s=SEATS[i];if(Math.abs(w.x-s.x)<58&&w.y>s.y-70&&w.y<s.y+30){var sl=-1;if(P.sit&&P.sit.id==s.id)return true;for(var k=0;k<2;k++)if(!seatOcc(s,k)&&sl<0)sl=k;if(sl<0){toast("坐满啦，等一下～");return true}if(sl==0&&!seatOcc(s,1)&&w.x>s.x)sl=1;camFree=null;tgt={x:seatSlotX(s,sl),y:s.y+12,a:"sit:"+s.id+":"+sl};return true}}return false}
