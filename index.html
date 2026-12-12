@@ -803,7 +803,7 @@ function seatedK(k){return sc=="w"&&((k===LK&&!!P.sit)||(k===PL&&!!partner&&!!pa
 /* ---- parasol / roof: shade in strong sun, cover in rain (seated people drop their own umbrella) ---- */
 function seatHour(){var d=new Date();return d.getHours()+d.getMinutes()/60}
 function seatCover(){if(MYW=="rain"||MYW=="storm")return"rain";if(MYW=="sun"){var h=seatHour();if(h>=9.5&&h<16.5)return"sun"}return""}
-function seatCanopy(s,t,occ){var m=(MYW=="rain"||MYW=="storm")?"rain":occ?"sun":"";if(!m)return;var rain=m=="rain",c1=rain?"#6f9fd8":"#ff8f7a",c2="#fffaf0";g.save();
+function seatCanopy(s,t,occ){var m=(MYW=="rain"||MYW=="storm")?"rain":occ?"sun":"";if(!m)return;var rain=m=="rain",c1="#6f9fd8",c2="#fffaf0";g.save();
 if(s.k=="bench"){var px=s.x+52,top=s.y-74;g.fillStyle="#8a6a4a";g.fillRect(px-2,top,4,s.y+8-top);
 var cx=s.x+6,cy=top+2,R=70,n=6;for(var i=0;i<n;i++){var a0=Math.PI+i*Math.PI/n,a1=a0+Math.PI/n;g.fillStyle=i%2?c2:c1;g.beginPath();g.moveTo(cx,cy);g.ellipse(cx,cy,R,30,0,a0,a1);g.closePath();g.fill()}
 g.fillStyle="#6b4a32";g.beginPath();g.arc(cx,cy-30,3,0,7);g.fill();

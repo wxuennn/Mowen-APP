@@ -12,7 +12,7 @@
 - Horizon haze rebuilt from soft, full cloud puffs (they used to be flat half-ellipses that cut off at the ground), more of them and blended into the hills, so there is no visible dividing line.
 - Bigger horizon: much taller layered hills in front of the sky and a larger, thicker mist band that covers more of the transition (shops stay clear).
 - The mist band now ends above the town, so it never covers the home or shop buildings and labels.
-- Seat umbrellas: whenever someone sits on a bench or swing an umbrella opens (any weather or time); empty seats only show the blue-and-white one in rain and storms.
+- Seat umbrellas: whenever someone sits on a bench or swing a blue-and-white umbrella opens (any weather or time); empty seats only show it in rain and storms.
 - Removed the horizon mist entirely; the hills now meet the ground directly.
 - A wavy sandy shore (sand strip, pale rim, soft grass edge) now separates the hills from the town ground.
 
