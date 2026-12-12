@@ -12,6 +12,7 @@
 - Horizon haze rebuilt from soft, full cloud puffs (they used to be flat half-ellipses that cut off at the ground), more of them and blended into the hills, so there is no visible dividing line.
 - Bigger horizon: much taller layered hills in front of the sky and a larger, thicker mist band that covers more of the transition (shops stay clear).
 - The mist band now ends above the town, so it never covers the home or shop buildings and labels.
+- The sun shade on benches and swings only opens while someone is sitting there; the rain cover still shows in rain.
 
 ## v113
 - Sitting together on a bench or swing slowly raises closeness (+1 every ~100 s each, no daily cap).
