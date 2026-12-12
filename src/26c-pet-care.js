@@ -18,3 +18,13 @@ S.pets.forEach(function(p){if(p.md!="h"&&pEn(p)<=.01){pSnap(p);p.md="h";if(p==S.
 var low=pMood(p)<.3,w=p==S.pet?PET:PW[p.id];if(!w)return;
 if(low&&(!w.b||now-w.b.t>9000)&&Math.random()<.25)w.b={e:"🥺",t:now};
 if(p!=S.pet&&p.md=="r"&&w.m!==undefined&&typeof uid!="undefined"&&(p.bd||{})[uid]>=3&&(!w.gc||now>w.gc)&&Math.hypot(P.x-w.x,P.y-w.y)<240){w.gc=now+70000;w.tx=P.x+(Math.random()-.5)*50;w.ty=P.y+26;w.wt=0;w.b={e:"💗",t:now}}})};
+
+/* ---- Reach the pet from anywhere: tap any pet on the map to stroke it and see a small status card (with a details button);
+   the dock also has a pet button, so nobody has to walk to the pet house. ---- */
+var PCH=null,PCT=0;
+function petChip(p){var i=S.pets.indexOf(p);if(i<0)return;if(!PCH){PCH=document.createElement("div");PCH.style.cssText="position:fixed;left:12px;top:calc(176px + env(safe-area-inset-top,0px));z-index:30;background:rgba(255,250,243,.97);border-radius:18px;padding:8px 12px;box-shadow:0 6px 20px rgba(120,80,60,.22);font-size:13px;color:#6b4a3a;display:none;align-items:center;gap:10px;max-width:calc(100vw - 132px)";document.body.appendChild(PCH);PCH.onclick=function(){var k=+PCH.getAttribute("data-i");PCH.style.display="none";PVI=k;pet()}}
+var T=PTY[p.t]||PTY.cat,m=pMood(p);PCH.setAttribute("data-i",i);PCH.innerHTML='<span style="font-size:24px">'+T.e+'</span><span><b>'+esc(p.n)+'</b> · '+(m>.66?"😊":m>.33?"🙂":"🥺")+'<br><small>⚡体力 '+Math.round(pEn(p)*100)+'% · 🍖饱腹 '+Math.round(hunger(p)*100)+'%</small></span><span style="background:#ffd9c8;border-radius:12px;padding:6px 10px;font-weight:bold">详情 ›</span>';PCH.style.display="flex";clearTimeout(PCT);PCT=setTimeout(function(){PCH.style.display="none"},5200)}
+function petTapAt(w){if(!S.pets)return false;var hit=null;S.pets.forEach(function(p){if(hit)return;var o=p==S.pet&&p.md!="g"?PET:PW[p.id];if(p==S.pet&&p.md=="g")o=PET;if(o&&Math.hypot(w.x-o.x,w.y-(o.y-12))<34)hit=[p,o]});if(!hit)return false;var p=hit[0],o=hit[1];
+if(p==S.pet)petStroke(p);else{var now=performance.now();if(now-(o.hp||0)>600){o.hp=now;o.b={e:hunger(p)<.2?"😿":"💗",t:now};if(hunger(p)>=.2){snd("pop");p.love=(p.love||0)+1;pTouch(p);o.sn=(o.sn||0)+1;if(o.sn%3==0)save(["pet"])}}}
+petChip(p);return true}
+if($("ptb"))$("ptb").onclick=function(){PVI=Math.max(0,S.pets.indexOf(S.pet));pet()};

@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v131
+- Pets can be checked from anywhere: tap any pet on the map to stroke it and get a small status card (stamina, fullness, mood) with a details button, and there is a new pet button in the dock. No more walking to the pet house.
+
 ## v130
 - Redrawn the rainbow as one soft pastel band with a gentle glow (no more stacked hard stripes and ghost arc).
 
