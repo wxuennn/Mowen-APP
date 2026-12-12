@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v123
+- Removed the blurry pink/purple/yellow watercolor blotches from the ground; the grass is now a clean gradient.
+
 ## v122
 - Swapped the closeness (💗) and coins (💰) pills in the top-left bar.
 
