@@ -49,7 +49,7 @@ document.addEventListener("pointerdown",function(e){if(em.style.display=="flex"&
 function say(e){snd("pop");myBub={e:e,t:performance.now()};sendEv("emo",{e:e})}
 function tell(){}
 function hash(s){var h=7;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h}
-function wxSlot(sl){var r=(hash((CODE||uid||"x")+":"+sl)%1000)/1000;return r<.45?"sun":r<.72?"cloud":r<.92?"rain":"storm"}
+function wxSlot(sl){var r=(hash((CODE||uid||"x")+":"+sl)%1000)/1000;return r<.56?"sun":r<.87?"cloud":r<.96?"rain":"storm"}
 function afterRain(){var sl=Math.floor(Date.now()/480000),p=wxSlot(sl-1);return(MYW=="sun"||MYW=="cloud")&&(p=="rain"||p=="storm")}
 function wxNow(){var r=(hash((CODE||uid||"x")+":"+Math.floor(Date.now()/480000))%1000)/1000;return r<.45?"sun":r<.72?"cloud":r<.92?"rain":"storm"}
 function updTint(){MYW=wxNow();var d=new Date(),h=d.getHours()+d.getMinutes()/60,T=[[0,25,30,80,.4],[5,25,30,80,.4],[7,255,235,200,0],[17,255,235,200,0],[18.5,255,150,100,.2],[21,25,30,80,.4],[24,25,30,80,.4]];for(var i=1;i<T.length;i++)if(h<=T[i][0]){var a=T[i-1],b=T[i],f=(h-a[0])/(b[0]-a[0]);TN=[1,2,3,4].map(function(k){return a[k]+(b[k]-a[k])*f});TN[0]=Math.round(TN[0]);TN[1]=Math.round(TN[1]);TN[2]=Math.round(TN[2]);return}}

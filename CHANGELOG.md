@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v133
+- Rain is rarer (about 9% of the time, storms 4%, down from 20% and 8%).
+- Street lamps and shop lights switch on in rain, storms and (faintly) heavy cloud, even in daytime.
+
 ## v132
 - Empty ground now gets a few small wildflowers and grass tufts (only on really empty spots, never on roads, lots, farm or pasture), plus butterflies resting on flower patches in up to eight empty areas.
 
