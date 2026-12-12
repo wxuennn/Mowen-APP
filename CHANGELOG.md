@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v141
+- Every arriving cargo ship is now random: its design, hull colour and cargo layout are rolled per order (seeded by the order, so both partners see the same ship).
+
 ## v140
 - NPC ships redrawn as proper cargo vessels (small freighter, wooden sail cargo boat, barge, steam freighter with crane, container ship, timber boat) instead of fantasy boats.
 

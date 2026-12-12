@@ -15,7 +15,7 @@ function ordGen(slot){if(!MYOD)MYOD={n:0,l:[null,null,null],rf:[0,0,0]};var cnt=
 nk=Math.min(new Set(ks).size,1+Math.floor(r(0)*Math.min(3,1+lv/2))),want={},tot=0,used=MYOD.l.map(function(o){return o?o.sh:-1}),sh=Math.floor(r(1)*OSH.length),g=0,cap=Math.max(6,Math.floor(whCap()*.6));
 while(used.indexOf(sh)>=0&&g++<8)sh=(sh+1)%OSH.length;
 for(var j=0;j<nk;j++){var ix=Math.floor(r(10+j)*ks.length),k=ks[ix];ks=ks.filter(function(z){return z!=k});var tv=(45+r(20+j)*70)*(1+lv*.18)/nk,q=Math.max(2,Math.round(tv/ITM(k).sell));q=Math.min(q,Math.max(2,Math.floor(cap/nk)));want[k]=q;tot+=ITM(k).sell*q}
-var rush=r(40)<.15,pay=Math.round(tot*(1.3+r(41)*.25)*(rush?1.5:1));MYOD.l[slot]={id:cnt,sh:sh,want:want,pay:pay,rush:rush?1:0};return MYOD.l[slot]}
+var rush=r(40)<.15,pay=Math.round(tot*(1.3+r(41)*.25)*(rush?1.5:1));var usedT=MYOD.l.map(function(o){return o?(o.ty!=null?o.ty:o.sh):-1}),ty=Math.floor(r(50)*6),g2=0;while(usedT.indexOf(ty)>=0&&g2++<8)ty=(ty+1)%6;MYOD.l[slot]={id:cnt,sh:sh,ty:ty,hc:Math.floor(r(51)*12),sd:Math.floor(r(52)*1e6)+1,want:want,pay:pay,rush:rush?1:0};return MYOD.l[slot]}
 function ordEnsure(){if(!MYOD)MYOD={n:0,l:[null,null,null],rf:[0,0,0]};var ch=0;for(var i=0;i<3;i++)if(!MYOD.l[i]&&SA[i].ph!="load"&&SA[i].ph!="out"){ordGen(i);SA[i]={ph:"in",t:performance.now()};ch=1}if(ch&&ref)save(["od"])}
 function ordHave(o){for(var k in o.want)if((MYWH[k]||0)<o.want[k])return false;return true}
 function wantTxt(o){var s="";for(var k in o.want)s+=ITM(k).e+"×"+o.want[k]+" ";return s.trim()}
@@ -34,7 +34,7 @@ if(a=="dd"){var k2=p[1];if(whDel!=k2){whDel=k2;setTimeout(function(){if(whDel==k
 i=+p[1];o=MYOD&&MYOD.l[i];if(!o||SA[i].ph!="moor")return;
 if(a=="rf"){if(Date.now()<(MYOD.rf[i]||0))return;MYOD.rf[i]=Date.now()+18e4;MYOD.l[i]=null;SA[i]={ph:"out",t:performance.now(),turn:1};save(["od"]);snd("pop");return whUI()}
 if(a=="go"){if(!ordHave(o))return toast("货还不够哦");var ic=[];for(var k3 in o.want){MYWH[k3]-=o.want[k3];if(MYWH[k3]<=0)delete MYWH[k3];for(var j=0;j<Math.min(3,o.want[k3]);j++)ic.push(ITM(k3).e)}
-S.coins+=o.pay;addXP(Math.max(3,Math.round(o.pay/8)));qc("ord");questHit();MYOD.l[i]=null;SA[i]={ph:"load",t:performance.now(),ic:ic.slice(0,8),pay:o.pay,sh:o.sh};save(["coins","wh","od","xp","q"]);snd("coin");closeOv();toast("🚢 "+OSH[o.sh].n+" 装货中…")}}
+S.coins+=o.pay;addXP(Math.max(3,Math.round(o.pay/8)));qc("ord");questHit();MYOD.l[i]=null;SA[i]={ph:"load",t:performance.now(),ic:ic.slice(0,8),pay:o.pay,sh:o.sh,ty:o.ty,hc:o.hc,sd:o.sd};save(["coins","wh","od","xp","q"]);snd("coin");closeOv();toast("🚢 "+OSH[o.sh].n+" 装货中…")}}
 /* ---- ship animation (called from the world pass) ---- */
 function ease(u){return u<0?0:u>1?1:u*u*(3-2*u)}
 function shipDraw(c,x,y,col,t,sx,moving){c.save();c.translate(x,y+Math.sin(t*1.6+x*.01)*2.2);c.rotate(Math.sin(t*1.2+x*.01)*.025);c.scale(sx*1.3,1.3);
@@ -45,7 +45,7 @@ if(a.ph=="in"){var u=Math.min(1,el/4.5);x=b[0]+(1-ease(u))*760;mv=u<.97;if(u>=1)
 else if(a.ph=="load"){if(el>2.4){a.ph="out";a.t=now;continue}}
 else if(a.ph=="out"){if(el<1.1){var f=-Math.cos(Math.PI*el/1.1);sx=(f<0?-1:1)*Math.max(.3,Math.abs(f))}else{var u2=Math.min(1,(el-1.1)/4.5);sx=1;x=b[0]+u2*u2*900;mv=1;if(u2>=1){SA[i]={ph:"moor",t:now};ordEnsure();continue}}}
 if(a.ph=="out"&&!o&&el<1.1)col=OSH[a.sh||0].c;
-shipDraw(c,x,b[1],col,t,sx,mv,o?o.sh:(a.sh||0));
+var vv=o||a;shipDraw(c,x,b[1],shCol(vv),t,sx,mv,o?o.sh:(a.sh||0),vv.ty,vv.sd);
 if(a.ph=="moor"&&o){var s2=wantTxt(o);c.save();c.font="bold 13px sans-serif";var w=c.measureText(s2).width+16,by=b[1]-86+Math.sin(t*2+i)*2;rr(c,x-w/2,by,w,22,11,"rgba(255,255,255,.92)");c.fillStyle="#6b4a32";c.textAlign="center";c.fillText(s2,x,by+15);c.restore()}
 if(a.ph=="load"){var n=a.ic.length;for(var j=0;j<n;j++){var u3=(el-j*.2)/.8;if(u3<=0||u3>=1)continue;var sx0=782,sy0=b[1]-14,ex=b[0]-8,ey=b[1]-44;c.font="18px serif";c.textAlign="center";c.fillText(a.ic[j],sx0+(ex-sx0)*u3,sy0+(ey-sy0)*u3-Math.sin(u3*Math.PI)*36)}
 if(el>1.2&&!a.pp){a.pp=1;pop("+"+a.pay+"🪙",(b[0]-cam.x)*Z,(b[1]-95-cam.y)*Z)}}}}

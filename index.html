@@ -2842,7 +2842,7 @@ function ordGen(slot){if(!MYOD)MYOD={n:0,l:[null,null,null],rf:[0,0,0]};var cnt=
 nk=Math.min(new Set(ks).size,1+Math.floor(r(0)*Math.min(3,1+lv/2))),want={},tot=0,used=MYOD.l.map(function(o){return o?o.sh:-1}),sh=Math.floor(r(1)*OSH.length),g=0,cap=Math.max(6,Math.floor(whCap()*.6));
 while(used.indexOf(sh)>=0&&g++<8)sh=(sh+1)%OSH.length;
 for(var j=0;j<nk;j++){var ix=Math.floor(r(10+j)*ks.length),k=ks[ix];ks=ks.filter(function(z){return z!=k});var tv=(45+r(20+j)*70)*(1+lv*.18)/nk,q=Math.max(2,Math.round(tv/ITM(k).sell));q=Math.min(q,Math.max(2,Math.floor(cap/nk)));want[k]=q;tot+=ITM(k).sell*q}
-var rush=r(40)<.15,pay=Math.round(tot*(1.3+r(41)*.25)*(rush?1.5:1));MYOD.l[slot]={id:cnt,sh:sh,want:want,pay:pay,rush:rush?1:0};return MYOD.l[slot]}
+var rush=r(40)<.15,pay=Math.round(tot*(1.3+r(41)*.25)*(rush?1.5:1));var usedT=MYOD.l.map(function(o){return o?(o.ty!=null?o.ty:o.sh):-1}),ty=Math.floor(r(50)*6),g2=0;while(usedT.indexOf(ty)>=0&&g2++<8)ty=(ty+1)%6;MYOD.l[slot]={id:cnt,sh:sh,ty:ty,hc:Math.floor(r(51)*12),sd:Math.floor(r(52)*1e6)+1,want:want,pay:pay,rush:rush?1:0};return MYOD.l[slot]}
 function ordEnsure(){if(!MYOD)MYOD={n:0,l:[null,null,null],rf:[0,0,0]};var ch=0;for(var i=0;i<3;i++)if(!MYOD.l[i]&&SA[i].ph!="load"&&SA[i].ph!="out"){ordGen(i);SA[i]={ph:"in",t:performance.now()};ch=1}if(ch&&ref)save(["od"])}
 function ordHave(o){for(var k in o.want)if((MYWH[k]||0)<o.want[k])return false;return true}
 function wantTxt(o){var s="";for(var k in o.want)s+=ITM(k).e+"×"+o.want[k]+" ";return s.trim()}
@@ -2861,7 +2861,7 @@ if(a=="dd"){var k2=p[1];if(whDel!=k2){whDel=k2;setTimeout(function(){if(whDel==k
 i=+p[1];o=MYOD&&MYOD.l[i];if(!o||SA[i].ph!="moor")return;
 if(a=="rf"){if(Date.now()<(MYOD.rf[i]||0))return;MYOD.rf[i]=Date.now()+18e4;MYOD.l[i]=null;SA[i]={ph:"out",t:performance.now(),turn:1};save(["od"]);snd("pop");return whUI()}
 if(a=="go"){if(!ordHave(o))return toast("货还不够哦");var ic=[];for(var k3 in o.want){MYWH[k3]-=o.want[k3];if(MYWH[k3]<=0)delete MYWH[k3];for(var j=0;j<Math.min(3,o.want[k3]);j++)ic.push(ITM(k3).e)}
-S.coins+=o.pay;addXP(Math.max(3,Math.round(o.pay/8)));qc("ord");questHit();MYOD.l[i]=null;SA[i]={ph:"load",t:performance.now(),ic:ic.slice(0,8),pay:o.pay,sh:o.sh};save(["coins","wh","od","xp","q"]);snd("coin");closeOv();toast("🚢 "+OSH[o.sh].n+" 装货中…")}}
+S.coins+=o.pay;addXP(Math.max(3,Math.round(o.pay/8)));qc("ord");questHit();MYOD.l[i]=null;SA[i]={ph:"load",t:performance.now(),ic:ic.slice(0,8),pay:o.pay,sh:o.sh,ty:o.ty,hc:o.hc,sd:o.sd};save(["coins","wh","od","xp","q"]);snd("coin");closeOv();toast("🚢 "+OSH[o.sh].n+" 装货中…")}}
 /* ---- ship animation (called from the world pass) ---- */
 function ease(u){return u<0?0:u>1?1:u*u*(3-2*u)}
 function shipDraw(c,x,y,col,t,sx,moving){c.save();c.translate(x,y+Math.sin(t*1.6+x*.01)*2.2);c.rotate(Math.sin(t*1.2+x*.01)*.025);c.scale(sx*1.3,1.3);
@@ -2872,7 +2872,7 @@ if(a.ph=="in"){var u=Math.min(1,el/4.5);x=b[0]+(1-ease(u))*760;mv=u<.97;if(u>=1)
 else if(a.ph=="load"){if(el>2.4){a.ph="out";a.t=now;continue}}
 else if(a.ph=="out"){if(el<1.1){var f=-Math.cos(Math.PI*el/1.1);sx=(f<0?-1:1)*Math.max(.3,Math.abs(f))}else{var u2=Math.min(1,(el-1.1)/4.5);sx=1;x=b[0]+u2*u2*900;mv=1;if(u2>=1){SA[i]={ph:"moor",t:now};ordEnsure();continue}}}
 if(a.ph=="out"&&!o&&el<1.1)col=OSH[a.sh||0].c;
-shipDraw(c,x,b[1],col,t,sx,mv,o?o.sh:(a.sh||0));
+var vv=o||a;shipDraw(c,x,b[1],shCol(vv),t,sx,mv,o?o.sh:(a.sh||0),vv.ty,vv.sd);
 if(a.ph=="moor"&&o){var s2=wantTxt(o);c.save();c.font="bold 13px sans-serif";var w=c.measureText(s2).width+16,by=b[1]-86+Math.sin(t*2+i)*2;rr(c,x-w/2,by,w,22,11,"rgba(255,255,255,.92)");c.fillStyle="#6b4a32";c.textAlign="center";c.fillText(s2,x,by+15);c.restore()}
 if(a.ph=="load"){var n=a.ic.length;for(var j=0;j<n;j++){var u3=(el-j*.2)/.8;if(u3<=0||u3>=1)continue;var sx0=782,sy0=b[1]-14,ex=b[0]-8,ey=b[1]-44;c.font="18px serif";c.textAlign="center";c.fillText(a.ic[j],sx0+(ex-sx0)*u3,sy0+(ey-sy0)*u3-Math.sin(u3*Math.PI)*36)}
 if(el>1.2&&!a.pp){a.pp=1;pop("+"+a.pay+"🪙",(b[0]-cam.x)*Z,(b[1]-95-cam.y)*Z)}}}}
@@ -3107,6 +3107,10 @@ SI.hoopcourt=O(DAY,["#e58f55","#cc7440"],[["🏙️",50,66,40,"none"],["🏙️"
 function siHtml(id){return'<canvas id="sci" width="680" height="280" style="width:100%;height:auto;aspect-ratio:680/280;border-radius:16px;display:block;margin:6px 0 4px;box-shadow:0 2px 10px rgba(90,50,20,.18)"></canvas>'}
 function siStart(id){var cv=$("sci");if(!cv)return;var c=cv.getContext("2d"),t0=performance.now();(function lp(){if(!$("sci")||$("sci")!==cv||ovMode!="shop")return;try{siDraw(c,id,(performance.now()-t0)/1000)}catch(e){try{logErr("interior",e)}catch(x){}return}requestAnimationFrame(lp)})()}
 /* ---- Dock ships: each of the six NPC captains sails a different, hand-drawn boat. Local coords: bow at +x, waterline y=0, drawn about 125 wide. ---- */
+var SHPAL=["#ff8fa3","#6fb7e9","#b79af0","#ffb347","#58c9a6","#e58f6a","#e86a6a","#7aa5e8","#f2c14e","#6bbf8a","#c98fd6","#5fb8b8"];
+function shCol(v){return v&&v.hc!=null?SHPAL[v.hc%SHPAL.length]:null}
+var SHRN=function(){return Math.random()};function shRng(sd){var a=sd||1;return function(){a=(a+0x6D2B79F5)|0;var q=Math.imul(a^a>>>15,1|a);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296}}
+var CPAL=["#e8776a","#5fa8d3","#f2c14e","#6bbf8a","#b79af0","#f0a35e","#7fc4c4","#d6728f"];
 var SHCAP=["🧑‍✈️","👩‍✈️","🧜‍♀️","👴","🧙","🧑‍🌾"];
 function shHull(c,col,w0,w1,deep,wood,trim){poly(c,[[-w0,0],[w1,0],[w1-14,deep],[-w0+16,deep]],wood);poly(c,[[-w0,0],[w1,0],[w1-3,7],[-w0+3,7]],col);c.fillStyle="rgba(255,255,255,.25)";c.fillRect(-w0+8,deep-6,w0+w1-30,2);if(trim){c.fillStyle=trim;c.fillRect(-w0,-1,w0+w1,2.5)}}
 function shFlag(c,x,y,col,t,w){var f=Math.sin(t*5)*2.2;c.fillStyle="#6b4a32";c.fillRect(x-1,y,2.4,w?26:22);poly(c,[[x+1,y+1],[x+1,y+11],[x+(w||16),y+5+f]],col)}
@@ -3119,22 +3123,22 @@ function shBridge(c,x,col,tall){rr(c,x,-24-(tall||0),26,24+(tall||0),3,"#f4efe6"
 function shFunnel(c,x,col,t,smoke){rr(c,x,-44,13,22,2,col);rr(c,x-1,-47,15,5,2,"#2f2f35");if(smoke)for(var p=0;p<3;p++){var u=((t*.45+p*.33)%1);c.globalAlpha=(1-u)*.55;blob(c,x+6-u*26,-52-u*22,4+u*6,3+u*5,"#eeeae6")}c.globalAlpha=1}
 var SHIP=[
 /* 0 small freighter: stern bridge, funnel, three containers */
-function(c,col,t){shHull(c,col,62,70,24,"#4a5560","#fff");shBridge(c,-52,col);shFunnel(c,-45,col,t,1);shCont(c,-18,-1,26,16,"#e8776a");shCont(c,10,-1,26,16,"#f2c14e");shCont(c,38,-1,26,16,"#5fa8d3");shCont(c,-4,-17,26,16,"#6bbf8a");},
+function(c,col,t,R){shHull(c,col,62,70,24,["#4a5560","#5a4a4a","#3f5566"][Math.floor(R()*3)],"#fff");shBridge(c,-52,col);shFunnel(c,-45,col,t,1);for(var i=0;i<3;i++)shCont(c,-18+i*28,-1,26,16,CPAL[Math.floor(R()*8)]);if(R()<.75)shCont(c,-4,-17,26,16,CPAL[Math.floor(R()*8)]);if(R()<.4)shCont(c,24,-17,26,16,CPAL[Math.floor(R()*8)]);},
 /* 1 wooden sailing cargo boat: one square sail, sacks and crates */
-function(c,col,t){shHull(c,col,60,66,26,"#7a4f33","#e9d3a8");c.fillStyle="#6b4a32";c.fillRect(6,-64,3,64);rr(c,-14,-62,44,42,3,"#f7ecd2");c.strokeStyle="#d8c49a";c.lineWidth=1;c.beginPath();c.moveTo(-14,-48);c.lineTo(30,-48);c.moveTo(-14,-34);c.lineTo(30,-34);c.stroke();c.fillStyle=col;c.fillRect(-14,-62,44,4);shFlag(c,7,-78,col,t);shCrates(c,-48,0,2);for(var i=0;i<3;i++){blob(c,28+i*11,-5,6,6,"#d9c08a");c.fillStyle="#8d6a3a";c.fillRect(25+i*11,-11,6,1.5)}shCrates(c,40,-11,1);shCap(c,-30,-3,1)},
+function(c,col,t,R){shHull(c,col,60,66,26,"#7a4f33","#e9d3a8");c.fillStyle="#6b4a32";c.fillRect(6,-64,3,64);rr(c,-14,-62,44,42,3,["#f7ecd2","#fff","#f3dfc0","#e9f1f7"][Math.floor(R()*4)]);c.strokeStyle="#d8c49a";c.lineWidth=1;c.beginPath();c.moveTo(-14,-48);c.lineTo(30,-48);c.moveTo(-14,-34);c.lineTo(30,-34);c.stroke();c.fillStyle=col;c.fillRect(-14,-62,44,4);shFlag(c,7,-78,col,t);shCrates(c,-48,0,1+Math.floor(R()*2));for(var i=0;i<2+Math.floor(R()*2);i++){blob(c,28+i*11,-5,6,6,"#d9c08a");c.fillStyle="#8d6a3a";c.fillRect(25+i*11,-11,6,1.5)}shCrates(c,40,-11,1);shCap(c,-30,-3,1)},
 /* 2 flat barge with tarp and little cabin */
-function(c,col,t){poly(c,[[-64,0],[70,0],[66,22],[-60,22]],"#5c4a3c");poly(c,[[-64,0],[70,0],[69,6],[-63,6]],col);rr(c,-52,-22,22,22,3,"#f4efe6");rr(c,-54,-26,26,5,2,col);rr(c,-48,-15,6,5,1,"#8fc8e6");rr(c,-38,-15,6,5,1,"#8fc8e6");poly(c,[[-22,-1],[-16,-22],[48,-22],[62,-1]],"#c9956a");c.strokeStyle="rgba(80,50,30,.5)";c.lineWidth=1.2;for(var i=0;i<4;i++){c.beginPath();c.moveTo(-12+i*17,-21);c.lineTo(-18+i*20,-1);c.stroke()}c.beginPath();c.moveTo(-20,-12);c.lineTo(58,-12);c.stroke();shBarrel(c,-24,0);shCap(c,-41,-28,2)},
+function(c,col,t,R){poly(c,[[-64,0],[70,0],[66,22],[-60,22]],"#5c4a3c");poly(c,[[-64,0],[70,0],[69,6],[-63,6]],col);rr(c,-52,-22,22,22,3,"#f4efe6");rr(c,-54,-26,26,5,2,col);rr(c,-48,-15,6,5,1,"#8fc8e6");rr(c,-38,-15,6,5,1,"#8fc8e6");poly(c,[[-22,-1],[-16,-22],[48,-22],[62,-1]],"#c9956a");c.strokeStyle="rgba(80,50,30,.5)";c.lineWidth=1.2;for(var i=0;i<4;i++){c.beginPath();c.moveTo(-12+i*17,-21);c.lineTo(-18+i*20,-1);c.stroke()}c.beginPath();c.moveTo(-20,-12);c.lineTo(58,-12);c.stroke();shBarrel(c,-24,0);shCap(c,-41,-28,2)},
 /* 3 steam freighter with a crane lifting a crate */
-function(c,col,t){shHull(c,col,62,70,26,"#5b4638","#fff3d0");shBridge(c,-54,col);shFunnel(c,-47,"#d9534f",t,1);rr(c,6,-12,34,12,2,"#6a5a4a");rr(c,8,-8,30,4,1,"#3a2f28");c.strokeStyle="#3d4650";c.lineWidth=3;c.beginPath();c.moveTo(52,0);c.lineTo(52,-46);c.lineTo(26,-62);c.stroke();c.lineWidth=1.2;var sw=Math.sin(t*1.5)*3;c.beginPath();c.moveTo(26,-62);c.lineTo(26+sw,-36);c.stroke();rr(c,17+sw,-36,19,14,1.5,"#c98f55");c.strokeStyle="#8d5f35";c.beginPath();c.moveTo(18+sw,-35);c.lineTo(35+sw,-23);c.stroke();shCrates(c,40,0,2);},
+function(c,col,t,R){shHull(c,col,62,70,26,"#5b4638","#fff3d0");shBridge(c,-54,col);shFunnel(c,-47,"#d9534f",t,1);rr(c,6,-12,34,12,2,"#6a5a4a");rr(c,8,-8,30,4,1,"#3a2f28");c.strokeStyle="#3d4650";c.lineWidth=3;c.beginPath();c.moveTo(52,0);c.lineTo(52,-46);c.lineTo(26,-62);c.stroke();c.lineWidth=1.2;var sw=Math.sin(t*1.5)*3;c.beginPath();c.moveTo(26,-62);c.lineTo(26+sw,-36);c.stroke();rr(c,17+sw,-36,19,14,1.5,"#c98f55");c.strokeStyle="#8d5f35";c.beginPath();c.moveTo(18+sw,-35);c.lineTo(35+sw,-23);c.stroke();shCrates(c,40,0,2);},
 /* 4 container ship: long deck, two tiers, tall bridge */
-function(c,col,t){shHull(c,col,66,72,22,"#44505c","#fff");shBridge(c,-58,col,10);rr(c,-53,-50,13,22,2,"#d9534f");rr(c,-54,-53,15,5,2,"#2f2f35");var cols=["#e8776a","#5fa8d3","#f2c14e","#6bbf8a","#b79af0"];for(var i=0;i<5;i++)shCont(c,-26+i*20,-1,19,15,cols[i%5]);for(i=0;i<4;i++)shCont(c,-16+i*20,-16,19,15,cols[(i+2)%5]);},
+function(c,col,t,R){shHull(c,col,66,72,22,"#44505c","#fff");shBridge(c,-58,col,10);rr(c,-53,-50,13,22,2,"#d9534f");rr(c,-54,-53,15,5,2,"#2f2f35");var nn=3+Math.floor(R()*3);for(var i=0;i<nn;i++)shCont(c,-26+i*20,-1,19,15,CPAL[Math.floor(R()*8)]);var n2=Math.max(1,nn-1-Math.floor(R()*2));for(i=0;i<n2;i++)shCont(c,-16+i*20,-16,19,15,CPAL[Math.floor(R()*8)]);},
 /* 5 timber boat: logs stacked on deck */
-function(c,col,t){shHull(c,col,60,68,24,"#5f4a3a","#fff");shBridge(c,-52,col);for(var r=0;r<3;r++)for(var k=0;k<(r==0?6:r==1?5:4);k++){var lx=-16+k*13+r*6.5,ly=-3-r*10;rr(c,lx,ly-9,12,9,4.5,"#b98a5a");blob(c,lx+10.5,ly-4.5,3,4,"#d9b27d")}c.strokeStyle="#6b4a32";c.lineWidth=1.6;c.beginPath();c.moveTo(-18,-6);c.lineTo(-18,-26);c.moveTo(62,-6);c.lineTo(62,-26);c.stroke();shFlag(c,-46,-52,col,t,14);}
+function(c,col,t,R){shHull(c,col,60,68,24,"#5f4a3a","#fff");shBridge(c,-52,col);var lg=4+Math.floor(R()*3);for(var r=0;r<3;r++)for(var k=0;k<(r==0?lg:r==1?lg-1:lg-2);k++){var lx=-16+k*13+r*6.5,ly=-3-r*10;rr(c,lx,ly-9,12,9,4.5,"#b98a5a");blob(c,lx+10.5,ly-4.5,3,4,"#d9b27d")}c.strokeStyle="#6b4a32";c.lineWidth=1.6;c.beginPath();c.moveTo(-18,-6);c.lineTo(-18,-26);c.moveTo(62,-6);c.lineTo(62,-26);c.stroke();shFlag(c,-46,-52,col,t,14);}
 ];
-shipDraw=function(c,x,y,col,t,sx,moving,sh){sh=sh|0;SHFL=sx<0;c.save();c.translate(x,y+Math.sin(t*1.6+x*.01)*2.2);c.rotate(Math.sin(t*1.2+x*.01)*.025);c.scale(sx*1.3,1.3);
+shipDraw=function(c,x,y,col,t,sx,moving,sh,ty,sd){sh=sh|0;col=col||OSH[sh%OSH.length].c;ty=(ty==null?sh:ty)%SHIP.length;var R=shRng(sd||sh+7);SHFL=sx<0;c.save();c.translate(x,y+Math.sin(t*1.6+x*.01)*2.2);c.rotate(Math.sin(t*1.2+x*.01)*.025);c.scale(sx*1.3,1.3);
 if(moving){c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=2;for(var q=0;q<3;q++){c.beginPath();c.moveTo(-50-q*12,16+q*3);c.quadraticCurveTo(-74-q*14,14+q*3,-100-q*14,18+q*3);c.stroke()}}
 c.globalAlpha=.18;c.fillStyle="#1d4a6a";c.beginPath();c.ellipse(4,26,64,5,0,0,7);c.fill();c.globalAlpha=1;
-try{SHIP[sh%SHIP.length](c,col,t)}catch(e){}
+try{SHIP[ty](c,col,t,R)}catch(e){}
 /* nameplate on the hull */
 c.font="bold 8px sans-serif";c.textAlign="center";var nm=OSH[sh%OSH.length].n,nw=c.measureText(nm).width+8;rr(c,4-nw/2,9,nw,10,5,"rgba(255,255,255,.88)");c.fillStyle="#6b4a32";if(SHFL){c.save();c.translate(4,17);c.scale(-1,1);c.fillText(nm,0,0);c.restore()}else c.fillText(nm,4,17);
 /* foam at the waterline */
@@ -3290,7 +3294,7 @@ var s2=await oref.get(),d2=JSON.parse(JSON.stringify(s2.data()));delete d2.mig;a
 await oref.update({mig:nc});await migSwitch(old,nc)}
 catch(e){try{logErr("mig",e)}catch(x){}}finally{MIGB=0}}
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=140;
+var APPV=141;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function chk(){if(shown||!/^https?:/.test(location.protocol))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){try{clearTimeout(dqt);if(ref)save(["coins","xp","dq","ac","wk","q"])}catch(e){}setTimeout(function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()},700)};document.body.appendChild(b)}).catch(function(){})}setTimeout(chk,2000);setInterval(chk,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",chk)})();
