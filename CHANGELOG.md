@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v137
+- Right-hand dock tidied: the warehouse button moved into the bag, the orders button moved into Daily, and the whole dock can be folded away with a toggle (remembered per device).
+- Daily and bag badges now also show ready orders and a full warehouse.
+
 ## v136
 - Boutique now sells everything: 12 designer outfits, base clothes, hairstyles, accessories and costumes, bought with coins and worn for real, with a live try-on preview.
 - Character creator trimmed to a few free basics (name, gender, skin, hair colour, 4 hairstyles, 3 eyes, outfit colour).
