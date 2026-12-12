@@ -14,6 +14,7 @@
 - The mist band now ends above the town, so it never covers the home or shop buildings and labels.
 - Seat umbrellas: whenever someone sits on a bench or swing an umbrella opens (any weather or time); empty seats only show the blue-and-white one in rain and storms.
 - Removed the horizon mist entirely; the hills now meet the ground directly.
+- A wavy sandy shore (sand strip, pale rim, soft grass edge) now separates the hills from the town ground.
 
 ## v113
 - Sitting together on a bench or swing slowly raises closeness (+1 every ~100 s each, no daily cap).
