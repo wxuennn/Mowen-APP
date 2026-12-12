@@ -1478,7 +1478,7 @@ function gmPre(){var D=G.def,tk=MYAC.tut||{},h='<b style="font-size:19px">'+(D.e
 function gmGo(){if(!G)return;var tk=MYAC.tut=MYAC.tut||{};if(G.xpre==1){tk[G.id]=(tk[G.id]||0)+1;save(["ac"])}G.xpre=0;G.last=performance.now();$("gres").style.display="none"}
 function gmPause(){if(!G||G.duo||G.ended||G.xpre||!G.def.how)return;G.xpre=2;gmPre()}
 function gmClose(quit){$("gh").style.display="none";if(G&&G.duo&&quit&&!G.ended)sendEv("gm",{k:"quit"});if(nr&&G&&G.duo)nr.presence({gm:{id:""}}).catch(function(){});G=null;$("gm").style.display="none";if(nr)nr.presence({ga:"",gn:"",st:myStatus()}).catch(function(){})}
-function gmLoop(now){if(!G)return;if(now-(gmLoop.t0||0)<14.5){requestAnimationFrame(gmLoop);return}gmLoop.t0=now;var dt=Math.min(.05,(now-G.last)/1000),og=g;G.last=now;if(!G.xpre)G.t+=dt;g=gx;try{gx.setTransform(dpr,0,0,dpr,0,0);if(G.def.step&&!G.xpre)G.def.step(G,dt);if(G){if(G.xpk)dsky(gx,G.w,G.h,[40,22,70],[90,50,110]);else G.def.draw(gx,G.w,G.h,G.t,G);gx.textAlign="center";gx.save();gx.shadowColor="rgba(0,0,0,.5)";gx.shadowBlur=4;gx.font="bold 14px sans-serif";var tw=gx.measureText(G.def.n).width+24;rr(gx,G.w/2-tw/2,13,tw,26,13,"rgba(60,35,40,.45)");gx.fillStyle="#fff";gx.fillText(G.def.n,G.w/2,31);if(G.t<0&&!G.xpre){cdDraw(gx,G)}gx.restore();G.pops=G.pops.filter(function(p){return G.t-p.t<1});G.pops.forEach(function(p){gx.globalAlpha=1-(G.t-p.t);gx.font="bold 22px sans-serif";gx.fillStyle="#fff";gx.fillText(p.s,p.x,p.y-(G.t-p.t)*40);gx.globalAlpha=1});G.par=G.par.filter(function(p){return p.l>0});G.par.forEach(function(p){p.l-=dt;p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;gx.globalAlpha=Math.max(0,p.l/.8);gx.fillStyle=p.c;gx.beginPath();gx.arc(p.x,p.y,p.s,0,7);gx.fill();gx.globalAlpha=1});
+function gmLoop(now){if(!G)return;if(now-(gmLoop.t0||0)<14.5){requestAnimationFrame(gmLoop);return}gmLoop.t0=now;var dt=Math.min(.05,(now-G.last)/1000),og=g;G.last=now;if(!G.xpre)G.t+=dt;g=gx;try{gx.setTransform(dpr,0,0,dpr,0,0);if(G.def.step&&!G.xpre)G.def.step(G,dt);if(G){if(G.xpk)dsky(gx,G.w,G.h,[40,22,70],[90,50,110]);else G.def.draw(gx,G.w,G.h,G.t,G);gx.textAlign="center";gx.save();if(G.def.__sk&&typeof skinRibbon=="function"){skinRibbon(gx,G.w,G)}else{gx.shadowColor="rgba(0,0,0,.5)";gx.shadowBlur=4;gx.font="bold 14px sans-serif";var tw=gx.measureText(G.def.n).width+24;rr(gx,G.w/2-tw/2,13,tw,26,13,"rgba(60,35,40,.45)");gx.fillStyle="#fff";gx.fillText(G.def.n,G.w/2,31);}if(G.t<0&&!G.xpre){cdDraw(gx,G)}gx.restore();G.pops=G.pops.filter(function(p){return G.t-p.t<1});G.pops.forEach(function(p){gx.globalAlpha=1-(G.t-p.t);gx.font="bold 22px sans-serif";gx.fillStyle="#fff";gx.fillText(p.s,p.x,p.y-(G.t-p.t)*40);gx.globalAlpha=1});G.par=G.par.filter(function(p){return p.l>0});G.par.forEach(function(p){p.l-=dt;p.vy+=500*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;gx.globalAlpha=Math.max(0,p.l/.8);gx.fillStyle=p.c;gx.beginPath();gx.arc(p.x,p.y,p.s,0,7);gx.fill();gx.globalAlpha=1});
 if(G.def.snapAt&&!G.sn&&G.t>=G.def.snapAt)G.sn=snapCanvas();if(now-(G.gs||0)>500){G.gs=now;var pp=null;if(nr){var pl=nr.peers();for(var qi=0;qi<pl.length;qi++)if(!pl[qi].isMe&&pl[qi].presence&&pl[qi].presence.x!=null){pp=pl[qi].presence;break}}var el=$("gst");if(pp){el.textContent="💗 TA："+(pp.ga?"也在玩 "+pp.ga+(pp.gn?" "+pp.gn:""):(pp.st||"在线"));el.style.display="block"}else el.style.display="none";if(G.duo&&G.t>1&&!G.ended){var pg0=pgm(),stale=pg0&&pg0.ts&&Date.now()-pg0.ts>9000;if(pp&&!stale)G.lp=now;else{if(!G.lp)G.lp=now;var off=now-G.lp;if(off>9000){el.textContent=stale?"⚠️ TA 的画面暂停了（可能切到了别的 App）…":"⚠️ TA 好像掉线了…";el.style.display="block";if(G.id=="wolf"&&G.hh&&G.S.hm[1]&&off>15000){var wn=WFN.filter(function(n){return G.S.nm.indexOf(n)<0})[0]||"机器人";G.S.hm[1]=0;G.S.nm[1]=wn;GAMES.wolf.log(G,"🤖 TA 掉线了，"+wn+"（机器人）接管了座位");toast("TA 掉线了，机器人接管了座位")}else if(off>60000){toast("TA 已经离开了，游戏结束");gmClose(false)}}}}}
 if(G.duo&&now-G.ps>250){G.ps=now;pubGm()}}}catch(e){}g=og;if(G)requestAnimationFrame(gmLoop)}
 $("gc").onpointermove=function(e){if(G&&!G.ended&&!G.xpre&&G.t>=0&&G.def.move)G.def.move(G,e.clientX,e.clientY)};
@@ -3257,8 +3257,84 @@ var s2=await oref.get(),d2=JSON.parse(JSON.stringify(s2.data()));delete d2.mig;a
 await oref.update({mig:nc});await migSwitch(old,nc)}
 catch(e){try{logErr("mig",e)}catch(x){}}finally{MIGB=0}}
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=137;
+var APPV=138;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function chk(){if(shown||!/^https?:/.test(location.protocol))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){try{clearTimeout(dqt);if(ref)save(["coins","xp","dq","ac","wk","q"])}catch(e){}setTimeout(function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()},700)};document.body.appendChild(b)}).catch(function(){})}setTimeout(chk,2000);setInterval(chk,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",chk)})();
+/* ---- Mini-game skin: a shared watercolor frame, light, ribbon title and a small storyline for every game.
+   Wraps each GAMES[id].draw / .fin once, so all 100+ games get the same polished look without touching their own art. ---- */
+var STORY={
+whack:{c:"👩‍🌾",i:"农场的萝卜又被地鼠偷吃啦！用小锤子守住菜地，别敲到炸弹哦。",m:["第一只地鼠被赶跑了！","它们开始慌了，继续！","菜地保住啦，地鼠们逃回了山洞。"],e:"傍晚，菜地安然无恙，你们收获了满满一筐萝卜。"},
+catch:{c:"👨‍🍳",i:"面包房的烤箱突然“砰”地炸开，热腾腾的面包飞了出来，快用篮子接住！",m:["香味飘到街上了！","排队的客人越来越多！","今天的面包全卖光啦。"],e:"面包房的招牌被客人们夸上了小镇头条。"},
+marsh:{c:"🧑‍🍳",i:"篝火晚会要开始了，把棉花糖烤到金黄，不要烤焦。",m:["第一串金黄的做好了。","大家围过来了！","篝火边满是甜甜的香气。"],e:"星空下，你们分着吃了最后一颗棉花糖。"},
+piano:{c:"🎹",i:"小镇音乐会，轮到你们上台了，跟着音符落下的节奏弹奏。",m:["台下安静下来了。","观众跟着打起拍子！","全场起立鼓掌！"],e:"谢幕时，台下有人把花束扔上了舞台。"},
+kite:{c:"🧒",i:"今天风很好，把风筝放上天，躲开乌云和小鸟，飞得越高越好。",m:["风筝离地啦！","已经飞过树梢了！","能看见整个小镇了。"],e:"风筝在晚霞里变成了一个小点。"},
+golf:{c:"⛳",i:"小镇新开了一座迷你球场，一杆进洞的人能得到冠军小旗。",m:["漂亮的开球！","越来越有手感了。","冠军小旗到手！"],e:"旗子插在了你们的小屋门口。"},
+memory:{c:"💐",i:"花店老板要你们照着顺序包一束花，记住花朵出现的顺序。",m:["第一束包好了。","老板直夸你们记性好。","这束花会被送去婚礼。"],e:"收到花束的新娘笑得很开心。"},
+latte:{c:"☕",i:"咖啡店今天客人好多，拉出漂亮的花纹，别洒出来。",m:["第一杯上桌了。","有人拍照发朋友圈了！","店门口排起了长队。"],e:"打烊后，老板多给了你们一块小饼干。"},
+bad:{c:"🏸",i:"公园里的羽毛球小赛开始了，别让球落地。",m:["开局很顺！","对手有点吃力了。","你们是今天的黄金搭档！"],e:"赛后一起喝了冰汽水。"},
+badS:{c:"🏸",i:"一个人也能练，把球一直打回去，别让它落地。",m:["找到节奏了。","越打越稳。","这手感可以参赛了！"],e:"汗水湿了衣服，心情却很好。"},
+hoop:{c:"🏀",i:"社区球场的投篮赛，你只有一分钟，抓住时机出手。",m:["热身结束！","手感火热！","全场都在为你欢呼。"],e:"计分牌上的名字被擦掉，重新写成了你的。"},
+bowl:{c:"🎳",i:"保龄球馆的霓虹灯亮起来了，把十个瓶子一次打倒。",m:["漂亮的第一球。","瓶子倒得噼里啪啦。","全中！灯光为你闪烁。"],e:"店员送来了一张“全场最佳”贴纸。"},
+puzzle:{c:"🧩",i:"阁楼里找到一盒旧拼图，拼完会看见一个小秘密。",m:["边框拼好了。","图案渐渐清晰了。","原来是小镇的老照片！"],e:"你们把照片贴在了家里的墙上。"},
+ktv:{c:"🎤",i:"KTV 包间的灯球转起来了，跟着节奏唱出这首歌。",m:["开嗓成功。","高音上去啦！","全场都在跟着合唱！"],e:"唱完后，你们是今晚的麦霸。"},
+fishfeed:{c:"🐠",i:"水族馆的小鱼饿坏了，把鱼食撒给每一条小鱼。",m:["小鱼围了过来。","大家都在抢食！","水族馆里一片热闹。"],e:"最小的那条鱼偷偷对你吐了个泡泡。"},
+cakedeco:{c:"🍰",i:"今天是重要的纪念日，给蛋糕裱上最漂亮的花。",m:["第一朵奶油花开了。","蛋糕越来越好看。","插上蜡烛，许个愿吧。"],e:"蜡烛吹灭的一瞬，大家一起鼓掌。"},
+giftwrap:{c:"🎁",i:"节日前夜，包出一份漂亮的礼物，丝带要系得整整齐齐。",m:["包装纸裁好了。","蝴蝶结很漂亮。","这份礼物让人舍不得拆。"],e:"礼物被悄悄放到了门口。"},
+coinwish:{c:"🪙",i:"许愿池边，把硬币投进池心，愿望就会被听见。",m:["第一枚落水了。","水面泛起了光。","愿望被听见啦。"],e:"池底的硬币闪了一下。"},
+inflate:{c:"🎈",i:"生日派对要开始了，把气球吹到刚刚好，别吹爆。",m:["第一个气球飘起来了。","房间越来越热闹。","整个屋顶都是气球！"],e:"小寿星推开门，被惊喜吓了一跳。"},
+shelve:{c:"📚",i:"书店的书架乱成一团，按颜色和书脊归好位。",m:["一排整齐了。","书店恢复了模样。","老板泡了杯茶谢你们。"],e:"最后一本书轻轻插进了缝隙。"},
+nails:{c:"💅",i:"约会前的小仪式，给对方涂一个独一无二的指甲。",m:["底色上好了。","亮片闪起来了。","满手都是小宇宙。"],e:"晒完手后，两个人都笑了。"},
+gemcut:{c:"💎",i:"矿洞里挖出了一块原石，沿着纹路小心切开。",m:["第一刀很稳。","棱面开始闪光。","一颗完美的宝石诞生了。"],e:"宝石被放进了你们的收藏盒。"},
+dolphin:{c:"🐬",i:"海豚剧场的演出开始，让它跃过一个个圆环。",m:["第一个圈跳过了！","观众开始欢呼。","海豚向观众鞠躬。"],e:"演出结束，海豚给你溅了一身水。"},
+bbq:{c:"🍢",i:"夜市的烤串摊，翻面要及时，火候要刚好。",m:["香味出来了。","摊前排起了队。","收摊时锅里一串不剩。"],e:"最后一串被你们分着吃了。"},
+petspa:{c:"🐾",i:"宠物今天要做 SPA，轻轻地给它洗澡和按摩。",m:["泡泡浴开始。","它舒服得眯起了眼睛。","小家伙全身香喷喷。"],e:"洗完澡它蹭了蹭你们的手。"},
+maze:{c:"🌿",i:"古老的迷宫里藏着星星，找到它们再走出去。",m:["拿到第一颗星！","星光指引着方向。","星星全部集齐，出口亮了。"],e:"迷宫的大门在你们身后合上了。"},
+boatrun:{c:"⛵",i:"海浪越来越大，驾着小船躲开礁石冲向灯塔。",m:["出港了。","浪越来越高！","灯塔就在前面！"],e:"靠岸时，天边出现了彩虹。"},
+lostpet:{c:"🔎",i:"邻居的小宠物不见了，顺着脚印和铃铛声找到它。",m:["发现了第一个线索。","铃铛声近了。","它在花丛里睡着了！"],e:"小宠物被送回了家，邻居送来一篮苹果。"},
+gsoko:{c:"📦",i:"仓库里的礼物要送到指定位置，推箱子要动脑筋。",m:["第一个箱子到位。","越来越顺手了。","全部送达！"],e:"仓库重新整齐了。"},
+scratch:{c:"🎟️",i:"刮刮乐刮开银色涂层，看看今天的运气。",m:["露出一点图案了。","有点眼熟…","运气不错！"],e:"不管中没中，刮的过程就很开心。"},
+pairs:{c:"🃏",i:"花卉牌被盖住了，翻开找到成对的花。",m:["配对成功！","记性不错。","整个花园都配好了。"],e:"花园里的牌慢慢翻过来，开满了花。"},
+bubble:{c:"🫧",i:"天空飘满泡泡，连成同色的一串，让它们一起破掉。",m:["连起来了！","泡泡越来越多。","彩虹般的泡泡雨！"],e:"泡泡一个个飘向了远方。"},
+hop:{c:"🐻",i:"在云朵上一路向上跳，别掉下去。",m:["离地面越来越远。","风从耳边吹过。","已经能摸到星星了！"],e:"云朵托着你轻轻落地。"},
+run:{c:"🐶",i:"小狗要穿过小镇的街道，一路躲开障碍。",m:["起跑漂亮！","加速了！","它冲过了终点线！"],e:"终点处，主人张开了怀抱。"},
+fishg:{c:"🎣",i:"清晨的湖边很安静，等鱼咬钩的那一刻再拉杆。",m:["第一条上钩了。","今天鱼很活跃。","满满一桶鱼！"],e:"夕阳下，你们数了数鱼桶里的收获。"},
+arch:{c:"🏹",i:"靶场的风有点大，瞄准红心，稳住呼吸。",m:["第一箭上靶了！","箭箭靠近红心。","正中红心！"],e:"靶子上的箭排成了一朵花。"},
+claw:{c:"🧸",i:"夹娃娃机里有只你们一直想要的小熊，抓住它。",m:["差一点点！","夹子抬起来了。","小熊掉进出口了！"],e:"小熊被抱着回家，成了床头的新成员。"},
+ice:{c:"🍦",i:"冰淇淋塔越叠越高，对准甜筒，别让它倒。",m:["第一层稳住。","塔越来越高。","摩天大冰淇淋！"],e:"路过的小朋友都停下来看。"},
+ringtoss:{c:"⭕",i:"夜市的套圈摊，瞄准心仪的奖品。",m:["差一点就套中！","摊主笑了。","大奖被你们套走了！"],e:"摊主送了你们一个小挂件。"},
+lantern:{c:"🏮",i:"夜市挂满了灯笼，摘下最亮的几盏。",m:["第一盏摘下了。","灯光洒了一地。","手里捧满了暖光。"],e:"灯笼被挂在了你们的窗边。"},
+petplay:{c:"🐾",i:"宠物今天特别想玩，陪它玩一会儿吧。",m:["它兴奋地摇起尾巴。","玩得满头大汗。","它躺在你们脚边睡着了。"],e:"它蹭了蹭你们，今天很开心。"}
+};
+STORY.badS=STORY.badS;
+var SKIN_NO={draw:1,wolf:1,mj1:1,mj4:1,mjd1:1,mjd4:1,ludo:1,ludod:1,piano:1};
+function skinSt(def){return def.st||null}
+function skinFrame(c,w,h,t){
+ /* soft vignette */
+ var gr=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.8);gr.addColorStop(0,"rgba(255,244,225,0)");gr.addColorStop(1,"rgba(108,52,72,.24)");c.fillStyle=gr;c.fillRect(0,0,w,h);
+ /* warm top light */
+ var tl=c.createLinearGradient(0,0,0,h*.35);tl.addColorStop(0,"rgba(255,236,190,.28)");tl.addColorStop(1,"rgba(255,236,190,0)");c.fillStyle=tl;c.fillRect(0,0,w,h*.35);
+ /* drifting motes */
+ for(var i=0;i<14;i++){var sp=.012+(i%5)*.004,px=((i*137.5+t*sp*60*9)%1000)/1000*(w+40)-20,py=((i*71+t*(4+i%4)*3)%(h+40))-20,a=.18+.16*Math.sin(t*1.3+i);c.globalAlpha=Math.max(0,a);c.fillStyle=i%3?"#fff6d8":"#ffd0e0";c.beginPath();c.arc(px,(py+h)%h,1.4+(i%3)*.9,0,7);c.fill()}c.globalAlpha=1;
+ /* double frame */
+ var m=5;c.lineWidth=4;var fg=c.createLinearGradient(0,0,w,h);fg.addColorStop(0,"#f7c9a6");fg.addColorStop(.5,"#ffe7c4");fg.addColorStop(1,"#e8a98f");c.strokeStyle=fg;c.beginPath();c.moveTo(m+22,m);c.arcTo(w-m,m,w-m,h-m,22);c.arcTo(w-m,h-m,m,h-m,22);c.arcTo(m,h-m,m,m,22);c.arcTo(m,m,w-m,m,22);c.closePath();c.stroke();
+ c.lineWidth=1.2;c.strokeStyle="rgba(255,255,255,.7)";var n=m+4;c.beginPath();c.moveTo(n+18,n);c.arcTo(w-n,n,w-n,h-n,18);c.arcTo(w-n,h-n,n,h-n,18);c.arcTo(n,h-n,n,n,18);c.arcTo(n,n,w-n,n,18);c.closePath();c.stroke();
+ /* corner blossoms */
+ [[16,16],[w-16,16],[16,h-16],[w-16,h-16]].forEach(function(q,i){c.save();c.translate(q[0],q[1]);c.rotate(t*.3+i);for(var k=0;k<5;k++){c.rotate(Math.PI*2/5);c.fillStyle="#ffc4d6";c.beginPath();c.ellipse(0,-4.5,2.6,4.2,0,0,7);c.fill()}c.fillStyle="#ffe08a";c.beginPath();c.arc(0,0,2.1,0,7);c.fill();c.restore()})
+}
+function skinRibbon(c,w,G){var D=G.def,txt=(D.e&&D.n.indexOf(D.e)<0?D.e+" ":"")+D.n;c.save();c.font="bold 14px sans-serif";var tw=c.measureText(txt).width+34,x=w/2-tw/2,y=12;
+ c.fillStyle="#d98a7a";c.beginPath();c.moveTo(x-14,y+5);c.lineTo(x+6,y+5);c.lineTo(x+6,y+27);c.lineTo(x-14,y+27);c.lineTo(x-7,y+16);c.closePath();c.fill();c.beginPath();c.moveTo(x+tw+14,y+5);c.lineTo(x+tw-6,y+5);c.lineTo(x+tw-6,y+27);c.lineTo(x+tw+14,y+27);c.lineTo(x+tw+7,y+16);c.closePath();c.fill();
+ var gg=c.createLinearGradient(0,y,0,y+28);gg.addColorStop(0,"#ffb7a0");gg.addColorStop(1,"#f08f86");c.shadowColor="rgba(120,50,50,.35)";c.shadowBlur=6;c.shadowOffsetY=2;c.fillStyle=gg;rr(c,x,y,tw,28,10,gg);c.shadowColor="transparent";
+ c.setLineDash([3,3]);c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=1;c.beginPath();c.moveTo(x+8,y+4);c.lineTo(x+tw-8,y+4);c.moveTo(x+8,y+24);c.lineTo(x+tw-8,y+24);c.stroke();c.setLineDash([]);
+ c.fillStyle="#fff";c.textAlign="center";c.fillText(txt,w/2,y+19);c.restore()}
+/* story bubble at the bottom */
+function skinStory(c,w,h,G){var S=STORY[G.id];if(!S||G.duo||G.xpre)return;var msg=null,age=0;
+ if(G.t>=0&&G.t<4.2){msg=S.i;age=G.t}
+ else{var st=G.def.st;if(st){var lv=[Math.ceil(st[0]*.4),st[0],st[1]];if(G.stl===undefined)G.stl=-1;for(var i=2;i>=0;i--)if(G.score>=lv[i]&&i>G.stl){G.stl=i;G.stt=G.t;G.stm=S.m[i];break}if(G.stm&&G.t-G.stt<3.4){msg=G.stm;age=G.t-G.stt}}}
+ if(!msg)return;var a=Math.min(1,age*3)*Math.min(1,(msg==S.i?4.2:3.4)-age+.0);if(a<=0)return;c.save();c.globalAlpha=Math.min(1,a);c.font="13px sans-serif";c.textAlign="left";
+ var maxw=Math.min(w-40,330),lines=[],cur="";for(var k=0;k<msg.length;k++){cur+=msg[k];if(c.measureText(cur).width>maxw-58){lines.push(cur);cur=""}}if(cur)lines.push(cur);var bh=lines.length*18+16,by=h-bh-34-(1-Math.min(1,age*3))*14,bx=w/2-maxw/2;
+ c.shadowColor="rgba(110,60,60,.3)";c.shadowBlur=10;c.shadowOffsetY=3;rr(c,bx,by,maxw,bh,14,"rgba(255,251,244,.95)");c.shadowColor="transparent";c.strokeStyle="rgba(232,170,140,.7)";c.lineWidth=1.2;c.beginPath();c.moveTo(bx+14,by);c.arcTo(bx+maxw,by,bx+maxw,by+bh,14);c.arcTo(bx+maxw,by+bh,bx,by+bh,14);c.arcTo(bx,by+bh,bx,by,14);c.arcTo(bx,by,bx+maxw,by,14);c.closePath();c.stroke();
+ c.font="24px serif";c.textAlign="center";c.fillText(S.c,bx+24,by+bh/2+8);c.font="13px sans-serif";c.fillStyle="#6b4a3a";c.textAlign="left";lines.forEach(function(l,i){c.fillText(l,bx+46,by+22+i*18)});c.restore()}
+(function(){Object.keys(GAMES).forEach(function(id){var D=GAMES[id];if(!D||D.__sk||SKIN_NO[id])return;D.__sk=1;var od=D.draw;if(od)D.draw=function(c,w,h,t,G){od.call(D,c,w,h,t,G);c.save();skinFrame(c,w,h,t);c.restore();skinStory(c,w,h,G)};
+ var of=D.fin;var S=STORY[id];if(of&&S)D.fin=function(G){var r=of.call(D,G);try{if(r&&r.lines&&!G.duo&&G.score>0)r.lines.unshift("📖 "+S.e)}catch(e){}return r}})})();
 </script></body></html>

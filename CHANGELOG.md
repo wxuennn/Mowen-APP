@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v138
+- Mini-games get a shared watercolor skin: vignette, warm light, drifting motes, a double frame with corner blossoms and a ribbon title.
+- 40 solo games get a small storyline: an intro, milestone lines as you score and an ending line on the result card.
+
 ## v137
 - Right-hand dock tidied: the warehouse button moved into the bag, the orders button moved into Daily, and the whole dock can be folded away with a toggle (remembered per device).
 - Daily and bag badges now also show ready orders and a full warehouse.
