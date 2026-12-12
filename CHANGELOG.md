@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v134
+- Desktop: mouse wheel and trackpad pinch now zoom the map toward the pointer (the browser page no longer zooms), and + / - keys zoom too.
+
 ## v133
 - Rain is rarer (about 9% of the time, storms 4%, down from 20% and 8%).
 - Street lamps and shop lights switch on in rain, storms and (faintly) heavy cloud, even in daytime.
