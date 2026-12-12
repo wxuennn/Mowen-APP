@@ -581,7 +581,18 @@ blob(c,1250,1530,84,26,"#f3dba5");blob(c,1250,1524,66,18,"#ecd596");blob(c,1190,
 function pond(cx,cy,rx,ry){blob(c,cx,cy,rx+9,ry+7,"#ecdcae");var g2=c.createRadialGradient(cx,cy,5,cx,cy,rx);g2.addColorStop(0,"#9be3e8");g2.addColorStop(1,"#5fb4cf");c.fillStyle=g2;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,7);c.fill();for(var q=0;q<5;q++){var px=cx+(rnd()-.5)*rx*1.3,py=cy+(rnd()-.5)*ry*1.2;blob(c,px,py,9,5,"#6fbf6a");if(q%2)flower(c,px,py-2,"#ffb3c7",3)}}
 
 // Flowers, shrubs, hedges (drawn first; roads cover them)
-for(i=0;i<60;i++){var fx=X0+rnd()*(WW-X0),fy=110+rnd()*1060;flower(c,fx,fy,["#ff7a8a","#ffb3c7","#ffd36e","#fff","#c79bff"][i%5],2.4+rnd()*1.4)}
+/* Wildflowers and grass tufts only on truly empty ground (away from roads, lots, farm, pen, pasture, seats and the shore) */
+var RDP=[];RD.forEach(function(f){samplePath(f).forEach(function(q,qi){if(qi%2==0)RDP.push(q)})});
+function emptyAt(x,y){if(y<80||y>1165||x<X0+50||x>WW-50)return false;
+for(var q=0;q<RDP.length;q++)if(Math.abs(RDP[q][0]-x)<62&&Math.abs(RDP[q][1]-y)<62)return false;
+for(q=0;q<SH.length;q++){var h=SH[q];if(Math.abs(h.x-x)<108&&y>h.y-84&&y<h.y+118)return false}
+if(x>140&&x<470&&y>120&&y<450)return false;if(x>410&&x<680&&y>225&&y<440)return false;if(x>100&&x<720&&y>620&&y<1075)return false;
+if(x>2440&&x<3300&&y>840&&y<1175)return false;if(x>690&&x<810&&y>1150)return false;return true}
+window.EMPTYC=[];for(i=0;i<900&&EMPTYC.length<10;i++){var ex=X0+80+rnd()*(WW-X0-160),ey=100+rnd()*1050;if(emptyAt(ex,ey)&&emptyAt(ex-40,ey)&&emptyAt(ex+40,ey)&&EMPTYC.every(function(q){return Math.hypot(q[0]-ex,q[1]-ey)>330}))EMPTYC.push([ex|0,ey|0])}
+var FC=["#ff7a8a","#ffb3c7","#ffd36e","#fff","#c79bff"];
+function tuft(x,y,k){c.strokeStyle=k?"#7cc36f":"#8fd07e";c.lineWidth=2;c.lineCap="round";for(var t2=-1;t2<=1;t2++){c.beginPath();c.moveTo(x+t2*3,y);c.quadraticCurveTo(x+t2*4,y-5,x+t2*5+t2,y-9-(t2==0?3:0));c.stroke()}}
+EMPTYC.forEach(function(q,qi){var cx0=q[0],cy0=q[1];[[-24,8],[26,-6]].forEach(function(d,di){tuft(cx0+d[0]-6,cy0+d[1]+4,di);flower(c,cx0+d[0],cy0+d[1],FC[(qi+di)%5],3.4)});for(var m=0;m<5;m++){var fx2=cx0+(rnd()-.5)*90,fy2=cy0+(rnd()-.5)*50;flower(c,fx2,fy2,FC[(qi+m)%5],2.4+rnd()*1.2);if(m%2)tuft(fx2+7,fy2+5,m)}});
+for(i=0;i<110;i++){var fx=X0+rnd()*(WW-X0),fy=100+rnd()*1060;if(!emptyAt(fx,fy))continue;if(i%3)flower(c,fx,fy,FC[i%5],2.2+rnd()*1.3);else tuft(fx,fy,i)}
 [].forEach(function(p){blob(c,p[0],p[1]+14,38,10,"rgba(0,0,0,.07)");blob(c,p[0],p[1],34,28,"#6fbf6a");blob(c,p[0]-14,p[1]-10,22,18,"#86d078");flower(c,p[0]+10,p[1]-6,"#ff6f8f",6);flower(c,p[0]-12,p[1]+4,"#ff9db4",5)});
 for(i=X0;i<X0;i+=56){var hy=44+rnd()*14;blob(c,i,hy,38,26,"#78c47a");blob(c,i-10,hy-8,24,16,"#92d68a");if((i/56|0)%3==0)flower(c,i+8,hy-2,"#ffb3c7",4)}
 function tree(x,y,k,col){blob(c,x,y+16*k,30*k,9*k,"rgba(60,40,20,.18)");rr(c,x-5*k,y-8*k,10*k,26*k,3,"#8a5a3a");blob(c,x,y-22*k,30*k,26*k,col);blob(c,x-18*k,y-8*k,20*k,18*k,col);blob(c,x+18*k,y-8*k,20*k,18*k,col);blob(c,x-6*k,y-30*k,16*k,12*k,"rgba(255,255,255,.2)")}
@@ -810,6 +821,7 @@ else if(k=="banana"){g.strokeStyle="#8cc85a";g.lineWidth=5;g.lineCap="round";for
 else if(k=="coco"){g.strokeStyle="#a87a52";g.lineWidth=5;g.beginPath();g.moveTo(x,y+12);g.quadraticCurveTo(x+4,y-6*s,x+6+sw,y-30*s);g.stroke();for(i=0;i<5;i++){var a2=-.4+i*.7;g.strokeStyle="#5cb862";g.lineWidth=4;g.beginPath();g.moveTo(x+6+sw,y-30*s);g.quadraticCurveTo(x+6+Math.cos(a2-1.57)*20*s,y-32*s-8,x+6+Math.cos(a2-1.57)*28*s,y-26*s+Math.sin(i)*6);g.stroke()}if(pr>.8){blob(g,x+2,y-26*s,4,4,"#7a4a2a");blob(g,x+10,y-26*s,4,4,"#8a5a32")}}else{var lc=["#5fb85a","#7fd070"],em=CR[k].e,h2=10+pr*26;g.strokeStyle="#6fbf4a";g.lineWidth=3;g.lineCap="round";g.beginPath();g.moveTo(x,y+12);g.quadraticCurveTo(x+sw,y+12-h2*.6,x+sw*1.5,y+12-h2);g.stroke();for(i=0;i<4;i++){var ang=-2.6+i*.55;blob(g,x+Math.cos(ang)*14*s+sw,y+6-Math.abs(Math.sin(ang))*14*s-2,7*s,3.5*s,lc[i%2])}if(pr>.6){g.font=Math.round(11+pr*10)+"px serif";g.textAlign="center";g.fillText(em,x-9,y+2);g.fillText(em,x+9,y+4);g.fillText(em,x,y-8)}}}
 /* ---- Butterflies: flutter about, land on flower tufts to rest, and take off when someone walks up ---- */
 var BFR=[{cx:78,cy:530,r:44,spots:[[34,552],[122,550]],cols:["#ffb3c7","#fff"]},{cx:622,cy:512,r:44,spots:[[578,530],[664,526]],cols:["#c79bff"]},{cx:195,cy:1075,r:40,spots:[[170,1070],[222,1092]],cols:["#ffd36e"]},{cx:526,cy:1078,r:44,spots:[[498,1072],[556,1094]],cols:["#ffb3c7","#ffd36e"]}],BF=[],BFt=0;
+(window.EMPTYC||[]).slice(0,8).forEach(function(c,i){BFR.push({cx:c[0],cy:c[1],r:46,spots:[[c[0]-24,c[1]+8],[c[0]+26,c[1]-6]],cols:[["#ffb3c7","#fff"],["#c79bff"],["#ffd36e","#ffb3c7"],["#9fd8ff"]][i%4]})});
 (function(){BFR.forEach(function(r,ri){r.cols.forEach(function(c,i){var sp=r.spots[(i*2)%r.spots.length];BF.push({r:r,c:c,sd:ri*7+i*2.3,x:sp[0],y:sp[1],st:i==1?"fly":"perch",sp:sp,tt:2+i*2.5,tx:0,ty:0,z:0})})})})();
 function bfSpot(b,px,py){var s=b.r.spots,c=s.filter(function(q){return q!=b.sp&&Math.hypot(q[0]-px,q[1]-py)>150});c=c.length?c:s;return c[Math.floor(Math.random()*c.length)]}
 function bfStep(t){var dt=Math.min(.06,Math.max(0,t-BFt));BFt=t;var who=[[P.x,P.y]];if(typeof partner!="undefined"&&partner&&partner.x!=null&&partner.s==sc)who.push([partner.x,partner.y]);
@@ -3153,7 +3165,7 @@ var s2=await oref.get(),d2=JSON.parse(JSON.stringify(s2.data()));delete d2.mig;a
 await oref.update({mig:nc});await migSwitch(old,nc)}
 catch(e){try{logErr("mig",e)}catch(x){}}finally{MIGB=0}}
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=131;
+var APPV=132;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function chk(){if(shown||!/^https?:/.test(location.protocol))return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){try{clearTimeout(dqt);if(ref)save(["coins","xp","dq","ac","wk","q"])}catch(e){}setTimeout(function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()},700)};document.body.appendChild(b)}).catch(function(){})}setTimeout(chk,2000);setInterval(chk,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",chk)})();

@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v132
+- Empty ground now gets a few small wildflowers and grass tufts (only on really empty spots, never on roads, lots, farm or pasture), plus butterflies resting on flower patches in up to eight empty areas.
+
 ## v131
 - Pets can be checked from anywhere: tap any pet on the map to stroke it and get a small status card (stamina, fullness, mood) with a details button, and there is a new pet button in the dock. No more walking to the pet house.
 

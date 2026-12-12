@@ -36,7 +36,18 @@ blob(c,1250,1530,84,26,"#f3dba5");blob(c,1250,1524,66,18,"#ecd596");blob(c,1190,
 function pond(cx,cy,rx,ry){blob(c,cx,cy,rx+9,ry+7,"#ecdcae");var g2=c.createRadialGradient(cx,cy,5,cx,cy,rx);g2.addColorStop(0,"#9be3e8");g2.addColorStop(1,"#5fb4cf");c.fillStyle=g2;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,7);c.fill();for(var q=0;q<5;q++){var px=cx+(rnd()-.5)*rx*1.3,py=cy+(rnd()-.5)*ry*1.2;blob(c,px,py,9,5,"#6fbf6a");if(q%2)flower(c,px,py-2,"#ffb3c7",3)}}
 
 // Flowers, shrubs, hedges (drawn first; roads cover them)
-for(i=0;i<60;i++){var fx=X0+rnd()*(WW-X0),fy=110+rnd()*1060;flower(c,fx,fy,["#ff7a8a","#ffb3c7","#ffd36e","#fff","#c79bff"][i%5],2.4+rnd()*1.4)}
+/* Wildflowers and grass tufts only on truly empty ground (away from roads, lots, farm, pen, pasture, seats and the shore) */
+var RDP=[];RD.forEach(function(f){samplePath(f).forEach(function(q,qi){if(qi%2==0)RDP.push(q)})});
+function emptyAt(x,y){if(y<80||y>1165||x<X0+50||x>WW-50)return false;
+for(var q=0;q<RDP.length;q++)if(Math.abs(RDP[q][0]-x)<62&&Math.abs(RDP[q][1]-y)<62)return false;
+for(q=0;q<SH.length;q++){var h=SH[q];if(Math.abs(h.x-x)<108&&y>h.y-84&&y<h.y+118)return false}
+if(x>140&&x<470&&y>120&&y<450)return false;if(x>410&&x<680&&y>225&&y<440)return false;if(x>100&&x<720&&y>620&&y<1075)return false;
+if(x>2440&&x<3300&&y>840&&y<1175)return false;if(x>690&&x<810&&y>1150)return false;return true}
+window.EMPTYC=[];for(i=0;i<900&&EMPTYC.length<10;i++){var ex=X0+80+rnd()*(WW-X0-160),ey=100+rnd()*1050;if(emptyAt(ex,ey)&&emptyAt(ex-40,ey)&&emptyAt(ex+40,ey)&&EMPTYC.every(function(q){return Math.hypot(q[0]-ex,q[1]-ey)>330}))EMPTYC.push([ex|0,ey|0])}
+var FC=["#ff7a8a","#ffb3c7","#ffd36e","#fff","#c79bff"];
+function tuft(x,y,k){c.strokeStyle=k?"#7cc36f":"#8fd07e";c.lineWidth=2;c.lineCap="round";for(var t2=-1;t2<=1;t2++){c.beginPath();c.moveTo(x+t2*3,y);c.quadraticCurveTo(x+t2*4,y-5,x+t2*5+t2,y-9-(t2==0?3:0));c.stroke()}}
+EMPTYC.forEach(function(q,qi){var cx0=q[0],cy0=q[1];[[-24,8],[26,-6]].forEach(function(d,di){tuft(cx0+d[0]-6,cy0+d[1]+4,di);flower(c,cx0+d[0],cy0+d[1],FC[(qi+di)%5],3.4)});for(var m=0;m<5;m++){var fx2=cx0+(rnd()-.5)*90,fy2=cy0+(rnd()-.5)*50;flower(c,fx2,fy2,FC[(qi+m)%5],2.4+rnd()*1.2);if(m%2)tuft(fx2+7,fy2+5,m)}});
+for(i=0;i<110;i++){var fx=X0+rnd()*(WW-X0),fy=100+rnd()*1060;if(!emptyAt(fx,fy))continue;if(i%3)flower(c,fx,fy,FC[i%5],2.2+rnd()*1.3);else tuft(fx,fy,i)}
 [].forEach(function(p){blob(c,p[0],p[1]+14,38,10,"rgba(0,0,0,.07)");blob(c,p[0],p[1],34,28,"#6fbf6a");blob(c,p[0]-14,p[1]-10,22,18,"#86d078");flower(c,p[0]+10,p[1]-6,"#ff6f8f",6);flower(c,p[0]-12,p[1]+4,"#ff9db4",5)});
 for(i=X0;i<X0;i+=56){var hy=44+rnd()*14;blob(c,i,hy,38,26,"#78c47a");blob(c,i-10,hy-8,24,16,"#92d68a");if((i/56|0)%3==0)flower(c,i+8,hy-2,"#ffb3c7",4)}
 function tree(x,y,k,col){blob(c,x,y+16*k,30*k,9*k,"rgba(60,40,20,.18)");rr(c,x-5*k,y-8*k,10*k,26*k,3,"#8a5a3a");blob(c,x,y-22*k,30*k,26*k,col);blob(c,x-18*k,y-8*k,20*k,18*k,col);blob(c,x+18*k,y-8*k,20*k,18*k,col);blob(c,x-6*k,y-30*k,16*k,12*k,"rgba(255,255,255,.2)")}
