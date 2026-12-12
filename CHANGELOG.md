@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v117
+- All district grounds now use the same cream flagstone paving (no more pink, purple and orange panels or pastel plaza tiles).
+- Roads are straight and orthogonal, including the path from the home door to the main street and to the pet house and farm gate.
+- The home and the windmill are solid too: characters walk around them like the shops.
+
 ## v116
 - In rain and storms the sun (or moon) is hidden behind dark clouds; about one rain in eight is a sun shower where the sun stays visible.
 - The sandy shore between hills and ground is thinner.

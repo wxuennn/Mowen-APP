@@ -1,5 +1,5 @@
 /* ---- Shop buildings are solid; tap-to-walk finds a route around them (grid A*) instead of walking through or giving up ---- */
-function shopRects(){if(!shopRects.c)shopRects.c=SH.map(function(h){return{x0:h.x-56,x1:h.x+56,y0:h.y-66,y1:h.y+36}});return shopRects.c}
+function shopRects(){if(!shopRects.c)shopRects.c=SH.map(function(h){return{x0:h.x-56,x1:h.x+56,y0:h.y-66,y1:h.y+36}}).concat([{x0:172,x1:432,y0:150,y1:420},{x0:648,x1:692,y0:690,y1:780}]);return shopRects.c}
 function inRect(r,x,y,m){return x>r.x0-m&&x<r.x1+m&&y>r.y0-m&&y<r.y1+m}
 function solidAt(x,y,m){var R=shopRects();for(var i=0;i<R.length;i++)if(inRect(R[i],x,y,m))return true;return false}
 var PG={s:20,mx:-780,my:100,w:214,h:75};
