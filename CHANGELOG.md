@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v127
+- Lakeside cottage: the lake is now a small pond right in front of the house so it no longer runs into the street.
+
 ## v126
 - Redesigned our home: tiled gable roof, chimney, attic window, shutters with flower boxes, arched door with wreath and lantern, mailbox and garden bushes.
 - Bench moved right and the scarecrow now stands to its left (top-left of the farm); the windmill moved up.
