@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v153
+- Shop jobs can run in parallel: up to 3 jobs at once, one per shop; each has its own progress bar and collect button, extra jobs are saved and synced.
+- Wish tree redrawn by hand: swaying paper wishes, ribbon, falling leaves and gifts.
+- Aligned button groups in settings, bag and pet adoption into even grids; compact zoom controls.
+
 ## v152
 - Shop jobs that make goods can now be started as x1 / x3 / x5 batches: more goods and coins per job, with a shorter wait per item.
 - Fixed the night window glow on the home so it lines up with the cottage windows (the art is drawn with a (-60,15) offset).
