@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v162
+- Street lamps glow a little brighter at night.
+
 ## v161
 - Album loads the newest 60 photos first, with a "load earlier photos" button; searching loads everything, so opening the album stays fast with many photos.
 
