@@ -36,7 +36,7 @@ Object.keys(H).forEach(function(k){if(GAMES[k])GAMES[k].how=H[k]})})();
 function cpl2(){}
 function game(){var sc2=0,tl=10,run=1;ov('<b style="font-size:17px">🏮 灯笼游戏</b> <span id="sc" style="float:right;font-weight:700"></span><div id="st"></div><div id="tm" style="text-align:center;font-weight:700">10s</div>',"game");var st=$("st");
 function sp(){if(!run)return;var s=document.createElement("button");s.className="star";s.textContent="🏮";s.style.left=Math.random()*85+"%";s.style.top=Math.random()*80+"%";s.onpointerdown=function(){sc2++;s.remove();$("sc").textContent="🏮 "+sc2;sp()};st.appendChild(s);setTimeout(function(){if(s.parentNode){s.remove();sp()}},1100)}sp();sp();
-var iv=setInterval(function(){tl--;$("tm").textContent=tl+"s";if(tl<=0){clearInterval(iv);run=0;addSweet(Math.ceil(sc2/3));save(["sw"]);ov('<div style="text-align:center"><div style="font-size:44px">🎉</div><p>抓到 '+sc2+' 个灯笼，亲密值 +'+Math.ceil(sc2/3)+'</p><button class="btn" id="x">好耶</button></div>',"end")}},1000)}
+var iv=setInterval(function(){tl--;$("tm").textContent=tl+"s";if(tl<=0){clearInterval(iv);run=0;sweetCap("fish",Math.ceil(sc2/3),8);save(["sw"]);ov('<div style="text-align:center"><div style="font-size:44px">🎉</div><p>抓到 '+sc2+' 个灯笼，亲密值 +'+Math.ceil(sc2/3)+'</p><button class="btn" id="x">好耶</button></div>',"end")}},1000)}
 function optX(k,pairs){var h="";pairs.forEach(function(q){h+='<button class="ch'+((LK[k]|0)==q[0]?" on":"")+'" data-o="'+k+":"+q[0]+'">'+q[1]+"</button>"});return h}
 function opt(k,labels){var h="";labels.forEach(function(l,i){h+='<button class="ch'+((LK[k]|0)==i?" on":"")+'" data-o="'+k+":"+i+'">'+l+"</button>"});return h}
 function swsH(k,cols){return'<div class="swh">'+sws(k,cols)+"</div>"}

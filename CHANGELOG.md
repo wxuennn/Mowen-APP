@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v158
+- Closeness (sweet points) from repeatable actions now has daily caps (`sweetCap`): care messages, letters, daily question, hugs/kisses, fishing and wish completions.
+- Completing a wish gives closeness only once per wish, so toggling it on and off no longer farms points.
+- Play guide rewritten to match the real rules (no coins from mini-games, farm and level section).
+
 ## v157
 - Shop jobs unlock by level (each job uses its product level); 16 new advanced jobs from Lv.5 to Lv.50 (hand-brew coffee, sushi, wedding cake ... star-rated set menu) that also appear in dock orders.
 - Your partner can now collect all of your finished jobs, not just the first one; partner jobs show as cards, chips and map markers.
