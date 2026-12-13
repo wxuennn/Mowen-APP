@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v156
+- Logic audit: crops from Lv.8-29 now pay at least as well per hour as earlier crops; growth tea price and shop job pay scale with level (+12% / +3% per level); daily quest targets and rewards scale with the level at the start of the day.
+
 ## v155
 - Removed the random cameo animals (cat, dog, rabbit, butterfly, squirrel) that hopped across every shop preview regardless of the shop theme.
 
