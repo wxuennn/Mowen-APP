@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v150
+- Redrew backgrounds of the onsen (round stone pool), dragon boat (real dragon boat), star race (moon, hills, shooting star) and whack-a-mole (fence, grass, flowers).
+
 ## v149
 - Any shop that has a real mini-game no longer sells the plain lucky-try item (the lucky wheel shop now only has scratch cards).
 - The wish tree shake animation is a smaller sticker card.
