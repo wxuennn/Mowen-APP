@@ -6,8 +6,8 @@
 Object.keys(CR).forEach(function(k){var c=CR[k];if(c.lv>=8&&c.lv<=29){var ph=1300+20*(c.lv-8),need=Math.round(c.seed+ph*c.ms/36e5);if(c.sell<need)c.sell=need}});
 /* the growth tea and shop jobs get pricier / better paid with level, like everything else */
 var oIc=icost;icost=function(h,it){var c=oIc(h,it);return it.bf?Math.max(1,Math.round(c*(1+.12*(LVL()-1)))):c};
-/* closeness is earned by doing things together, so every repeatable source has a daily cap */
-window.sweetCap=function(key,n,cap){var d=iso(),o=MYAC.sc;if(!o||o.d!=d)o=MYAC.sc={d:d};var u=o[key]||0,g=Math.max(0,Math.min(n,cap-u));if(g>0){o[key]=u+g;addSweet(g);try{saveLater()}catch(e){}}return g};
+/* closeness helper (no daily caps) */
+window.sweetCap=function(key,n){if(n>0)addSweet(n);return n>0?n:0};
 /* ---- growth tea: x2 growth speed, 5 min per cup, stackable up to 30 min; progress is accumulated so it never jumps back ---- */
 window.TEAMAX=30*60000;
 function teaOv(t0,t1){var o=0;(S.bw||[]).forEach(function(w){var a=Math.max(t0,w[0]),b=Math.min(t1,w[1]);if(b>a)o+=b-a});return o}

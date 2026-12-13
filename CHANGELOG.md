@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v160
+- Removed the daily closeness caps (letters, care, hugs, fishing, quiz); a wish still only counts once.
+- Album shows every photo (up to 1000) with search by caption or date; photo navigation follows the search. Search also added to the ledger (all months), letters (locked letter bodies stay hidden) and the journal.
+- Leaving a home reloads the game, so a new home starts from zero (achievements, streaks, quests, level).
+- Weather: rain is rarer (about 9% of slots); on rainy days pets go back to the cottage, cannot be called out or tapped, and return to their previous mode when the rain stops.
+- Night sky: aurora redrawn as soft swaying curtains with rays; milky way redrawn as a glowing dust band with stars (no more hard-edged beam).
+
 ## v159
 - Phone apps audit: streak counter no longer shows a broken streak; partner streak handled the same way.
 - Ledger: personal entries are hidden from the partner (totals, list, CSV export); only your own entries can be deleted; settlement hidden when solo; entries sorted by date; note when more than 30 are listed.

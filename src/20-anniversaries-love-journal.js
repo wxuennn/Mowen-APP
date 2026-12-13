@@ -17,6 +17,8 @@ var ed=AF.i>=0&&AF.i!=null,nm=AF.n||"",dt=AF.d||"",em=AF.e||"💗";
 h+='<div class="card2"><div class="sub" style="font-weight:700;margin:0 0 6px">'+(ed?"✏️ 编辑纪念日":"＋ 添加纪念日")+'</div><div class="hs emr">';ANEM.forEach(function(e){h+='<button class="ch'+(em==e?" on":"")+'" data-h="anem:'+e+'">'+e+'</button>'});
 h+='</div><input id="ann" maxlength="12" placeholder="名称，如：TA 的生日 / 第一次旅行" value="'+esc(nm)+'"><input id="and" type="date" value="'+esc(dt)+'"><div class="row"><button class="ch'+(AF.y?" on":"")+'" data-h="any">每年重复</button>'+(ed?'<button class="ch" data-h="anx">取消</button>':"")+'<button class="btn" data-h="anadd">'+(ed?"保存修改":"添加")+'</button></div><p class="sub" style="margin:4px 0 0">过去的日子会显示「已过去」，未来的显示倒数</p></div>';
 ov(h+'<div style="text-align:center"><button class="ch" data-h="hub">返回</button></div>',"ann")}
+var JQ="";
+function jrFind(){var q=JQ.trim().toLowerCase();if(!q)return"";var L=JRN.filter(function(x){return(x.x||"").toLowerCase().indexOf(q)>=0||(x.d||"").indexOf(q)>=0}).sort(function(a,b){return a.d<b.d?1:-1}),h="";if(!L.length)return'<p class="sub" style="text-align:center">没有找到相关的日记</p>';L.slice(0,20).forEach(function(x){h+='<button class="app" style="width:100%;text-align:left;margin:4px 0" data-h="jrd:'+x.d+'"><b>'+esc(x.e||"📝")+'</b> '+esc(x.d)+" · "+(x.f==uid?"我":esc(pName()))+'<div class="sub" style="margin:0">'+esc((x.x||"").slice(0,40))+"</div></button>"});return h+(L.length>20?'<p class="sub" style="text-align:center">只显示前 20 条</p>':"")}
 function jrSaveDraft(){var x=$("jrx");if(x&&JR.d)JR.dr[JR.d]=x.value}
 function jrHas(d){return JRN.some(function(x){return x.d==d})}
 function jrAnn(d){var md=d.slice(5);return annList().filter(function(a){return a.d==d||a.y&&a.d.slice(5)==md}).map(function(a){return a.n})}
@@ -25,13 +27,13 @@ var h='<b style="font-size:18px">📔 我们的恋爱手账</b><div class="jnav"
 JWK.forEach(function(w){h+="<i>"+w+"</i>"});for(var i=0;i<off;i++)h+="<span></span>";
 for(var q=1;q<=dim;q++){var ds=y+"-"+("0"+m).slice(-2)+"-"+("0"+q).slice(-2),mk="";if(jrHas(ds))mk+="📝";if(ALB.some(function(p){return p.d==ds}))mk+="📷";if(jrAnn(ds).length)mk+="🎈";h+='<button class="jd'+(ds==d?" on":"")+(ds==td?" t":"")+'" data-h="jrd:'+ds+'">'+q+(mk?"<u>"+mk+"</u>":"")+"</button>"}
 h+="</div>";
-var wd="周"+JWK[(new Date(d+"T00:00:00").getDay()+6)%7],an=jrAnn(d);h+='<div class="jday"><div class="jdt">'+d.slice(5).replace("-","月")+"日 · "+wd+(d==td?" · 今天":"")+"</div>";
+var wd="周"+JWK[(new Date(d+"T00:00:00").getDay()+6)%7],an=jrAnn(d);h+='<input id="jrq" type="search" maxlength="20" placeholder="🔍 搜索日记关键词" value="'+esc(JQ)+'"><div id="jrr">'+jrFind()+'</div>';h+='<div class="jday"><div class="jdt">'+d.slice(5).replace("-","月")+"日 · "+wd+(d==td?" · 今天":"")+"</div>";
 an.forEach(function(n){h+='<span class="msc ok">🎈 '+esc(n)+"</span> "});
 var es=JRN.filter(function(x){return x.d==d}).sort(function(a,b){return(a.t||0)-(b.t||0)}),mine=null;es.forEach(function(x){if(x.f==uid){mine=x;return}h+='<div class="jen"><b>'+esc(pName())+" "+esc(x.e||"")+"</b><div>"+esc(x.x)+"</div></div>"});
 var ph=ALB.filter(function(p){return p.d==d});if(ph.length){h+='<div class="jph">';ph.slice(0,6).forEach(function(p){h+='<img src="'+p.u+'" alt="">'});h+="</div>"}
 var cur=JR.dr[d]!=null?JR.dr[d]:(mine?mine.x:""),me=JR.e||(mine&&mine.e)||"😊";h+='<div class="hs emr">';JMOOD.forEach(function(e){h+='<button class="ch'+(me==e?" on":"")+'" data-h="jre:'+e+'">'+e+"</button>"});
 h+='</div><textarea id="jrx" maxlength="500" rows="4" placeholder="今天发生了什么？写给自己，也写给 TA 看 💌">'+esc(cur)+'</textarea><div class="row"><button class="btn" data-h="jrs">保存这一天</button><button class="ch" data-h="jrp">📖 生成手账页</button></div></div><div style="text-align:center"><button class="ch" data-h="ann">返回纪念日</button></div><p class="sub" style="text-align:center;margin:6px 0 0">'+(CK?'🔐 手账文字已加密保存':'⚠️ 手账存在共享数据库里，TA 也能看到，未加密（可在设置里开启加密口令）')+'</p>';
-ov(h,"jr")}
+ov(h,"jr");if($("jrq"))$("jrq").oninput=function(){JQ=this.value;$("jrr").innerHTML=jrFind()}}
 function jrSave(){var x=$("jrx");if(!x||!ref)return;var t=x.value.trim().slice(0,500),id=JR.d+"_"+uid;if(!t){ref.collection("journal").doc(id).delete().catch(jf);JRN=JRN.filter(function(z){return z.id!=id});delete JR.dr[JR.d];toast("已清空这一天");return journal(JR.d)}
 var o={f:uid,d:JR.d,x:t,e:JR.e||"😊",t:Date.now()};ref.collection("journal").doc(id).set(o).catch(jf);o.id=id;JRN=JRN.filter(function(z){return z.id!=id}).concat([o]);delete JR.dr[JR.d];MYAC.jr=(MYAC.jr||0)+1;saveLater();snd("done");toast("📝 已写进手账");journal(JR.d)}
 function jrPick(){jrSaveDraft();var h='<b style="font-size:18px">📖 生成手账页</b><p class="sub">把一段时间里的照片、日记和小数据，做成一张可以保存的手账</p><div class="apps jrg">';
