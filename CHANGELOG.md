@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v146
+- Folded dock buttons stay folded (a periodic refresh used to reset the dock class).
+- Buying pet food no longer plays an animation; the shop just refreshes with the new stock.
+
 ## v145
 - Counter shops (cafe, bakery, ice cream, bento, bubble tea, noodles, dessert, chocolate, flowers, magic tea, restaurant, gifts, pet shop, pet salon, bookshop, nails, boutique, jewellery, toys) each get their own animated work station in the preview.
 - New hand-drawn previews for the ferris wheel, fireworks, campsite and lake.
