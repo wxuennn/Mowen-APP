@@ -2,6 +2,15 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v142
+- Fix the game intro/result window flashing in the bottom-right before jumping to the centre.
+- Tapping empty ground walks there again; tapping a shop you already stand at opens it at once.
+- Walking to a tapped target is faster.
+- The folded dock now really hides every button; the minimap view box stays inside the map.
+- A finished job in another shop offers a button that walks you back to collect it; collecting is blocked while the warehouse is full.
+- Orders only ask for goods that can be made; the wish tree plays as a small card instead of a full page.
+- Boutique: 24 recolourable designer outfits with shaded fabrics and trims, 28 colours with a sideways-scrolling swatch row, bigger preview.
+
 ## v141
 - Every arriving cargo ship is now random: its design, hull colour and cargo layout are rolled per order (seeded by the order, so both partners see the same ship).
 

@@ -24,3 +24,5 @@ var bt=sec.querySelector("#dyo");if(bt)bt.onclick=function(){whUI("o")}};
 $("dyb").onclick=function(){em.style.display="none";daily()};
 if(typeof dyBadge=="function")dyBadge();
 })();
+/* shop popup: walk back to the shop that is holding the finished job */
+var _hub3=hubAct;hubAct=function(v){if(typeof v=="string"&&v.indexOf("gosh:")==0){return goShop(v.slice(5))}return _hub3(v)};
