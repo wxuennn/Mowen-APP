@@ -59,18 +59,17 @@ function skinFrame(c,w,h,t){
  /* corner blossoms */
  [[16,16],[w-16,16],[16,h-16],[w-16,h-16]].forEach(function(q,i){c.save();c.translate(q[0],q[1]);c.rotate(t*.3+i);for(var k=0;k<5;k++){c.rotate(Math.PI*2/5);c.fillStyle="#ffc4d6";c.beginPath();c.ellipse(0,-4.5,2.6,4.2,0,0,7);c.fill()}c.fillStyle="#ffe08a";c.beginPath();c.arc(0,0,2.1,0,7);c.fill();c.restore()})
 }
-function skinRibbon(c,w,G){var D=G.def,txt=(D.e&&D.n.indexOf(D.e)<0?D.e+" ":"")+D.n;c.save();c.font="bold 14px sans-serif";var tw=c.measureText(txt).width+34,x=w/2-tw/2,y=12;
+function skinRibbon(c,w,G){var D=G.def,txt=(D.e&&D.n.indexOf(D.e)<0?D.e+" ":"")+D.n,sm=skinMsg(G);c.save();if(sm){txt=sm;c.font="bold 12px sans-serif";var mw=w-120;while(c.measureText(txt).width>mw&&txt.length>5)txt=txt.slice(0,-2);if(txt!=sm)txt+="…"}else c.font="bold 14px sans-serif";var tw=c.measureText(txt).width+34,x=w/2-tw/2,y=12;
  c.fillStyle="#d98a7a";c.beginPath();c.moveTo(x-14,y+5);c.lineTo(x+6,y+5);c.lineTo(x+6,y+27);c.lineTo(x-14,y+27);c.lineTo(x-7,y+16);c.closePath();c.fill();c.beginPath();c.moveTo(x+tw+14,y+5);c.lineTo(x+tw-6,y+5);c.lineTo(x+tw-6,y+27);c.lineTo(x+tw+14,y+27);c.lineTo(x+tw+7,y+16);c.closePath();c.fill();
  var gg=c.createLinearGradient(0,y,0,y+28);gg.addColorStop(0,"#ffb7a0");gg.addColorStop(1,"#f08f86");c.shadowColor="rgba(120,50,50,.35)";c.shadowBlur=6;c.shadowOffsetY=2;c.fillStyle=gg;rr(c,x,y,tw,28,10,gg);c.shadowColor="transparent";
  c.setLineDash([3,3]);c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=1;c.beginPath();c.moveTo(x+8,y+4);c.lineTo(x+tw-8,y+4);c.moveTo(x+8,y+24);c.lineTo(x+tw-8,y+24);c.stroke();c.setLineDash([]);
  c.fillStyle="#fff";c.textAlign="center";c.fillText(txt,w/2,y+19);c.restore()}
-/* story bubble at the bottom */
-function skinStory(c,w,h,G){var S=STORY[G.id];if(!S||G.duo||G.xpre)return;var msg=null,age=0;
- if(G.t>=0&&G.t<4.2){msg=S.i;age=G.t}
- else{var st=G.def.st;if(st){var lv=[Math.ceil(st[0]*.4),st[0],st[1]];if(G.stl===undefined)G.stl=-1;for(var i=2;i>=0;i--)if(G.score>=lv[i]&&i>G.stl){G.stl=i;G.stt=G.t;G.stm=S.m[i];break}if(G.stm&&G.t-G.stt<3.4){msg=G.stm;age=G.t-G.stt}}}
- if(!msg)return;var a=Math.min(1,age*3)*Math.min(1,(msg==S.i?4.2:3.4)-age+.0);if(a<=0)return;c.save();c.globalAlpha=Math.min(1,a);c.font="13px sans-serif";c.textAlign="left";
- var maxw=Math.min(w-40,330),lines=[],cur="";for(var k=0;k<msg.length;k++){cur+=msg[k];if(c.measureText(cur).width>maxw-58){lines.push(cur);cur=""}}if(cur)lines.push(cur);var bh=lines.length*18+16,by=h-bh-34-(1-Math.min(1,age*3))*14,bx=w/2-maxw/2;
- c.shadowColor="rgba(110,60,60,.3)";c.shadowBlur=10;c.shadowOffsetY=3;rr(c,bx,by,maxw,bh,14,"rgba(255,251,244,.95)");c.shadowColor="transparent";c.strokeStyle="rgba(232,170,140,.7)";c.lineWidth=1.2;c.beginPath();c.moveTo(bx+14,by);c.arcTo(bx+maxw,by,bx+maxw,by+bh,14);c.arcTo(bx+maxw,by+bh,bx,by+bh,14);c.arcTo(bx,by+bh,bx,by,14);c.arcTo(bx,by,bx+maxw,by,14);c.closePath();c.stroke();
- c.font="24px serif";c.textAlign="center";c.fillText(S.c,bx+24,by+bh/2+8);c.font="13px sans-serif";c.fillStyle="#6b4a3a";c.textAlign="left";lines.forEach(function(l,i){c.fillText(l,bx+46,by+22+i*18)});c.restore()}
+/* story lines replace the ribbon title for a moment, so they never cover the playfield */
+function skinMsg(G){var S=STORY[G.id];if(!S||G.duo||G.xpre)return null;var st=G.def.st;if(!st)return null;var lv=[Math.ceil(st[0]*.4),st[0],st[1]];if(G.skL===undefined)G.skL=-1;for(var i=2;i>=0;i--)if(G.score>=lv[i]&&i>G.skL){G.skL=i;G.skT=G.t;G.skM=S.c+" "+S.m[i];break}if(G.skM&&G.t-G.skT<2.8)return G.skM;return null}
+function skinStory(){}
 (function(){Object.keys(GAMES).forEach(function(id){var D=GAMES[id];if(!D||D.__sk||SKIN_NO[id])return;D.__sk=1;var od=D.draw;if(od)D.draw=function(c,w,h,t,G){od.call(D,c,w,h,t,G);c.save();skinFrame(c,w,h,t);c.restore();skinStory(c,w,h,G)};
  var of=D.fin;var S=STORY[id];if(of&&S)D.fin=function(G){var r=of.call(D,G);try{if(r&&r.lines&&!G.duo&&G.score>0)r.lines.unshift("📖 "+S.e)}catch(e){}return r}})})();
+
+var _gs0=gmStart;gmStart=function(){var r=_gs0.apply(this,arguments);try{$("gq").textContent=(G&&!G.duo)?"⏸":"✕"}catch(e){}return r};
+
+var _gpre=gmPre;gmPre=function(){_gpre();try{var S=STORY[G.id];if(S&&!G.duo&&G.xpre!=3){var e=$("gres");e.innerHTML=e.innerHTML.replace("</b>",'</b><div style="margin:6px 0 2px;font-size:13px;color:#8a5a4a;line-height:1.5">'+S.c+" "+S.i+"</div>")}}catch(x){}};

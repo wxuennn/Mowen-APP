@@ -2,6 +2,14 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v143
+- Mini-games: solo games get a pause menu on the close button (continue / restart / finish and score / quit).
+- Story lines no longer cover the HUD (shown in the title ribbon and the intro screen).
+- Ice cream tower ramps up slowly; gem cutting, mini golf and boat surf are endless and get harder; marsh game has 3 hearts.
+- Gift wrap ribbon slower; box pushing has a D-pad and swipe; shelving shows every book; cake piping, bouquet and fish feeding redrawn.
+- Balloon game shows the burst-size ring; karaoke is now a pitch-following game; bowling is more accurate with a neon alley.
+- Basketball is an Angry-Birds style slingshot; claw machine freeze fixed.
+
 ## v142
 - Fix the game intro/result window flashing in the bottom-right before jumping to the centre.
 - Tapping empty ground walks there again; tapping a shop you already stand at opens it at once.
