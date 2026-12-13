@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v161
+- Album loads the newest 60 photos first, with a "load earlier photos" button; searching loads everything, so opening the album stays fast with many photos.
+
 ## v160
 - Removed the daily closeness caps (letters, care, hugs, fishing, quiz); a wish still only counts once.
 - Album shows every photo (up to 1000) with search by caption or date; photo navigation follows the search. Search also added to the ledger (all months), letters (locked letter bodies stay hidden) and the journal.
