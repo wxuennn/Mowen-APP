@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v151
+- Replaced emoji sprites with hand-drawn vector art in whack-a-mole, dog run, cloud hop, star race, flower pairs, bubble match, boat surf, gift sokoban and lost-pet search.
+- New themed backdrops: river banks for boat surf, concert hall with audience, stargazing hill with telescope and tent, tiled pet-spa bathroom with tub.
+- Fixed font-size parsing for fractional pixel sizes in the sprite hook.
+
 ## v150
 - Redrew backgrounds of the onsen (round stone pool), dragon boat (real dragon boat), star race (moon, hills, shooting star) and whack-a-mole (fence, grass, flowers).
 
