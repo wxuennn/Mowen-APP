@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v148
+- Background music on the town map and inside shops: a soft looping track with separate day, night and shop moods.
+- It pauses during mini-games (they keep their own music) and has its own on/off switch in Settings.
+
 ## v147
 - The phone icon no longer shows a badge for today's daily events (opening the phone had nothing to show for it).
 
