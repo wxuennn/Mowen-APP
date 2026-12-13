@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v159
+- Phone apps audit: streak counter no longer shows a broken streak; partner streak handled the same way.
+- Ledger: personal entries are hidden from the partner (totals, list, CSV export); only your own entries can be deleted; settlement hidden when solo; entries sorted by date; note when more than 30 are listed.
+- Weekly recap: "spent together" counts only shared entries inside the week.
+- "Our year": day count uses local midnight, so it matches the anniversary page.
+- Daily question reveal bonus is stored per account (no longer in localStorage); locked letters now notify the receiver when they become openable.
+
 ## v158
 - Closeness (sweet points) from repeatable actions now has daily caps (`sweetCap`): care messages, letters, daily question, hugs/kisses, fishing and wish completions.
 - Completing a wish gives closeness only once per wish, so toggling it on and off no longer farms points.

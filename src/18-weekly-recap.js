@@ -2,7 +2,7 @@
 var MYWK={w:"",c:{},dy:{}},PWK=null;
 function wkKey(){var d=new Date(),k=(d.getDay()+6)%7;return iso(new Date(d.getFullYear(),d.getMonth(),d.getDate()-k))}
 function wkEnsure(){var k=wkKey();if(MYWK.w!=k)MYWK={w:k,c:{},dy:{}};if(!MYWK.c)MYWK.c={};if(!MYWK.dy)MYWK.dy={};MYWK.dy[iso()]=1}
-function wkStats(){var k=wkKey(),pw=PWK&&PWK.w==k?PWK:{c:{},dy:{}},me=MYWK.w==k?MYWK:{c:{},dy:{}},sp=0,lt=0,ph=0;LED.forEach(function(e){if(e.ty!="in"&&e.d>=k)sp+=e.a});LET.forEach(function(l){if(l.t>=new Date(k+"T00:00:00").getTime())lt++});ALB.forEach(function(p){if(p.d>=k)ph++});
+function wkStats(){var k=wkKey(),pw=PWK&&PWK.w==k?PWK:{c:{},dy:{}},me=MYWK.w==k?MYWK:{c:{},dy:{}},sp=0,lt=0,ph=0;var wend=iso(new Date(new Date(k+"T00:00:00").getTime()+6*864e5));LED.forEach(function(e){if(e.ty!="in"&&e.sh&&e.d>=k&&e.d<=wend)sp+=e.a});LET.forEach(function(l){if(l.t>=new Date(k+"T00:00:00").getTime())lt++});ALB.forEach(function(p){if(p.d>=k)ph++});
 var g=function(o,x){return(o.c&&o.c[x])||0},goal=g(me,"kind")+g(pw,"kind")+g(me,"duo")+g(pw,"duo")+lt+ph;return{me:me,pw:pw,sp:sp,lt:lt,ph:ph,goal:goal,g:g,k:k}}
 function weekly(){var st=wkStats(),k=st.k,e=new Date(new Date(k+"T00:00:00").getTime()+6*864e5),g=st.g,tn=pName(),goalN=10,cl=MYAC.wkc==k,rows=[["game","🎮","小游戏"],["duo","💞","双人项目"],["harvest","🌾","收获"],["job","🛎","打工"],["fish","🎣","钓鱼"],["kind","🤗","亲密互动"],["letter","💌","写信"]];
 var duo=g(st.me,"duo")+g(st.pw,"duo"),tot=0;rows.forEach(function(r){tot+=g(st.me,r[0])+g(st.pw,r[0])});

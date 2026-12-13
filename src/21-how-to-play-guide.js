@@ -20,7 +20,7 @@ if(k=="lm"){LM.m+=+a;if(LM.m<1){LM.m=12;LM.y--}if(LM.m>12){LM.m=1;LM.y++}return 
 if(k=="lty"){LF.ty=a;LF.k=a=="in"?"salary":"food";return ledger()}if(k=="lsh"){LF.sh=+a;return ledger()}if(k=="lc"){LF.k=a;return ledger()}
 if(k=="lcur"){var cs=["RM","¥","$","S$","NT$","€"];S.cur=cs[(cs.indexOf(S.cur||"RM")+1)%cs.length];ref.update({cur:S.cur}).catch(fail);return ledger()}
 if(k=="ladd"){var am=Math.round(parseFloat(LF.amt)*100);if(!(am>0)||am>1e10)return toast("请输入正确的金额");var e={u:uid,a:am,k:LF.k,n:String(LF.note||"").slice(0,40),d:LF.d||iso(),t:Date.now(),ty:LF.ty,sh:LF.sh};ref.collection("ledger").add(e).then(function(){LF.amt="";LF.note="";toast("已记账 ✅");checkin()}).catch(fail);return}
-if(k=="ldel"){ref.collection("ledger").doc(a).delete().catch(fail);return}
+if(k=="ldel"){var le=LED.filter(function(x){return x.id==a})[0];if(!le||le.u!=uid)return toast("只能删除自己记的账");ref.collection("ledger").doc(a).delete().catch(fail);return}
 if(k=="lgoal"){var tg=Math.round(parseFloat($("gt").value)*100),gn=$("gn").value.trim().slice(0,12);if(!gn||!(tg>0))return toast("请填写目标名称和金额");S.gl={n:gn,tg:tg};ref.update({gl:S.gl}).catch(fail);return ledger()}
 if(k=="lexp")return exportCsv();
 if(k=="lt")return letters(a);if(k=="lop"){LW.op=a;LW.od="";return letters("new")}

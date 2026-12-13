@@ -15,3 +15,6 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 /* settings gets the help + report entries that used to crowd the dock */
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#gdq,#rpq");if(!b||ovMode!="gear")return;if(b.id=="gdq")guide();else repUI()},true);
 setInterval(function(){try{var el=$("gear");if(!el)return;var s=el.querySelector(".bdg"),n=ERL.length;if(!n){if(s)s.remove();return}if(!s){s=document.createElement("s");s.className="bdg";el.appendChild(s)}s.textContent=n}catch(e){}},1500);
+
+/* a locked letter that reaches its opening date tells the receiver once */
+var LUT={};setInterval(function(){try{if(typeof LET=="undefined"||!LET)return;var n=Date.now();LET.forEach(function(l){if(l.f!=uid&&!l.rd&&l.op>0&&l.op<=n&&n-l.op<864e5*2&&!LUT[l.id]){LUT[l.id]=1;if(l.t<l.op-6e4)toast("💌 "+pName()+" 的信可以拆开啦")}else if(l.op<=n)LUT[l.id]=1})}catch(e){}},30000);
