@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v149
+- Any shop that has a real mini-game no longer sells the plain lucky-try item (the lucky wheel shop now only has scratch cards).
+- The wish tree shake animation is a smaller sticker card.
+
 ## v148
 - Background music on the town map and inside shops: a soft looping track with separate day, night and shop moods.
 - It pauses during mini-games (they keep their own music) and has its own on/off switch in Settings.
