@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v152
+- Shop jobs that make goods can now be started as x1 / x3 / x5 batches: more goods and coins per job, with a shorter wait per item.
+- Fixed the night window glow on the home so it lines up with the cottage windows (the art is drawn with a (-60,15) offset).
+
 ## v151
 - Replaced emoji sprites with hand-drawn vector art in whack-a-mole, dog run, cloud hop, star race, flower pairs, bubble match, boat surf, gift sokoban and lost-pet search.
 - New themed backdrops: river banks for boat surf, concert hall with audience, stargazing hill with telescope and tent, tiled pet-spa bathroom with tub.
