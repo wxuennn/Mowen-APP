@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v154
+- Levels 1-50: 33 new crops (Lv.8-50), a reward for every level (coins, titles, intimacy), a reward list and level-gated challenges (new tiers unlock as you level up).
+- Growth tea reworked: x2 growth speed per cup (5 min), stackable up to 30 min, progress is accumulated so crops never jump back when the tea ends; remaining time shown in the status chips and plot info.
+- Treat and lucky items now play the shop preview animation first and show the result only afterwards; the full-screen treat animation is gone. Wish tree preview redrawn.
+- The update banner no longer appears (or navigates away) while a game is running.
+
 ## v153
 - Shop jobs can run in parallel: up to 3 jobs at once, one per shop; each has its own progress bar and collect button, extra jobs are saved and synced.
 - Wish tree redrawn by hand: swaying paper wishes, ribbon, falling leaves and gifts.
