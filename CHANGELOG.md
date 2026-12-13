@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v155
+- Removed the random cameo animals (cat, dog, rabbit, butterfly, squirrel) that hopped across every shop preview regardless of the shop theme.
+
 ## v154
 - Levels 1-50: 33 new crops (Lv.8-50), a reward for every level (coins, titles, intimacy), a reward list and level-gated challenges (new tiers unlock as you level up).
 - Growth tea reworked: x2 growth speed per cup (5 min), stackable up to 30 min, progress is accumulated so crops never jump back when the tea ends; remaining time shown in the status chips and plot info.
