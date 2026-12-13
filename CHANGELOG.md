@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v145
+- Counter shops (cafe, bakery, ice cream, bento, bubble tea, noodles, dessert, chocolate, flowers, magic tea, restaurant, gifts, pet shop, pet salon, bookshop, nails, boutique, jewellery, toys) each get their own animated work station in the preview.
+- New hand-drawn previews for the ferris wheel, fireworks, campsite and lake.
+- Basketball rim is a little more forgiving.
+
 ## v144
 - Archery range and archery duel merged into one shop (solo or duo); the duel shop is gone.
 - The playground is split into themed shops: Cloud Park (parkour and cloud hop), Whack-a-mole Park and Hedge Maze Garden (solo or duo).

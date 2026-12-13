@@ -36,9 +36,9 @@ tap:function(G,x,y){if(G.ball||G.left<=0)return;var o=GAMES.hoop.org(G);if(Math.
 move:function(G,x,y){if(G.drag){var o=GAMES.hoop.org(G),dx=x-o.x,dy=y-o.y,l=Math.hypot(dx,dy);if(l>120){dx=dx/l*120;dy=dy/l*120}G.drag={x:o.x+dx,y:o.y+dy}}},
 up:function(G){if(!G.drag||G.ball||G.left<=0){G.drag=null;return}var o=GAMES.hoop.org(G),dd=Math.hypot(G.drag.x-o.x,G.drag.y-o.y);if(dd<14){G.drag=null;return}var v=GAMES.hoop.vel(G,G.drag);G.left--;G.ball={x:o.x,y:o.y,vx:v.vx,vy:v.vy,t:0,rim:0,sc:0,tr:[],out:0};G.drag=null;snd("harvest")},
 step:function(G,dt){if(G.t<0)return;var b=G.ball;if(b){var f=GAMES.hoop.cfg(G),hx=f.hx,hy=f.hy;for(var n=0;n<4;n++){var d=dt/4,py=b.y;b.vy+=900*d;b.x+=b.vx*d;b.y+=b.vy*d;b.t+=d;
-var rimPts=[[hx-34,hy,6],[hx+30,hy,5]];rimPts.forEach(function(q){var dx=b.x-q[0],dy=b.y-q[1],dist=Math.hypot(dx,dy),rr2=11+q[2];if(dist<rr2&&dist>0){var nx=dx/dist,ny=dy/dist,dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=1.5*dot*nx;b.vy-=1.5*dot*ny;b.vx*=.7;b.vy*=.7;b.x=q[0]+nx*rr2;b.y=q[1]+ny*rr2;b.rim=1;snd("tap")}}});
+var rimPts=[[hx-40,hy,5],[hx+30,hy,5]];rimPts.forEach(function(q){var dx=b.x-q[0],dy=b.y-q[1],dist=Math.hypot(dx,dy),rr2=11+q[2];if(dist<rr2&&dist>0){var nx=dx/dist,ny=dy/dist,dot=b.vx*nx+b.vy*ny;if(dot<0){b.vx-=1.5*dot*nx;b.vy-=1.5*dot*ny;b.vx*=.7;b.vy*=.7;b.x=q[0]+nx*rr2;b.y=q[1]+ny*rr2;b.rim=1;snd("tap")}}});
 if(b.x+11>hx+30&&b.x<hx+42&&b.y>hy-84&&b.y<hy-6&&b.vx>0){b.vx=-b.vx*.55;b.x=hx+30-11;b.rim=1;snd("tap")}
-if(!b.sc&&py<hy&&b.y>=hy&&b.vy>0&&b.x>hx-28&&b.x<hx+26){b.sc=b.rim?2:3;b.sct=0}
+if(!b.sc&&py<hy&&b.y>=hy&&b.vy>0&&b.x>hx-34&&b.x<hx+26){b.sc=b.rim?2:3;b.sct=0}
 if(b.y>G.h+60||b.x>G.w+60||b.x<-60){b.out=1}}
 if(b.tr.length>40)b.tr.shift();b.tr.push([b.x,b.y]);if(b.sc){b.sct+=dt;if(b.sct>.6&&!b.done){b.done=1;var k=b.sc,p=k==3?3:2;G.streak++;if(G.streak>=3)p++;G.made++;G.score+=p;G.pops.push({t:G.t,x:hx,y:hy-30,s:(k==3?"空心入网! ":"")+"+"+p+(G.streak>=3?" 连中":"")});fxp(G,hx,hy,"#ffd36e");snd("coin");b.out=1}}
 if(b.out){if(!b.sc){G.streak=0;G.pops.push({t:G.t,x:G.w/2,y:G.h*.3,s:"没进，再调整一下"});snd("err")}G.ball=null;G.shot++;if(G.left<=0)G.et=0}}else if(G.left<=0){G.et+=dt;if(G.et>.9)gmFinish(G)}},
