@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v163
+- Night stars use random positions, sizes, colours and twinkle speeds instead of a regular pattern; a few bright ones have a soft halo.
+
 ## v162
 - Street lamps glow a little brighter at night.
 
