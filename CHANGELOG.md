@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v157
+- Shop jobs unlock by level (each job uses its product level); 16 new advanced jobs from Lv.5 to Lv.50 (hand-brew coffee, sushi, wedding cake ... star-rated set menu) that also appear in dock orders.
+- Your partner can now collect all of your finished jobs, not just the first one; partner jobs show as cards, chips and map markers.
+
 ## v156
 - Logic audit: crops from Lv.8-29 now pay at least as well per hour as earlier crops; growth tea price and shop job pay scale with level (+12% / +3% per level); daily quest targets and rewards scale with the level at the start of the day.
 
