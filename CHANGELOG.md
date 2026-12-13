@@ -2,6 +2,17 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v144
+- Archery range and archery duel merged into one shop (solo or duo); the duel shop is gone.
+- The playground is split into themed shops: Cloud Park (parkour and cloud hop), Whack-a-mole Park and Hedge Maze Garden (solo or duo).
+- New hand-drawn animated previews for picnic, park, archery, kite hill, mini golf and the three new shops.
+- Kite game and archery range get their own scenery.
+- Shops that have real mini-games no longer offer the plain lucky-try item.
+- Bubble tea shop has a bubble-tea-making game (pour, toppings, seal and shake) that pays coins.
+- Werewolf: slower chat and phases, speak/accuse/report buttons in the discussion, safer first night.
+- Mahjong: adaptive layout, smaller tiles, discards fit, other players' melds are visible.
+- Two-player games wait for both players and publish the results together; the close button needs a second press to leave early.
+
 ## v143
 - Mini-games: solo games get a pause menu on the close button (continue / restart / finish and score / quit).
 - Story lines no longer cover the HUD (shown in the title ribbon and the intro screen).

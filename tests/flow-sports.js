@@ -68,7 +68,7 @@ check('dragon triplets score',fans.dragon.list.some(x=>/箭刻|小三元/.test(x
 // hoop and bowling: auto-play until the result screen
 for(const id of ['badS','hoop','bowl','bowld','ktv','ktvd','fishfeed']){
  await p.evaluate("gmStart('"+id+"',"+(id=='bowld'||id=='ktvd')+",9)");await p.waitForTimeout(200);
- const ok=await p.evaluate(async()=>{G.xpre=0;G.t=0;for(var i=0;i<9000&&G&&!G.ended;i++){G.t+=.05;G.last=performance.now();if(i%9==0&&G.def.tap)G.def.tap(G,G.w*.5,G.h*.5);G.def.step(G,.05);}return !!(G&&G.ended)});
+ const ok=await p.evaluate(async()=>{G.xpre=0;G.t=0;for(var i=0;i<9000&&G&&!G.ended;i++){G.t+=.05;G.last=performance.now();if(G.id=='hoop'){if(!G.ball&&G.left>0&&i%12==0){var o=G.def.org(G);G.def.tap(G,o.x,o.y);G.def.move(G,o.x-40,o.y+90);G.def.up(G,o.x-40,o.y+90)}}else if(i%9==0&&G.def.tap)G.def.tap(G,G.w*.5,G.h*.5);G.def.step(G,.05);}await new Promise(function(r){setTimeout(r,1300)});return !!(G&&G.ended)||document.getElementById('gres').style.display=='block'});
  check(id+' reaches the end screen',ok);
  await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
 console.log('ERRS',JSON.stringify(E));if(E.length)process.exitCode=1;await b.close()})();
