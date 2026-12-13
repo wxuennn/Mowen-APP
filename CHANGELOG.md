@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v147
+- The phone icon no longer shows a badge for today's daily events (opening the phone had nothing to show for it).
+
 ## v146
 - Folded dock buttons stay folded (a periodic refresh used to reset the dock class).
 - Buying pet food no longer plays an animation; the shop just refreshes with the new stock.
