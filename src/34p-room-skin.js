@@ -16,23 +16,35 @@ function floor(c,w,y0,h,F,t){var g=c.createLinearGradient(0,y0,0,y0+h);g.addColo
  else if(k=="court"){c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=2;c.strokeRect(14,y0+14,w-28,h-28);c.beginPath();c.moveTo(w/2,y0+14);c.lineTo(w/2,y0+h-14);c.stroke();for(i=0;i<w/16;i++){c.fillStyle=i%2?"rgba(255,255,255,.05)":"rgba(0,0,0,.05)";c.fillRect(i*16,y0,16,h)}}
  else if(k=="grass"){c.strokeStyle="rgba(40,100,40,.35)";for(i=0;i<w/6;i++){var gx=i*6+(i*7%5),gy=y0+((i*37)%h);c.beginPath();c.moveTo(gx,gy);c.quadraticCurveTo(gx+Math.sin(t*2+i)*2,gy-5,gx+Math.sin(t*2+i)*3,gy-9);c.stroke()}}
  c.restore()}
-function RG(w){var s=Math.min(w,560)/680,hp=80,top=44;return{s:s,hp:hp,top:top,fy:top+hp,dy:top+hp+48,hud:94}}
-function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),s=g.s,fy=g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
+function RG(w){var ww=Math.min(w-24,400),s=ww/680;return{s:s,ww:ww,x0:(w-ww)/2,hp:76,top:46,fy:170,dy:178,hud:90}}
+/* run a scene draw and undo any save() it leaves open, so its clip/transform cannot leak into what is drawn next */
+function safeDraw(c,fn){var d=0,os=c.save,orr=c.restore;c.save=function(){d++;return os.call(c)};c.restore=function(){d--;return orr.call(c)};try{fn()}catch(e){}while(d>0){orr.call(c);d--}delete c.save;delete c.restore}
+function hexA(h,a,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=k||255;return"rgb("+Math.round(r+(m-r)*a)+","+Math.round(g+(m-g)*a)+","+Math.round(b+(m-b)*a)+")"}
+function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),fy=g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
  if(!top){c.fillStyle=F[0];c.fillRect(0,0,w,h);floor(c,w,fy+2,h-fy-2,F,t);return}
- window.SI_NOLIVE=1;c.save();c.beginPath();c.rect(0,g.top,w,g.hp);c.clip();c.translate((w-680*s)/2,g.top-46*2*s);c.scale(s,s);try{window.siDraw(c,sid,t)}catch(e){}c.restore();window.SI_NOLIVE=0;
- if(w>680*s+2){c.fillStyle=F[0];c.fillRect(0,g.top,(w-680*s)/2,g.hp);c.fillRect(w-(w-680*s)/2,g.top,(w-680*s)/2,g.hp)}
- var tb=c.createLinearGradient(0,0,0,g.top+8);tb.addColorStop(0,dk?"rgba(22,12,36,1)":"rgba(255,249,242,1)");tb.addColorStop(.85,dk?"rgba(22,12,36,1)":"rgba(255,249,242,1)");tb.addColorStop(1,dk?"rgba(22,12,36,0)":"rgba(255,249,242,0)");c.fillStyle=tb;c.fillRect(0,0,w,g.top+8);
- c.fillStyle="rgba(0,0,0,.18)";c.fillRect(0,fy-2,w,5);
- c.fillStyle=F[3];c.beginPath();c.roundRect(-6,fy-8,w+12,14,6);c.fill();c.fillStyle="rgba(255,255,255,.35)";c.fillRect(0,fy-6,w,2.4);
- var sh=c.createLinearGradient(0,fy+6,0,fy+30);sh.addColorStop(0,"rgba(0,0,0,.2)");sh.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=sh;c.fillRect(0,fy+6,w,24)}
+ /* header band in the shop's own colour: title row, framed shop window, score row, counter lip */
+ var b1=dk?"#2a1a42":hexA(F[3],.78),b2=dk?"#1a0f2c":hexA(F[3],.6),bg=c.createLinearGradient(0,0,0,fy);bg.addColorStop(0,b1);bg.addColorStop(1,b2);c.fillStyle=bg;c.fillRect(0,0,w,fy);
+ c.fillStyle="rgba(255,255,255,.07)";for(var i=0;i<w/14+1;i++)c.fillRect(i*14,0,7,fy);
+ var wx=g.x0,wy=g.top,ww=g.ww,hp=g.hp;
+ c.save();c.shadowColor="rgba(0,0,0,.3)";c.shadowBlur=8;c.shadowOffsetY=2;c.fillStyle=dk?"#e8d8a8":"#fff6ea";c.beginPath();c.roundRect(wx-4,wy-4,ww+8,hp+8,14);c.fill();c.restore();
+ c.save();c.beginPath();c.roundRect(wx,wy,ww,hp,11);c.clip();c.fillStyle=F[0];c.fillRect(wx,wy,ww,hp);
+ window.SI_NOLIVE=1;c.save();c.translate(wx,wy-92*g.s);c.scale(g.s,g.s);safeDraw(c,function(){window.siDraw(c,sid,t)});c.restore();window.SI_NOLIVE=0;
+ var gl=c.createLinearGradient(0,wy,0,wy+hp);gl.addColorStop(0,"rgba(255,255,255,.22)");gl.addColorStop(.35,"rgba(255,255,255,0)");gl.addColorStop(1,"rgba(0,0,0,.14)");c.fillStyle=gl;c.fillRect(wx,wy,ww,hp);c.restore();
+ c.strokeStyle=hexA(F[3],.15,0);c.lineWidth=1.5;c.beginPath();c.roundRect(wx,wy,ww,hp,11);c.stroke();
+ /* counter lip + soft shadow onto the play area */
+ c.fillStyle=F[3];c.fillRect(0,fy-6,w,8);c.fillStyle="rgba(255,255,255,.4)";c.fillRect(0,fy-6,w,2);c.fillStyle="rgba(0,0,0,.2)";c.fillRect(0,fy+2,w,2);
+ var sh=c.createLinearGradient(0,fy+4,0,fy+26);sh.addColorStop(0,"rgba(0,0,0,.22)");sh.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=sh;c.fillRect(0,fy+4,w,22)}
 var NOSHIFT={mj1:1,mjd1:1,mj4:1,mjd4:1,order:1,dinner:1};
 function wrap(id,sid){var D=GAMES[id];if(!D||D.__room||!D.draw)return;D.__room=1;var od=D.draw,sh=!NOSHIFT[id];
  if(sh){var oi=D.init,ot=D.tap,om=D.move;D.init=function(G){G.dy=RG(G.w).dy;G.h-=G.dy;return oi&&oi.apply(this,arguments)};if(ot)D.tap=function(G,x,y){return ot.call(this,G,x,y-(G.dy||0))};if(om)D.move=function(G,x,y){return om.call(this,G,x,y-(G.dy||0))}}
  D.draw=function(c,w,h,t,G){var dy=sh?(G.dy||0):0,H=dy?G.h:h,fh=dy?H+dy:h,done=false,of=c.fillRect;
   roomBg(c,w,fh,t,sid,0);
   c.fillRect=function(x,y,ww,hh){if(!done&&x<=0&&y<=0&&ww>=w-1&&hh>=H-1){done=true;return}return of.apply(this,arguments)};
-  window.__HQ=[];if(dy){c.save();c.translate(0,dy);window.__RDY=dy}
-  try{return od.call(this,c,w,H,t,G)}finally{delete c.fillRect;if(dy){window.__RDY=0;c.restore()}roomBg(c,w,fh,t,sid,1);var q=window.__HQ;window.__HQ=null;if(q&&q.length){c.save();c.translate(0,dy?RG(w).hud-42:0);q.forEach(function(a){try{_gh(c,a[0],a[1],a[2])}catch(e){}});c.restore()}}}}
+  window.__HQ=[];var dep=0,os=c.save,orr=c.restore;c.save=function(){dep++;return os.call(c)};c.restore=function(){dep--;return orr.call(c)};
+  if(dy){c.save();c.translate(0,dy);window.__RDY=dy}
+  try{return od.call(this,c,w,H,t,G)}finally{delete c.fillRect;if(dy){window.__RDY=0}
+   /* a game that leaves an unbalanced save() would otherwise leak its clip / state into the header, ribbon and frame */
+   while(dep>0){orr.call(c);dep--}delete c.save;delete c.restore;roomBg(c,w,fh,t,sid,1);var q=window.__HQ;window.__HQ=null;if(q&&q.length){c.save();c.translate(0,dy?RG(w).hud:0);q.forEach(function(a){try{_gh(c,a[0],a[1],a[2])}catch(e){}});c.restore()}}}}
 var _gh=ghud;ghud=function(c,G,a,b){if(window.__HQ){window.__HQ.push([G,a,b]);return}return _gh(c,G,a,b)};
 Object.keys(MAP).forEach(function(id){wrap(id,MAP[id])});
 window.roomBg=roomBg;

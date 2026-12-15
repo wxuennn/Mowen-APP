@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v175
+- In-shop games get one coherent frame: a title row, a framed shop-window picture, the score row and a counter lip, all tinted in the shop's own colours, with the play area starting below that.
+- Fixed the shop-window scene leaking its clip into the header, which hid the title ribbon, score pills and frame in the KTV, whack-a-mole and coin-wish games; the room skin now rebalances canvas state after every game draw.
+- Gift-pushing puzzle board is centered in the play area on every screen size.
+
 ## v174
 - In-shop games now show a compact shop panorama strip at the top, with the score row directly below it, and the game itself is shifted down and clipped to the area underneath, so nothing can draw over the panorama and scores stay easy to read.
 - Touch input, popups and particles are mapped to the shifted play area; board-style games (mahjong, order, dinner) keep their full-screen layout.

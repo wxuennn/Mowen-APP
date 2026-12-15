@@ -2971,7 +2971,7 @@ function skStuck(G){return G.bx.some(function(b){if(G.tg.some(function(t){return
 function skDone(G){return G.bx.every(function(b){return G.tg.some(function(t){return t[0]==b[0]&&t[1]==b[1]})})}
 function mkSk(duo){return{n:duo?"搬礼物竞赛":"搬礼物",e:"📦",again:duo?0:1,st:[20,40],how:["点屏幕上小人的上下左右方向，小人走一步","走到礼物盒旁会把它推着走，不能拉","把所有 📦 推到 ⭕ 目标上"],
 init:function(G){G.dur=150;G.lv=0;G.sw=0;skParse(G)},
-geo:function(G){var L=LV[G.lv],cs=Math.min((G.w-30)/L[0].length,(G.h-260)/L.length,56),top=Math.max(175,G.w*.47+20),bot=G.h-70;return{cs:cs,ox:(G.w-cs*L[0].length)/2,oy:Math.max(top,top+(bot-top-cs*L.length)/2)}},
+geo:function(G){var L=LV[G.lv],cs=Math.min((G.w-30)/L[0].length,(G.h-120)/L.length,56),top=20,bot=G.h-70;return{cs:cs,ox:(G.w-cs*L[0].length)/2,oy:Math.max(top,top+(bot-top-cs*L.length)/2)}},
 tap:function(G,x,y){if(G.t<0||G.sw)return;var g=this.geo(G),px=g.ox+(G.pl[0]+.5)*g.cs,py=g.oy+(G.pl[1]+.5)*g.cs,dx=x-px,dy=y-py;if(Math.abs(dx)>Math.abs(dy))dx=dx>0?1:-1,dy=0;else dy=dy>0?1:-1,dx=0;if(skMove(G,dx,dy)){snd("tap");if(skStuck(G)&&!skDone(G)){G.sw=-1.2;G.pops.push({t:G.t,x:G.w/2,y:110,s:"箱子卡进角落了，重来一次"});snd("err")}if(skDone(G)){G.score+=15+Math.max(0,20-G.mv);snd("level");buz();G.sw=1.4;G.pops.push({t:G.t,x:G.w/2,y:110,s:"过关！"})}}},
 step:function(G,dt){if(G.t<0)return;if(G.sw<0){G.sw+=dt;if(G.sw>=0){G.sw=0;skParse(G)}}else if(G.sw){G.sw-=dt;if(G.sw<=0){G.sw=0;G.lv++;if(G.lv>=LV.length){G.fin=1;gmFinish(G)}else skParse(G)}}if(G.t>=G.dur&&!G.fin){G.fin=1;gmFinish(G)}},
 draw:function(c,w,h,t,G){dsky(c,w,h,[255,226,230],[250,200,210]);var g=this.geo(G),L=LV[G.lv],x,y,cs=g.cs;for(y=0;y<L.length;y++)for(x=0;x<L[y].length;x++){var X=g.ox+x*cs,Y=g.oy+y*cs;if(L[y][x]==" "&&false)continue;if(G.gr[y][x])rr(c,X+1,Y+1,cs-2,cs-2,8,"#b78a6e");else if(L[y][x]!=undefined){rr(c,X+1,Y+1,cs-2,cs-2,8,(x+y)%2?"#fff3ea":"#ffe9dc")}}
@@ -4093,23 +4093,35 @@ function floor(c,w,y0,h,F,t){var g=c.createLinearGradient(0,y0,0,y0+h);g.addColo
  else if(k=="court"){c.strokeStyle="rgba(255,255,255,.55)";c.lineWidth=2;c.strokeRect(14,y0+14,w-28,h-28);c.beginPath();c.moveTo(w/2,y0+14);c.lineTo(w/2,y0+h-14);c.stroke();for(i=0;i<w/16;i++){c.fillStyle=i%2?"rgba(255,255,255,.05)":"rgba(0,0,0,.05)";c.fillRect(i*16,y0,16,h)}}
  else if(k=="grass"){c.strokeStyle="rgba(40,100,40,.35)";for(i=0;i<w/6;i++){var gx=i*6+(i*7%5),gy=y0+((i*37)%h);c.beginPath();c.moveTo(gx,gy);c.quadraticCurveTo(gx+Math.sin(t*2+i)*2,gy-5,gx+Math.sin(t*2+i)*3,gy-9);c.stroke()}}
  c.restore()}
-function RG(w){var s=Math.min(w,560)/680,hp=80,top=44;return{s:s,hp:hp,top:top,fy:top+hp,dy:top+hp+48,hud:94}}
-function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),s=g.s,fy=g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
+function RG(w){var ww=Math.min(w-24,400),s=ww/680;return{s:s,ww:ww,x0:(w-ww)/2,hp:76,top:46,fy:170,dy:178,hud:90}}
+/* run a scene draw and undo any save() it leaves open, so its clip/transform cannot leak into what is drawn next */
+function safeDraw(c,fn){var d=0,os=c.save,orr=c.restore;c.save=function(){d++;return os.call(c)};c.restore=function(){d--;return orr.call(c)};try{fn()}catch(e){}while(d>0){orr.call(c);d--}delete c.save;delete c.restore}
+function hexA(h,a,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=k||255;return"rgb("+Math.round(r+(m-r)*a)+","+Math.round(g+(m-g)*a)+","+Math.round(b+(m-b)*a)+")"}
+function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),fy=g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
  if(!top){c.fillStyle=F[0];c.fillRect(0,0,w,h);floor(c,w,fy+2,h-fy-2,F,t);return}
- window.SI_NOLIVE=1;c.save();c.beginPath();c.rect(0,g.top,w,g.hp);c.clip();c.translate((w-680*s)/2,g.top-46*2*s);c.scale(s,s);try{window.siDraw(c,sid,t)}catch(e){}c.restore();window.SI_NOLIVE=0;
- if(w>680*s+2){c.fillStyle=F[0];c.fillRect(0,g.top,(w-680*s)/2,g.hp);c.fillRect(w-(w-680*s)/2,g.top,(w-680*s)/2,g.hp)}
- var tb=c.createLinearGradient(0,0,0,g.top+8);tb.addColorStop(0,dk?"rgba(22,12,36,1)":"rgba(255,249,242,1)");tb.addColorStop(.85,dk?"rgba(22,12,36,1)":"rgba(255,249,242,1)");tb.addColorStop(1,dk?"rgba(22,12,36,0)":"rgba(255,249,242,0)");c.fillStyle=tb;c.fillRect(0,0,w,g.top+8);
- c.fillStyle="rgba(0,0,0,.18)";c.fillRect(0,fy-2,w,5);
- c.fillStyle=F[3];c.beginPath();c.roundRect(-6,fy-8,w+12,14,6);c.fill();c.fillStyle="rgba(255,255,255,.35)";c.fillRect(0,fy-6,w,2.4);
- var sh=c.createLinearGradient(0,fy+6,0,fy+30);sh.addColorStop(0,"rgba(0,0,0,.2)");sh.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=sh;c.fillRect(0,fy+6,w,24)}
+ /* header band in the shop's own colour: title row, framed shop window, score row, counter lip */
+ var b1=dk?"#2a1a42":hexA(F[3],.78),b2=dk?"#1a0f2c":hexA(F[3],.6),bg=c.createLinearGradient(0,0,0,fy);bg.addColorStop(0,b1);bg.addColorStop(1,b2);c.fillStyle=bg;c.fillRect(0,0,w,fy);
+ c.fillStyle="rgba(255,255,255,.07)";for(var i=0;i<w/14+1;i++)c.fillRect(i*14,0,7,fy);
+ var wx=g.x0,wy=g.top,ww=g.ww,hp=g.hp;
+ c.save();c.shadowColor="rgba(0,0,0,.3)";c.shadowBlur=8;c.shadowOffsetY=2;c.fillStyle=dk?"#e8d8a8":"#fff6ea";c.beginPath();c.roundRect(wx-4,wy-4,ww+8,hp+8,14);c.fill();c.restore();
+ c.save();c.beginPath();c.roundRect(wx,wy,ww,hp,11);c.clip();c.fillStyle=F[0];c.fillRect(wx,wy,ww,hp);
+ window.SI_NOLIVE=1;c.save();c.translate(wx,wy-92*g.s);c.scale(g.s,g.s);safeDraw(c,function(){window.siDraw(c,sid,t)});c.restore();window.SI_NOLIVE=0;
+ var gl=c.createLinearGradient(0,wy,0,wy+hp);gl.addColorStop(0,"rgba(255,255,255,.22)");gl.addColorStop(.35,"rgba(255,255,255,0)");gl.addColorStop(1,"rgba(0,0,0,.14)");c.fillStyle=gl;c.fillRect(wx,wy,ww,hp);c.restore();
+ c.strokeStyle=hexA(F[3],.15,0);c.lineWidth=1.5;c.beginPath();c.roundRect(wx,wy,ww,hp,11);c.stroke();
+ /* counter lip + soft shadow onto the play area */
+ c.fillStyle=F[3];c.fillRect(0,fy-6,w,8);c.fillStyle="rgba(255,255,255,.4)";c.fillRect(0,fy-6,w,2);c.fillStyle="rgba(0,0,0,.2)";c.fillRect(0,fy+2,w,2);
+ var sh=c.createLinearGradient(0,fy+4,0,fy+26);sh.addColorStop(0,"rgba(0,0,0,.22)");sh.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=sh;c.fillRect(0,fy+4,w,22)}
 var NOSHIFT={mj1:1,mjd1:1,mj4:1,mjd4:1,order:1,dinner:1};
 function wrap(id,sid){var D=GAMES[id];if(!D||D.__room||!D.draw)return;D.__room=1;var od=D.draw,sh=!NOSHIFT[id];
  if(sh){var oi=D.init,ot=D.tap,om=D.move;D.init=function(G){G.dy=RG(G.w).dy;G.h-=G.dy;return oi&&oi.apply(this,arguments)};if(ot)D.tap=function(G,x,y){return ot.call(this,G,x,y-(G.dy||0))};if(om)D.move=function(G,x,y){return om.call(this,G,x,y-(G.dy||0))}}
  D.draw=function(c,w,h,t,G){var dy=sh?(G.dy||0):0,H=dy?G.h:h,fh=dy?H+dy:h,done=false,of=c.fillRect;
   roomBg(c,w,fh,t,sid,0);
   c.fillRect=function(x,y,ww,hh){if(!done&&x<=0&&y<=0&&ww>=w-1&&hh>=H-1){done=true;return}return of.apply(this,arguments)};
-  window.__HQ=[];if(dy){c.save();c.translate(0,dy);window.__RDY=dy}
-  try{return od.call(this,c,w,H,t,G)}finally{delete c.fillRect;if(dy){window.__RDY=0;c.restore()}roomBg(c,w,fh,t,sid,1);var q=window.__HQ;window.__HQ=null;if(q&&q.length){c.save();c.translate(0,dy?RG(w).hud-42:0);q.forEach(function(a){try{_gh(c,a[0],a[1],a[2])}catch(e){}});c.restore()}}}}
+  window.__HQ=[];var dep=0,os=c.save,orr=c.restore;c.save=function(){dep++;return os.call(c)};c.restore=function(){dep--;return orr.call(c)};
+  if(dy){c.save();c.translate(0,dy);window.__RDY=dy}
+  try{return od.call(this,c,w,H,t,G)}finally{delete c.fillRect;if(dy){window.__RDY=0}
+   /* a game that leaves an unbalanced save() would otherwise leak its clip / state into the header, ribbon and frame */
+   while(dep>0){orr.call(c);dep--}delete c.save;delete c.restore;roomBg(c,w,fh,t,sid,1);var q=window.__HQ;window.__HQ=null;if(q&&q.length){c.save();c.translate(0,dy?RG(w).hud:0);q.forEach(function(a){try{_gh(c,a[0],a[1],a[2])}catch(e){}});c.restore()}}}}
 var _gh=ghud;ghud=function(c,G,a,b){if(window.__HQ){window.__HQ.push([G,a,b]);return}return _gh(c,G,a,b)};
 Object.keys(MAP).forEach(function(id){wrap(id,MAP[id])});
 window.roomBg=roomBg;
@@ -4265,7 +4277,7 @@ var s2=await oref.get(),d2=JSON.parse(JSON.stringify(s2.data()));delete d2.mig;a
 await oref.update({mig:nc});await migSwitch(old,nc)}
 catch(e){try{logErr("mig",e)}catch(x){}}finally{MIGB=0}}
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=174;
+var APPV=175;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function inG(){try{return !!(typeof G!="undefined"&&G)||ovMode=="game"}catch(e){return false}}function chk(){if(shown||!/^https?:/.test(location.protocol)||inG())return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){try{clearTimeout(dqt);if(ref)save(["coins","xp","dq","ac","wk","q"])}catch(e){}setTimeout(function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()},700)};document.body.appendChild(b)}).catch(function(){})}setInterval(function(){var u=document.getElementById("upd");if(u)u.style.display=inG()?"none":""},800);setTimeout(chk,2000);setInterval(chk,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",chk)})();
