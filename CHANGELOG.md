@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v177
+- Cake decorating, gift wrapping, lost pet and pet spa games now fill the play area: the order card moves up, the cake and gift are drawn larger, the bush grid grows and is vertically centered, and the pet spa scene is zoomed with touch input mapped back.
+
 ## v176
 - In-shop games use the whole area between the header and the bottom frame: whack-a-mole holes are spread over the full field, flower pairs cards grow and are centered, the gift-pushing board can grow to 72px cells, and the restaurant order menu and candlelight dinner now sit below the header instead of under it.
 
