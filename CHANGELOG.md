@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v167
+- Growth tea shop: the shop window shows the current boost status (time left or inactive); the item text now explains x2 growth, 5 min per cup, 30 min cap, shared by both players and level-based price.
+
 ## v166
 - Daily window: the dock orders section moved to the bottom, so the title comes first and the close button stays at the top right.
 
