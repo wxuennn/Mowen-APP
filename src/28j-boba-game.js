@@ -3,7 +3,7 @@
 var TEAS=[{n:"红茶奶茶",c:"#b8743c",d:"#8f5428"},{n:"抹茶奶茶",c:"#9cc45a",d:"#78a03c"},{n:"芋泥奶茶",c:"#c9a4de",d:"#a67cc4"},{n:"蜜桃乌龙",c:"#ffb48a",d:"#f08c5c"}],FACE=["🙂","😋","🧑","👩","👧","🧔","😎","👵"];
 WORKG.boba=1;
 function mk(G){var tea=TEAS[Math.floor(G.rnd()*TEAS.length)],p=2+Math.floor(G.rnd()*3),k=G.rnd()<.45?1+Math.floor(G.rnd()*2):0,ic=Math.floor(G.rnd()*3);return{tea:tea,lv:.5+G.rnd()*.3,want:[p,k,ic],face:FACE[Math.floor(G.rnd()*FACE.length)],pat:1,fill:0,have:[0,0,0],items:[],ph:0,sh:0,pts:0,msg:"",mt:0,out:0}}
-function cupBox(G){var w=G.w,h=G.h,cw=Math.min(150,w*.4),ch=cw*1.25;return{x:w/2-cw/2,y:h*.36,w:cw,h:ch,bw:cw*.8}}
+function cupBox(G){var w=G.w,h=G.h,cw=Math.min(G.dy?160:150,w*(G.dy?.42:.4)),ch=cw*1.25;return{x:w/2-cw/2,y:h*(G.dy?.4:.36),w:cw,h:ch,bw:cw*.8}}
 function btns(G){var w=G.w,h=G.h,y=h-92,bw=Math.min(100,(w-48)/3);return[0,1,2].map(function(i){return{x:w/2-bw*1.5-8+i*(bw+8),y:y,w:bw,h:68}})}
 function sealBtn(G){var cb=cupBox(G);return{x:G.w-96,y:cb.y+cb.h*.3,w:84,h:44}}
 function inB(b,x,y){return x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h}

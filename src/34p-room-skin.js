@@ -46,7 +46,7 @@ function wrap(id,sid){var D=GAMES[id];if(!D||D.__room||!D.draw)return;D.__room=1
   c.fillRect=function(x,y,ww,hh){if(!done&&x<=0&&y<=0&&ww>=w-1&&hh>=H-1){done=true;return}return of.apply(this,arguments)};
   window.__HQ=[];var dep=0,os=c.save,orr=c.restore;c.save=function(){dep++;return os.call(c)};c.restore=function(){dep--;return orr.call(c)};
   if(dy){c.save();c.translate(0,dy);window.__RDY=dy}
-  try{return od.call(this,c,w,H,t,G)}finally{delete c.fillRect;if(dy){window.__RDY=0}
+  window.__IG=1;try{return od.call(this,c,w,H,t,G)}finally{window.__IG=0;delete c.fillRect;if(dy){window.__RDY=0}
    /* a game that leaves an unbalanced save() would otherwise leak its clip / state into the header, ribbon and frame */
    while(dep>0){orr.call(c);dep--}delete c.save;delete c.restore;roomBg(c,w,fh,t,sid,1);var q=window.__HQ;window.__HQ=null;if(q&&q.length){c.save();c.translate(0,dy?RG(w).hud:0);q.forEach(function(a){try{_gh(c,a[0],a[1],a[2])}catch(e){}});c.restore()}}}}
 var _gh=ghud;ghud=function(c,G,a,b){if(window.__HQ){window.__HQ.push([G,a,b]);return}return _gh(c,G,a,b)};

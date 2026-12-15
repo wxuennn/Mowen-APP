@@ -3,8 +3,8 @@
 var L=GAMES.latte;if(!L)return;
 function heart(c,cx,cy,s,jit,col){c.fillStyle=col;c.beginPath();c.moveTo(cx,cy+s*.85);c.bezierCurveTo(cx-s*1.35+jit,cy-s*.1,cx-s*.55,cy-s*1.15,cx,cy-s*.3+jit);c.bezierCurveTo(cx+s*.55,cy-s*1.15,cx+s*1.35-jit,cy-s*.1,cx,cy+s*.85);c.fill()}
 L.draw=function(c,w,h,t,G){dsky(c,w,h,[255,236,214],[240,214,180]);
- var cx=w/2,cy=h*.6,R=Math.min(w*.29,112),py=h*.3;
- /* linen placemat */c.save();c.shadowColor="rgba(60,30,10,.25)";c.shadowBlur=14;c.shadowOffsetY=6;rr(c,cx-R-62,cy-R-48,(R+62)*2,(R+48)*2,22,"#f6ead4");c.restore();c.strokeStyle="rgba(190,150,100,.55)";c.lineWidth=1.6;c.setLineDash([5,5]);c.beginPath();c.roundRect(cx-R-54,cy-R-40,(R+54)*2,(R+40)*2,16);c.stroke();c.setLineDash([]);c.strokeStyle="rgba(200,170,130,.18)";c.lineWidth=1;for(var i=0;i<14;i++){c.beginPath();c.moveTo(cx-R-60,cy-R-44+i*((R+44)*2/14));c.lineTo(cx+R+60,cy-R-44+i*((R+44)*2/14));c.stroke()}
+ var cx=w/2,cy=h*.6,R=Math.min(w*.29,112),py=h*.3,ex=G.dy?Math.max(0,Math.min(80,(h-2*R-110)/3)):0;
+ /* linen placemat */c.save();c.shadowColor="rgba(60,30,10,.25)";c.shadowBlur=14;c.shadowOffsetY=6;rr(c,cx-R-62,cy-R-48-ex,(R+62)*2,(R+48+ex)*2,22,"#f6ead4");c.restore();c.strokeStyle="rgba(190,150,100,.55)";c.lineWidth=1.6;c.setLineDash([5,5]);c.beginPath();c.roundRect(cx-R-54,cy-R-40-ex,(R+54)*2,(R+40+ex)*2,16);c.stroke();c.setLineDash([]);c.strokeStyle="rgba(200,170,130,.18)";c.lineWidth=1;for(var i=0;i<14;i++){c.beginPath();c.moveTo(cx-R-60,cy-R-44-ex+i*((R+44+ex)*2/14));c.lineTo(cx+R+60,cy-R-44-ex+i*((R+44+ex)*2/14));c.stroke()}
  /* sugar bowl, spoon and cookie */blob(c,cx-R-30,cy+R+10,16,15,"rgba(0,0,0,.12)");blob(c,cx-R-32,cy+R+4,15,14,"#fff");blob(c,cx-R-32,cy+R+2,10,9,"#f0e2cc");for(i=0;i<3;i++)rr(c,cx-R-40+i*7,cy+R-3+(i%2)*3,6,6,1.5,"#fffdf8");
  /* saucer + cup */blob(c,cx+2,cy+14,R+34,R+26,"rgba(60,30,10,.22)");blob(c,cx,cy,R+30,R+30,"#fbf4ea");blob(c,cx,cy,R+24,R+24,"#fffdf8");c.strokeStyle="rgba(190,160,120,.5)";c.lineWidth=1.4;c.beginPath();c.arc(cx,cy,R+17,0,7);c.stroke();
  rr(c,cx+R+2,cy-12,38,24,12,"#fffdf8");rr(c,cx+R+14,cy-5,18,10,5,"#f0e4d2");blob(c,cx,cy,R+10,R+10,"#fffdf8");blob(c,cx,cy,R+6,R+6,"#f2e6d4");

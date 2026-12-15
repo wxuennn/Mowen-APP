@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v178
+- Gift puzzle gets a framed warehouse mat with a goal line and delivery counter and is centered; lost pet becomes a 3x4 bush grid filling the area; whack-a-mole holes and ring toss shelves are spread over the full field; the latte placemat grows; the bubble tea cup is larger and no longer sits under the teapot.
+
 ## v177
 - Cake decorating, gift wrapping, lost pet and pet spa games now fill the play area: the order card moves up, the cake and gift are drawn larger, the bush grid grows and is vertically centered, and the pet spa scene is zoomed with touch input mapped back.
 
