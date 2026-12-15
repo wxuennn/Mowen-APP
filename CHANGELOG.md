@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v170
+- Shop mini-games are now played inside the shop: the top of every game shows the same panorama as the shop window and the rest is that shop's own floor / counter (about 40 games across cafe, bakery, flower shop, ice cream, boba, dessert, gift, balloon, pet salon, nail salon, jewelry, toy, bookshop, night market, KTV, bowling, board games, mahjong, courts, claw machine, wishing well, piano, restaurant).
+- Latte art game redrawn as a real cafe counter (linen mat, saucer and cup, steam, milk pitcher that pours, order ticket).
+
 ## v169
 - Growth tea is now a bag item: buy any number at the tea shop (12 coins), the bag shows the count, and tapping a growing plot offers "use tea" which skips 25% of that crop's growth time. The old timed x2 boost and 30 minute cap are gone.
 
