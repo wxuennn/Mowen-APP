@@ -8,7 +8,7 @@ var vd=(MYAC.vs||"")==v.k;o.push({e:v.e,t:vd?"今天的来访者已经收到你�
 if(e){var ed=(MYAC.ev||"")==e.k;if(!ed)o.push({e:e.e,t:"天上出现了"+["流星","彩虹","旅行商队"][e.ty]+"，去找找看",go:{x:e.x,y:e.y+40,a:null},hot:1})}
 return o}
 function todayCard(){var it=todayItems(),h='<div class="hsec">📣 今日动态</div><div class="card2 tdy">';it.forEach(function(x,i){h+='<div class="tdr'+(x.hot?" hot":"")+'"><span class="tde">'+x.e+'</span><span class="tdt">'+x.t+"</span>"+(x.go?'<button class="ch tdg" data-td="'+i+'">去看看</button>':"")+(x.act?'<button class="ch tdg" data-h="'+x.act+'">'+x.al+"</button>":"")+"</div>"});return h+"</div>"}
-function todayN(){var n=0;if(CODE&&goalIsDone()&&!goalPhotoTaken())n++;v=visitor(),e=evnt();if((MYAC.vs||"")!=v.k)n++;if(e&&(MYAC.ev||"")!=e.k)n++;if(MYAC.dl!=iso()&&dayDeal())n++;return n}
+function todayN(){var n=0;if(CODE&&goalIsDone()&&!goalPhotoTaken())n++;var v=visitor(),e=evnt();if((MYAC.vs||"")!=v.k)n++;if(e&&(MYAC.ev||"")!=e.k)n++;if(MYAC.dl!=iso()&&dayDeal())n++;return n}
 function phBadge(){var el=$("emb");if(!el)return;var s=el.querySelector(".bdg"),n=0;if(!n){if(s)s.remove();return}if(!s){s=document.createElement("s");s.className="bdg";el.appendChild(s)}s.textContent=n}
 setInterval(function(){try{phBadge()}catch(e){}},2000);
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-td]");if(!b)return;var x=todayItems()[+b.dataset.td];if(!x||!x.go)return;closeOv();if(sc!="w"){toast("先回到小镇地图，再去找 TA 吧");return}camFree=null;tgt={x:x.go.x,y:x.go.y,a:x.go.a};toast("出发～走到那里点一下就行")},true);

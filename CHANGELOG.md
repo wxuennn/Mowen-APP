@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v179
+- Copying the room code or the problem report now falls back to a hidden text field when the browser refuses clipboard access, and only says "copied" when it really worked (before, a refused write showed "copied" anyway and logged an unhandled error).
+- Damaged farm plots or crops this version does not know (for example planted by a partner on a newer version) are ignored when syncing, so they can no longer break the world rendering every frame.
+- Piano no longer throws if it is stepped, drawn or finished before a song was chosen.
+- Minor cleanup: a leaked global in the today badge and a duplicate shop catalog key.
+
 ## v178
 - Gift puzzle gets a framed warehouse mat with a goal line and delivery counter and is centered; lost pet becomes a 3x4 bush grid filling the area; whack-a-mole holes and ring toss shelves are spread over the full field; the latte placemat grows; the bubble tea cup is larger and no longer sits under the teapot.
 
