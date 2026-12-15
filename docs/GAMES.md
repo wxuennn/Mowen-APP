@@ -1,87 +1,94 @@
 # Game catalog
 
-Compiled from the shop data in `index.html`. (In-game names and text are Chinese; English glosses are given here.) Every game has a high score and 1–3 stars, beating your record earns bonus coins, and the partner's screen shows what you are playing and where.
+The map has **60 shops** and **102 playable game modes** (solo, duo and film variants). In-game names and text are Chinese; English glosses are given here. The table is checked against the shop data in `src/` when the game is released.
 
-## 👤 Solo mini-games
-Playable any time; no need to wait for your partner.
+## Rules that apply everywhere
 
-| Place | Area | Game | How it plays |
+- Every game has an entry fee: 5 coins solo, 8 coins duo, 12 coins for the long scene activities (cinema, ferris wheel, concerts and similar). Playing with a pet is free.
+- Coins come from **work**: shop jobs, farm harvests, and the work games (latte art, catch the bread, memory bouquet, ice-cream stack, bubble-tea making), which pay coins. All other mini-games turn their score into **closeness** (affection) instead; a duo game gives x2. The closeness bonus of one game has a 10-minute cooldown.
+- Beating your own record adds a bonus, and every game shows 1–3 stars.
+- Joint decisions (spending a shared item, starting a duo game) need the partner to accept.
+- Duo games wait for both players and publish the result together; a pause menu on the close button lets you continue, restart, finish with the score, or quit.
+- Endless arcade games (whack-a-mole, catch, lantern, kite, marshmallow, piano, gem cutting, mini golf, boat surf) have no countdown, 3 lives, and get harder over time.
+
+## Shops
+
+| Shop | Area | Games and activities | Jobs |
 |---|---|---|---|
-| ☕ Cafe | Market | ☕ Latte art | Tap when the ring overlaps the dashed circle to pour a perfect heart |
-| 💐 Florist | Market | 💐 Memory bouquet | Remember the order in which the flowers light up |
-| 🥐 Bakery | Market | 🥐 Catch the bread | Swipe left and right to catch fresh bread |
-| 🍦 Ice-cream truck | Market | 🍦 Ice-cream stack | Scoops sway; time your tap to stack them high |
-| 🧸 Claw machine | Park | 🧸 Claw machine | Aim and drop the claw; prizes turn into coins |
-| 🎰 Lucky wheel | Park | 🎟️ Scratch cards | Scratch 4 cards; 3 matching symbols win |
-| 🎯 Ring toss | Park | 🫧 Bubble match | Connect same-colored bubbles to pop them; rainbow bubbles clear the screen |
-| 🏕️ Campsite | West | 🍡 Roast marshmallow | Tap when it is golden |
-| 🧺 Picnic lawn | West | 🪁 Kite flying | Tap to rise, collect stars, dodge birds |
-| 🎻 Music pavilion | West | 🎹 Piano | Pick a real song; tap the key when a note hits the line (endless: it loops and speeds up; empty taps are misses) |
-| 🎠 Small playground | West | 🔨 Whack-a-mole | Gold mole +5, avoid bombs |
-| 🚣 Lakeside cabin | West | 🎣 Fishing master | Hold to raise the green bar, release to lower it, keep it over the fish |
-| 🌸 Flower field | East | 🃏 Flower pairs | Flip cards to match flowers; gold cards add time |
-| ⛳ Mini golf | East | ⛳ Mini golf | Tap when the power marker is in the green zone; sink the ball in 3 holes |
-| 🏹 Archery range | East | 🏹 Archery practice | 6 arrows; bullseyes earn coins |
-| 🎠 Carousel | East | 🐶 Dog run | Tap to jump, double jump allowed, balloons let you fly |
-| 🎈 Hot-air balloon | East | 🐻 Cloud hop | Drag to move, bounce up the clouds, watch out for birds |
+| ☕ Cafe | Work | Latte art (solo, pays coins) | 5 jobs, Lv.1–35 |
+| 🥐 Bakery | Work | Catch the bread (solo, pays coins) | 5 jobs, Lv.1–40 |
+| 🍦 Ice-cream truck | Work | Ice-cream stack (solo, pays coins) | 2 jobs, Lv.1–9 |
+| 🧋 Bubble-tea shop | Work | Bubble-tea making (solo, pays coins) | 3 jobs, Lv.1–12 |
+| 🍱 Bento shop | Work | — | 3 jobs, Lv.1–10 |
+| 🍜 Noodle shop | Work | — | 4 jobs, Lv.1–50 |
+| 🍫 Chocolate workshop | Work | — | 5 jobs, Lv.1–45 |
+| 🧋 Magic tea shop | Work | Buy growth tea (12 coins, goes into the bag) | — |
+| 💐 Florist | Date | Memory bouquet, Flower pairs (solo; the bouquet game pays coins) | 4 jobs, Lv.1–25 |
+| 🎬 Cinema | Date | Romance, comedy, adventure and daily films (duo, choose a genre) | — |
+| 🍽️ Date restaurant | Date | Ordering, candlelight dinner, mind-reading quiz (duo) | — |
+| 📸 Photo booth | Date | Instant photo (duo) | — |
+| ♨️ Hot spring | Date | Duo hot spring | — |
+| 🏮 Night market | Date | Skewer grilling (solo and duo), lantern picking | — |
+| 🍰 Dessert shop | Date | Cake decorating (solo), decorating contest (duo) | — |
+| 🎈 Balloon stall | Date | Balloon inflating (solo and duo), bubble match (solo) | — |
+| 🧸 Claw machine | Solo | Claw machine | — |
+| 🎰 Lucky wheel | Solo | Scratch cards | — |
+| 🎯 Ring toss | Solo | Ring toss | — |
+| ⛳ Mini golf | Solo | Mini golf | — |
+| 🏹 Archery range | Solo | Archery practice (solo), archery duel (duo) | — |
+| 🎹 Piano room | Solo | Piano (pick a real song) | — |
+| 🪁 Kite hill | Solo | Kite flying | — |
+| 🍡 Marshmallow house | Solo | Roast marshmallow | — |
+| 🏕️ Campsite | Together | Campfire chat (duo) | — |
+| 🧺 Picnic lawn | Together | Lawn picnic (duo) | — |
+| 🎻 Music pavilion | Together | Concert (duo) | — |
+| 🎨 Art studio | Together | Shared drawing board, draw and guess (duo) | — |
+| 🐺 Werewolf house | Together | Werewolf (duo with bots, or solo vs bots) | — |
+| ⭐ Star-race park | Together | Star race (duo) | — |
+| 🔨 Whack-a-mole park | Together | Whack-a-mole (solo, endless) | — |
+| 🐉 Dragon-boat dock | Together | Dragon-boat rhythm (duo) | — |
+| 🎡 Ferris wheel | Viewpoints | Sunset ride (duo) | — |
+| 🎆 Fireworks station | Viewpoints | Watch fireworks (duo) | — |
+| 🚣 Lakeside cabin | Viewpoints | Fishing master, boat surf (solo), boat race (duo) | 2 jobs, Lv.1–5 |
+| 🌸 Flower field | Viewpoints | Flower photo (duo) | — |
+| 🔭 Observatory | Viewpoints | Stargazing (duo) | — |
+| 🎋 Wishing tree | Viewpoints | Hang a wish card (5 coins), shake the tree (15 coins) | — |
+| 🎠 Carousel | Viewpoints | Carousel ride (duo) | — |
+| 🌳 Park | Viewpoints | Swing, bench sunset (duo) | — |
+| 🎈 Hot-air balloon | Viewpoints | Balloon tour (duo) | — |
+| ⛲ Wishing well | Viewpoints | Coin wish (solo and duo) | — |
+| 🎠 Cloud park | Fun | Dog run, cloud hop (solo) | — |
+| 🌿 Hedge-maze garden | Fun | Maze treasure (solo), maze race (duo) | — |
+| 🐠 Aquarium | Fun | Fish feeding, dolphin hoops (solo), dolphin show (duo) | — |
+| 🎤 Karaoke house | Fun | Pitch-following solo, duet (duo) | — |
+| 🎳 Bowling alley | Fun | Bowling (solo), bowling duel (duo) | — |
+| ✈️ Board-game room | Fun | Ludo (solo vs bots, duo) | — |
+| 🀄 Mahjong house | Fun | Mahjong, quick or east round (solo vs bots, or paired up) | — |
+| 🏸 Badminton hall | Fun | Badminton practice (solo), badminton (duo) | — |
+| 🏀 Basketball court | Fun | Slingshot basketball (solo), shoot-out (duo) | — |
+| 🎁 Gift shop | Shopping | Gift wrapping, gift-box pushing (solo and duo) | — |
+| 🛁 Pet salon | Shopping | Pet spa, lost pet (solo; lost pet also duo) | — |
+| 📚 Bookshop | Shopping | Shelving books (solo and duo) | — |
+| 💅 Nail salon | Shopping | Nail art (solo and duo) | — |
+| 👗 Boutique | Shopping | Outfits and hats for characters and pets | — |
+| 💍 Jewellery shop | Shopping | Gem cutting (solo and duo) | — |
+| 🧩 Toy shop | Shopping | Block puzzle (solo and duo) | — |
+| 🐾 Pet-supply shop | Shopping | Adopt a pet, buy food and accessories | — |
+| 🐾 Pet house | Utility | Look after and play with your pets (play fetch is free) | — |
 
-Also endless arcade games (whack-a-mole, catch, lantern, kite, marsh, piano): no countdown, 3 lives, and difficulty keeps rising.
+## Jobs
 
-## 👥 Duo activities
-Tap "invite TA"; once the partner accepts you play together. Draw-and-guess, werewolf, star race, dragon-boat rhythm, mind-reading quiz and duo archery are real contests; the rest are short shared animations.
+- Up to 3 jobs can run at the same time, one per shop. Each has its own progress bar; come back and tap collect, or let your partner collect it for you.
+- Goods-making jobs can be started as x1 / x3 / x5 batches (more goods and coins, shorter wait per item).
+- Jobs unlock with level (each job uses its product level, from Lv.1 to Lv.50) and the pay scales with level. Finished goods go into the shared warehouse; ship orders and dock orders turn them into coins.
 
-| Place | Area | Activity | Description |
-|---|---|---|---|
-| 🎬 Cinema | Park | 🎬 Romance | Watch a romantic film together |
-| 🎬 Cinema | Park | 😂 Comedy | Laugh until it hurts |
-| 🎬 Cinema | Park | 🚀 Adventure | An interstellar adventure |
-| 🎬 Cinema | Park | 🎞️ Daily films | Three extra films that rotate every day |
-| 🍽️ Date restaurant | Market | 🕯️ Candlelight dinner | Enjoy a romantic dinner |
-| 🍽️ Date restaurant | Market | 💞 Mind reading | Guess how TA will choose |
-| 🎡 Ferris wheel | Park | 🎡 Sunset ride | From daylight to starry sky |
-| 🎆 Fireworks | Park | 🎆 Watch fireworks | Fireworks seen from a hillside |
-| 📸 Photo booth | Park | 📸 Instant photo | Click, and keep today |
-| 🏕️ Campsite | West | 🔥 Campfire chat | Roast marshmallows and talk |
-| 🧺 Picnic lawn | West | 🧺 Lawn picnic | Fly a kite, soak up the sun |
-| 🎻 Music pavilion | West | 🎻 Concert | Listen to a show together |
-| 🎠 Small playground | West | ⭐ Star race | 45 seconds, who grabs more |
-| 🚣 Lakeside cabin | West | 🛶 Dragon boat | Paddle to the drumbeat together |
-| 🌸 Flower field | East | 🌸 Flower photo | Take a photo in the flowers |
-| ♨️ Hot spring | East | ♨️ Duo hot spring | Soak while snow drifts down |
-| 🔭 Observatory | East | 🔭 Stargazing | Connect stars into a heart |
-| 🏹 Archery range | East | 🎯 Duo archery | Compete at the same time |
-| 🎠 Carousel | East | 🎠 Carousel | Go round and round together |
-| 🎈 Hot-air balloon | East | 🎈 Balloon tour | Rise and see the whole view |
-| Park | Park | 🎠 Swing | Tap at the top of the swing to go higher; stay in rhythm to score |
-| Park | Park | 🪑 Bench sunset | A quiet little theatre |
-| Park | Park | 🎨 Shared drawing board | Draw together; tap ✓ to save the work to the album |
-| Park | Park | 🖍️ Draw and guess | Take turns drawing and guessing, 6 rounds |
-| Park | Park | 🐺 Werewolf | 6 players (2 wolves, 2 villagers, seer, doctor); bots fill empty seats; also a solo vs-bots table |
-| Restaurant | Market | 🍽️ Ordering | Each orders up to 5 dishes with their own coins; picking the same dish gives a bonus |
+## Other things to spend coins on
 
-## 🛎 Part-time jobs
-After tapping "start" you can leave and do other things, then come back to collect. Only one job at a time.
+- 🧋 Growth tea (12 coins, grows with level): x2 growth speed for 5 minutes per cup, stackable up to 30 minutes.
+- 🎋 Wish card (5 coins, closeness +2) and tree shake (15 coins, lottery).
+- 👗 Boutique: 24 recolourable outfits, hats and capes; they also appear on your partner's screen.
+- 🐾 Pet supplies: pets, food (each pet has its own favourites) and accessories.
 
-| Place | Area | Job | Notes |
-|---|---|---|---|
-| ☕ Cafe | Market | ☕ Americano | 20 s, earns 20 coins |
-| ☕ Cafe | Market | 🥛 Latte art | 45 s, earns 50 coins |
-| 💐 Florist | Market | 💐 Wrap a bouquet | 30 s, earns 35 coins |
-| 💐 Florist | Market | 🌷 Flower stall | 60 s, earns 80 coins |
-| 🥐 Bakery | Market | 🥐 Bake bread | 25 s, earns 28 coins |
-| 🥐 Bakery | Market | 🎂 Bake a cake | 60 s, earns 75 coins |
-| 🚣 Lakeside cabin | West | 🎣 Lake fishing | 25 s, earns 22 coins |
+## Daily extras
 
-## 🛍 Spending and lottery
-| Place | Area | Item | Cost |
-|---|---|---|---|
-| 🎰 Lucky wheel | Park | 🎰 One spin | 20 coins, lottery |
-| 🎯 Ring toss | Park | 🎯 Ring toss | 15 coins, lottery |
-| 🧋 Magic tea shop | Market | 🍵 Growth-boost tea (5 min) | 40 coins |
-| 🎋 Wishing tree | East | 🎋 Hang a wish card | 5 coins, affection +2 |
-| 🎋 Wishing tree | East | 🎁 Shake the tree | 15 coins, lottery |
-| ⛳ Mini golf | East | ⛳ Play a round | 15 coins, lottery |
-
-Also: 🏮 **night-market lantern picking** (inside the night market shop). Pier fishing was removed; the pier is now the shipping dock (see CHANGELOG v65).
-
-A **daily visitor** appears on the map and changes every 3 hours; tap it for a few coins.
+A **daily visitor** appears on the map and changes every 3 hours; tap it for a few coins. Three extra films rotate every day, one shop has a daily deal, and one crop is the lucky crop (x2 harvest).

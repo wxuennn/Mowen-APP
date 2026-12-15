@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v182
+- Docs refreshed to match the game: README feature counts (44 crops, 60 shops, 102 game modes), a game catalog rebuilt per shop, farming levels and growth tea, entry fees and work-game coin rules, parallel jobs, the one-window-at-a-time rule, and new screenshots.
+- Added the stress tests (random taps and exclusive-popup checks) to `tests/` and the touch flow test to CI.
+
 ## v181
 - Fix: tapping a field plot while standing right next to it (after closing its menu) did nothing because the tap hit the player; plot taps now take priority and open the menu at once when already in range.
 

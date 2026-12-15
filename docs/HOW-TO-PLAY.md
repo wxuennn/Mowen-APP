@@ -33,11 +33,11 @@ Characters never walk into water; just follow the paths and grass.
 3. When ripe, tap to harvest and get coins and XP.
 4. Time keeps running while the game is closed; just harvest when you come back.
 
-| Crop | Unlock level | Crop | Unlock level |
-|---|---|---|---|
-| 🌾 Rice, 🥕 Carrot | 1 | 🍓 Strawberry | 4 |
-| 🍅 Tomato, 🌻 Sunflower | 2 | 🫐 Blueberry, 🥥 Coconut | 5 |
-| 🍌 Banana, 🌽 Corn | 3 | 🎃 Pumpkin / 🍉 Watermelon | 6 / 7 |
+There are **44 crops** across levels 1–50: rice and carrot at Lv.1, then fruit, vegetables, flowers and finally rare crops such as the star fruit and the golden rice ear. Later crops always pay at least as much per hour as earlier ones. Check the crop menu for each crop's cost, growing time and value; a 🍀 lucky crop of the day gives x2 harvest.
+
+- **Growth tea** (tea shop, 12 coins, kept in the bag): tap a growing plot and use a cup for x2 growth speed for 5 minutes (up to 30 minutes stacked); progress never jumps back when it runs out.
+- **Levels**: harvesting and doing things gives XP. Every level has a reward (coins, a title, closeness) and unlocks crops, shop jobs and challenges. Titles range from "新手农夫" (beginner farmer) to "茉温之星" (star of Mowen).
+- Tapping a plot while you stand next to it opens its menu at once.
 
 ## 4. Our home
 
@@ -60,8 +60,10 @@ Each shop offers several things:
 See the [game catalog](GAMES.md) for the full list.
 
 ### Common mini-game rules
-- A 3-second countdown precedes each game; tap ✕ at the top right to quit any time.
-- Scores give 1–3 stars, more stars means more coins; beating your own record gives +5 coins.
+- Games cost a small entry fee (5 coins solo, 8 duo, 12 for the long scenes). Inside a shop the game is drawn in that shop: the top shows the shop window, then the score row, then the play area.
+- A 3-second countdown precedes each game; the ✕ / pause button at the top right lets you continue, restart, finish with your score or quit.
+- Scores give 1–3 stars. Work games (latte art, catch the bread, memory bouquet, ice-cream stack, bubble tea) pay coins; every other game turns its score into closeness instead, and beating your own record gives a bonus.
+- Only one window is open at a time; requests from TA that arrive while you play wait until the game ends.
 - What you are playing and where is shown on TA's screen, with an "want to join?" prompt.
 - Some arcade games are endless: no countdown, 3 lives, and difficulty keeps rising.
 
@@ -103,7 +105,7 @@ What TA is doing, where they are and their weather are visible above their head 
 
 ## 8. Coins and affection
 
-- **Coins** are shared by both of you; they come from harvests, jobs, mini-games and quests, and are spent on seeds, furniture and shops.
+- **Coins** are shared by both of you; they come from harvests, shop jobs, the work games, orders and quests, and are spent on seeds, game entry fees, furniture, outfits, pets and shops.
 - **Affection** only grows by doing things together: daily check-in, answering the question, letters, duo activities, interactions, wishes. Every 20 points is a level, with titles from "Acquaintances" up to "Soulmates".
 
 ## 9. What to do each day (5-minute version)
@@ -132,6 +134,6 @@ What TA is doing, where they are and their weather are visible above their head 
 - ⛳ Mini golf: watch the power bar at the bottom and tap when the marker is in the green zone; the landing marker is shown live.
 
 ## Jobs
-- Both of you can each do a different job at the same time without affecting each other; the countdown ticks every second.
+- Up to 3 jobs can run at once (one per shop), and your partner can run theirs in parallel; the countdown ticks every second. Goods jobs can be started as x1 / x3 / x5 batches.
 - When finished, a ✅ bubble appears on the shop roof (like ripe crops); go back to that shop and tap "collect".
-- The small label at the top left always shows what you and TA are doing right now.
+- The small label at the top left always shows what you and TA are doing right now. Your partner can collect your finished jobs for you.

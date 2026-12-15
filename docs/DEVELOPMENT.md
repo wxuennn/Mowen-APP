@@ -66,10 +66,15 @@ GAMES.mygame = {
 };
 ```
 
-2. Attach it to a shop in the `ADD` object: `wheel:[D("Game name","🎮","mygame","one-line description")]`.
+2. Attach it to a shop in the `ADD` object (`src/34-fishing-master.js`): `wheel:[D("Game name","🎮","mygame","one-line description")]`.
 3. Call `gmFinish(G)` when it ends; track points in `G.score`, spawn particles with `fxp(G,x,y,color)`, play a cue with `snd("coin")`.
-4. Do not draw emoji with a translucent `fillStyle` (the engine compensates, but an opaque style is safer).
-5. Avoid these names for custom `G` fields: `last t w h score pops par ended rnd def id duo`.
+4. To play it inside the shop (shop-window panorama at the top, score row, play area below), add `mygame:"shopid"` to `MAP` in `src/34p-room-skin.js`; use `NOSHIFT` for full-screen board games and `ZOOM` to enlarge a game inside its area. Work games that should pay coins go into `WORKG` (every other game turns coins into closeness) and games that cost nothing into `GMFREE` (`src/21f-game-fee.js`).
+5. Do not draw emoji with a translucent `fillStyle` (the engine compensates, but an opaque style is safer).
+6. Avoid these names for custom `G` fields: `last t w h score pops par ended rnd def id duo`.
+
+## One window at a time
+
+`src/34q-exclusive-ui.js` makes sure only one popup is open at once: opening a modal closes the crop/plot popup, the emoji bar and decorate mode; crop/plot popups refuse to open over a modal or a running game; modals and partner requests that arrive during a game are queued and replayed afterwards. New popups should go through `ov()` so they get this for free.
 
 ## Testing
 
@@ -80,7 +85,11 @@ node tests/flow-logic.js      # farming / jobs / interaction requests
 node tests/flow-touch.js      # real touch on plots and doors
 node tests/flow-duo.js        # mocked partner: draw-and-guess sync, werewolf guest, encryption
 node tests/screenshots-ui.js  # screenshots of each screen
+node tests/stress-monkey.js 390x780 300   # random taps, rapid taps and invariant checks (coins, inventory, plots)
+node tests/stress-exclusive.js            # popups never open on top of each other
 ```
+
+Other flow tests (`tests/flow-*.js`: bag, orders, shared warehouse, interiors, pets, costumes, sports, path, seats, layout, migrate, time travel) are listed in `.github/workflows/test.yml`, which also runs the build check and the Firestore rules tests.
 
 `tests/mock-claude-runtime.js` mocks `claude.use("user"|"db"|"room"|"downloads")` in memory.
 
@@ -112,7 +121,7 @@ Examples: `feat(album): add shared photo album`, `fix(games): prevent HUD pills 
 ## Known limitations
 
 - Optional end-to-end encryption (AES-GCM, key derived from a shared passphrase with PBKDF2) covers free-text fields only (`ENCF` in `index.html`); photos, ledger amounts and game state are stored in plain text. Without the passphrase set, everything is plain text.
-- Album photos are compressed to JPEG and stored inside database documents; only the latest 30 are loaded.
+- Album photos are compressed to JPEG and stored inside database documents; the newest 60 load first (search loads everything).
 - Weather is random, not real.
 - Opening the Artifact requires a Claude login; use the GitHub Pages site for friends without Claude (see the [roadmap](ROADMAP.md) for dedicated hosting).
 

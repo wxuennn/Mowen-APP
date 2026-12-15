@@ -2,7 +2,7 @@
 
 > 🌐 Play online: https://wxuennn.github.io/Mowen-APP/ (sign in with Google; your little home is saved automatically)
 
-A mobile-first management game for couples: farm together, decorate your home, stroll through the amusement park, play 39 mini-games, keep a shared ledger, write letters and store photos.
+A mobile-first management game for couples: farm together, decorate your home, stroll through the amusement park, play over 100 mini-game modes, keep a shared ledger, write letters and store photos.
 Watercolor style, portrait phone layout, and two people on two phones stay in sync in real time. (The in-game text is Chinese.)
 
 <p>
@@ -26,13 +26,13 @@ Artifact version: <https://claude.ai/artifact/24Y9dPvfcNG3rCyKsyxQeY> (requires 
 
 ## Features
 
-- 🌱 **Farming**: 11 crops, watering, level unlocks, growth continues offline
+- 🌱 **Farming**: 44 crops over levels 1–50, watering, growth tea, level rewards and titles, growth continues offline
 - 🏠 **Home**: modern warm-wood style, furniture placement, wallpaper and flooring
-- 🎡 **Park and shops**: 27 shops, part-time jobs, spending, lottery
-- 🎮 **39 mini-games**: solo and duo, high scores, star ratings, partner visible in real time
+- 🎡 **Park and shops**: 60 shops, parallel part-time jobs, shared warehouse, ship and dock orders, treats
+- 🎮 **102 game modes**: solo and duo, played inside the shop that hosts them, high scores, star ratings, partner visible in real time
 - 💞 **Couple interactions**: hugs and kisses (partner must accept), "miss you", emotes, partner location and status
 - 📱 **Our phone**: ledger, mailbox (time capsule), daily question, anniversaries, album, weekly recap, wish list, love journal
-- 🐾 **Pets**, **sky and weather**, **minimap**, **adjustable display size**
+- 🐾 **Pets** (adopt, feed, dress up, play), **boutique outfits**, **background music**, **sky and weather**, **minimap**, **adjustable display size**
 - 🎲 **Daily variety**: shop deals, lucky crop, restaurant special, sky events, real-calendar seasonal decor
 - 🔐 **Optional encryption**, 📦 data export / delete, 📲 installable (PWA) with notifications
 
@@ -41,6 +41,7 @@ Artifact version: <https://claude.ai/artifact/24Y9dPvfcNG3rCyKsyxQeY> (requires 
 ```bash
 npm i playwright && npx playwright install chromium
 node tests/smoke-games.js
+node tests/stress-monkey.js 390x780 300   # random and rapid taps with invariant checks
 ```
 
 See the [development guide](docs/DEVELOPMENT.md) for details.
