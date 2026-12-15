@@ -19,7 +19,7 @@ if(tgt&&tgt.parentNode){var b=document.createElement("button");b.className="ch";
 var bgb=$("bgb");if(bgb)bgb.onclick=bagUI;setInterval(bgBadge,1500);
 /* daily: orders section */
 var _daily=daily;daily=function(){_daily();var box=$("box"),n=ordReady(),sec=document.createElement("div");sec.innerHTML='<div class="hsec">🚢 码头订单</div><div class="ent"><b>'+(n?"有 "+n+" 张订单可以交货 ✅":"看看船上的货单")+'</b><button class="'+(n?"btn":"ch")+'" id="dyo">查看订单</button></div>';
-var x=box.querySelector("#x");if(x&&x.parentNode===box)box.insertBefore(sec,x.parentNode===box?x:null);else box.appendChild(sec);
+var x=box.querySelector("#x");box.appendChild(sec);
 var bt=sec.querySelector("#dyo");if(bt)bt.onclick=function(){whUI("o")}};
 $("dyb").onclick=function(){em.style.display="none";daily()};
 if(typeof dyBadge=="function")dyBadge();

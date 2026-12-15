@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v166
+- Daily window: the dock orders section moved to the bottom, so the title comes first and the close button stays at the top right.
+
 ## v165
 - Game pause button is drawn as two bars and the help button as a bold "?", both centered in their circles with matching style.
 
