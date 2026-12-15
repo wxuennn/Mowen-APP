@@ -22,7 +22,7 @@ cat["nails/solo"]=GI("nails","情侣美甲","💅","照着色卡给 5 个指甲�
 cat["gemcut/solo"]=GI("gemcut","宝石切割","💎","指针到亮区时切下一刀","solo");cat["gemcutd/duo"]=GI("gemcutd","宝石切割赛","💎","两个人合计总分","duo");
 cat["dolphin/solo"]=GI("dolphin","海豚跳圈","🐬","让海豚准确穿过飘来的圈","solo");cat["dolphind/duo"]=GI("dolphind","海豚表演赛","🐬","两个人合计总分","duo");
 cat["bbq/solo"]=GI("bbq","夜市烤串","🍢","金黄时翻面装盘，别烤焦","solo");cat["bbqd/duo"]=GI("bbqd","烤串大作战","🍢","两个人一起开档，合计总分","duo");
-cat["maze/solo"]=GI("maze","迷宫寻宝","🌿","点一格自动走过去，拿齐星星走出大门","solo");cat["mazed/duo"]=GI("mazed","迷宫竞速","🌿","同一座迷宫，两个人比谁拿得多","duo");
+cat["maze/solo"]=GI("maze","迷宫寻宝","🌿","迷雾中自己找路，拿齐星星走出大门","solo");cat["mazed/duo"]=GI("mazed","迷宫竞速","🌿","同一座迷宫，两个人比谁拿得多","duo");
 cat["boatrun/solo"]=GI("boatrun","小船冲浪","⛵","左右划船躲石头，捞鱼和星星","solo");cat["boatrund/duo"]=GI("boatrund","小船竞渡","⛵","同一条河道，两个人合计总分","duo");
 cat["lostpet/solo"]=GI("lostpet","寻找走失的小宠物","🔎","翻灌木丛，按冷热提示找到小动物","solo");cat["lostpetd/duo"]=GI("lostpetd","一起找宠物","🔎","同一批灌木，合计找回的分数","duo");
 cat["boba/solo"]=GI("boba","奶茶调制","🧋","倒茶、加料、封杯 · 💼 打工赚金币","solo");cat["gsoko/solo"]=GI("gsoko","搬礼物","📦","把礼物盒推到目标位置，共 3 关","solo");cat["gsokod/duo"]=GI("gsokod","搬礼物竞赛","📦","两人各搬一遍，合计总分","duo");

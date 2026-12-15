@@ -6,7 +6,7 @@ chef:{n:"厨师帽",e:"👨‍🍳",cost:25,f:function(x,y,m,t){var hy=hyOf(y,m,
 bunny:{n:"兔耳",e:"🐰",cost:35,f:function(x,y,m,t){var hy=hyOf(y,m,t),w=Math.sin(t*3)*2;blob(g,x-8+w,hy-26,5,15,"#fff4f0");blob(g,x+8-w,hy-26,5,15,"#fff4f0");blob(g,x-8+w,hy-26,2.5,10,"#ffb3c7");blob(g,x+8-w,hy-26,2.5,10,"#ffb3c7")}},
 halo:{n:"天使光环",e:"😇",cost:50,f:function(x,y,m,t){var hy=hyOf(y,m,t)+Math.sin(t*3)*2;g.strokeStyle="#ffd84a";g.lineWidth=4;g.shadowColor="#ffe98a";g.shadowBlur=10;g.beginPath();g.ellipse(x,hy-24,13,4,0,0,7);g.stroke();g.shadowBlur=0}},
 cape:{n:"英雄披风",e:"🦸",cost:60,b:function(x,y,m,t){var sw=Math.sin(t*(m?11:2.4))*(m?5:2);poly(g,[[x-12,y-34],[x+12,y-34],[x+19+sw,y-4],[x-19+sw,y-4]],"#e8344a");poly(g,[[x-12,y-34],[x+12,y-34],[x+13+sw*.6,y-26],[x-13+sw*.6,y-26]],"#c01f38")}},
-scarf:{n:"红围巾",e:"🧣",cost:25,f:function(x,y,m,t){var bob=bobOf(m,t);rr(g,x-12,y-33-bob,24,7,3,"#e8344a");rr(g,x+4,y-31-bob,7,16+Math.sin(t*3)*2,3,"#c01f38")}},
+scarf:{n:"红围巾",e:"🧣",cost:25,f:function(x,y,m,t){var bob=bobOf(m,t);rr(g,x-11,y-30-bob,22,6,3,"#e8344a");g.fillStyle="rgba(255,255,255,.3)";g.fillRect(x-9,y-28-bob,18,1.2);rr(g,x+3,y-27-bob,6.5,15+Math.sin(t*3)*2,3,"#c01f38")}},
 wings:{n:"天使翅膀",e:"🪽",cost:70,b:function(x,y,m,t){var f=Math.sin(t*(m?9:3))*3;for(var s=-1;s<=1;s+=2){g.fillStyle="#fff";g.strokeStyle="rgba(120,120,160,.35)";g.lineWidth=1.2;g.beginPath();g.moveTo(x+s*6,y-34);g.quadraticCurveTo(x+s*(34+f),y-52,x+s*(30+f),y-22);g.quadraticCurveTo(x+s*18,y-28,x+s*6,y-24);g.fill();g.stroke()}}}
 };
 function bobOf(m,t){return m?Math.abs(Math.sin(t*11))*4:Math.sin(t*2)*1.2}

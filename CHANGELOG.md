@@ -2,6 +2,16 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v164
+- Mini-game UI: pause/close buttons no longer overlap; every solo game now shows its how-to screen before starting (duo games show it during the countdown).
+- Ice cream stacking scrolls the camera; boba toppings drop instantly; pet spa trimming is now a scissors-drag task; cake toppings sit on a ring with a next-slot hint; balloon game redrawn.
+- Gift pushing: no undo/arrow pad, keyboard support, auto-restart on dead ends.
+- Fish feeding redesigned (each fish wants a specific food, limited stock, puffer fish refuses); dolphin hoops redesigned (hold to aim a dotted arc, release to jump, hoops bob); maze now has fog of war and manual steering.
+- Piano: audition button and five more songs. Cinema: choose a genre, a random film of that genre plays.
+- Pets get a refreshed look and new accessories; hooded costumes no longer cover the face; boutique list keeps its scroll position.
+- 14 shop previews redrawn as unique animated scenes (balloon stall, night market, hot spring, carousel, observatory, flower field, hot-air balloon, music pavilion, star park, werewolf house, cotton candy house, KTV, basketball court, wishing well).
+- Treat / wish results appear in a fixed-size card at the top of the shop window; tapping the shop door while standing at it reopens the shop; settings problem-report button shows a red badge.
+
 ## v163
 - Night stars use random positions, sizes, colours and twinkle speeds instead of a regular pattern; a few bright ones have a soft halo.
 

@@ -5,3 +5,6 @@ cv.addEventListener("wheel",function(e){if($("ov").style.display=="flex"||edit)r
 addEventListener("keydown",function(e){if($("ov").style.display=="flex"||/INPUT|TEXTAREA/.test((e.target||{}).tagName||""))return;if(e.key=="+"||e.key=="="){zoomAt(1.15,W/2,H/2)}else if(e.key=="-"||e.key=="_"){zoomAt(1/1.15,W/2,H/2)}});
 /* a trackpad pinch on the page itself must never zoom the whole browser page */
 addEventListener("wheel",function(e){if(e.ctrlKey)e.preventDefault()},{passive:false});
+
+/* keyboard support inside mini-games: games may define key(G,key); Esc pauses / closes */
+addEventListener("keydown",function(e){try{if($("gm").style.display!="block"||!G||/INPUT|TEXTAREA/.test((e.target||{}).tagName||""))return;if(e.key=="Escape"){$("gq").click();e.preventDefault();return}var D=GAMES[G.id];if(D&&D.key&&D.key(G,e.key))e.preventDefault()}catch(x){}});
