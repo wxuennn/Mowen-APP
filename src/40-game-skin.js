@@ -70,6 +70,6 @@ function skinStory(){}
 (function(){Object.keys(GAMES).forEach(function(id){var D=GAMES[id];if(!D||D.__sk||SKIN_NO[id])return;D.__sk=1;var od=D.draw;if(od)D.draw=function(c,w,h,t,G){od.call(D,c,w,h,t,G);c.save();skinFrame(c,w,h,t);c.restore();skinStory(c,w,h,G)};
  var of=D.fin;var S=STORY[id];if(of&&S)D.fin=function(G){var r=of.call(D,G);try{if(r&&r.lines&&!G.duo&&G.score>0)r.lines.unshift("📖 "+S.e)}catch(e){}return r}})})();
 
-var _gs0=gmStart;gmStart=function(){var r=_gs0.apply(this,arguments);try{var q=$("gq"),sl=G&&!G.duo;q.textContent=sl?"⏸":"";q.classList.toggle("pz",!!sl)}catch(e){}return r};
+var _gs0=gmStart;gmStart=function(){var r=_gs0.apply(this,arguments);try{var q=$("gq"),sl=G&&!G.duo;q.textContent="";q.classList.toggle("pz",!!sl)}catch(e){}return r};
 
 var _gpre=gmPre;gmPre=function(){_gpre();try{var S=STORY[G.id];if(S&&!G.duo&&G.xpre!=3){var e=$("gres");e.innerHTML=e.innerHTML.replace("</b>",'</b><div style="margin:6px 0 2px;font-size:13px;color:#8a5a4a;line-height:1.5">'+S.c+" "+S.i+"</div>")}}catch(x){}};

@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v165
+- Game pause button is drawn as two bars and the help button as a bold "?", both centered in their circles with matching style.
+
 ## v164
 - Mini-game UI: pause/close buttons no longer overlap; every solo game now shows its how-to screen before starting (duo games show it during the countdown).
 - Ice cream stacking scrolls the camera; boba toppings drop instantly; pet spa trimming is now a scissors-drag task; cake toppings sit on a ring with a next-slot hint; balloon game redrawn.
