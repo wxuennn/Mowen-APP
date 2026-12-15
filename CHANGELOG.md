@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v173
+- In-shop game backgrounds get a soft frosted band behind the title and score row, and the shop panorama sits just below it, so scores stay easy to read.
+
 ## v172
 - Gift pushing board is centered vertically below the shop panorama.
 
