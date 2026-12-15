@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v174
+- In-shop games now show a compact shop panorama strip at the top, with the score row directly below it, and the game itself is shifted down and clipped to the area underneath, so nothing can draw over the panorama and scores stay easy to read.
+- Touch input, popups and particles are mapped to the shifted play area; board-style games (mahjong, order, dinner) keep their full-screen layout.
+
 ## v173
 - In-shop game backgrounds get a soft frosted band behind the title and score row, and the shop panorama sits just below it, so scores stay easy to read.
 

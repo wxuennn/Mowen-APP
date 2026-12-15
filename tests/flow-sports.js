@@ -29,7 +29,7 @@ check('chocolate workshop is a work shop with products',await p.evaluate("SHM.ch
 for(const id of ['puzzle','puzzled']){
  await p.evaluate("gmStart('"+id+"',"+(id=='puzzled')+",3)");await p.waitForTimeout(200);
  const ok=await p.evaluate(()=>{G.xpre=0;G.t=1;var q=GAMES[G.id].draw;var cv=document.createElement('canvas');cv.width=390;cv.height=780;q(cv.getContext('2d'),390,780,1,G);
-  for(var s=0;s<12;s++){var j=G.pm.indexOf(s);if(j!=s){var g0=G.def.geo(G),a=[g0.ox+(s%3+.5)*g0.ts,g0.oy+(Math.floor(s/3)+.5)*g0.ts],b=[g0.ox+(j%3+.5)*g0.ts,g0.oy+(Math.floor(j/3)+.5)*g0.ts];G.def.tap(G,a[0],a[1]);G.def.tap(G,b[0],b[1])}}
+  for(var s=0;s<12;s++){var j=G.pm.indexOf(s);if(j!=s){var g0=G.def.geo(G),a=[g0.ox+(s%3+.5)*g0.ts,g0.oy+(Math.floor(s/3)+.5)*g0.ts],b=[g0.ox+(j%3+.5)*g0.ts,g0.oy+(Math.floor(j/3)+.5)*g0.ts];G.def.tap(G,a[0],a[1]+(G.dy||0));G.def.tap(G,b[0],b[1]+(G.dy||0))}}
   return G.dn>0});
  check(id+' can be solved',ok);
  await p.evaluate("G=null;document.getElementById('gm').style.display='none'");}
@@ -37,7 +37,7 @@ for(const id of ['puzzle','puzzled']){
 for(const id of ['ludo','ludod']){
  await p.evaluate("gmStart('"+id+"',"+(id=='ludod')+",5)");await p.waitForTimeout(200);
  const ok=await p.evaluate(()=>{G.xpre=0;G.t=1;if(G.duo){window.__partner={x:1,y:1,m:0,s:'w',lk:{n:'B',g:0,sk:1,hs:0,hc:0,oc:0,ac:0,os:0,ey:0},gm:{id:'ludod',rv:G.rv+.5,mv:null}}}
-  var cv=document.createElement('canvas');cv.width=390;cv.height=780;for(var i=0;i<30000&&G&&G.win<0;i++){G.t+=.05;G.def.step(G,.05);if(G.m>=0&&G.cp==G.m){if(G.st=='roll'||G.st=='pick'){if(G.st=='roll')G.def.tap(G,10,10);else{var L=[0,1].filter(function(k){return G.ps[G.m][k]<26});for(var z=0;z<L.length;z++){var q=G.def.pxy(G,G.m,L[z]);G.def.tap(G,q[0],q[1])}}}}
+  var cv=document.createElement('canvas');cv.width=390;cv.height=780;for(var i=0;i<30000&&G&&G.win<0;i++){G.t+=.05;G.def.step(G,.05);if(G.m>=0&&G.cp==G.m){if(G.st=='roll'||G.st=='pick'){if(G.st=='roll')G.def.tap(G,10,10+(G.dy||0));else{var L=[0,1].filter(function(k){return G.ps[G.m][k]<26});for(var z=0;z<L.length;z++){var q=G.def.pxy(G,G.m,L[z]);G.def.tap(G,q[0],q[1]+(G.dy||0))}}}}
    else if(G.duo&&G.m>=0&&G.st=='pick'){var pp=G.cp;var Lg=[0,1].filter(function(k){return G.ps[pp][k]<26&&(G.ps[pp][k]>=0||G.d==6)});window.__partner.gm.mv={k:G.k,i:Lg.length?Lg[0]:-1}}}
   GAMES[G.id].draw(cv.getContext('2d'),390,780,1,G);return G.win>=0});
  check(id+' finishes with a winner',ok);
