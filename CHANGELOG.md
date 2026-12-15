@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v168
+- Ice cream stacking: removed the cherry, faster falling, camera keeps more space between the stack and the next scoop, landing in the exact center scores +3 instead of +1; how-to added.
+
 ## v167
 - Growth tea shop: the shop window shows the current boost status (time left or inactive); the item text now explains x2 growth, 5 min per cup, 30 min cap, shared by both players and level-based price.
 
