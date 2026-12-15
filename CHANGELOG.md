@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v171
+- Tea shop lists stock the same way as the pet supply shop ("cost - stock"); pet food items now show which of your pets each food is for.
+
 ## v170
 - Shop mini-games are now played inside the shop: the top of every game shows the same panorama as the shop window and the rest is that shop's own floor / counter (about 40 games across cafe, bakery, flower shop, ice cream, boba, dessert, gift, balloon, pet salon, nail salon, jewelry, toy, bookshop, night market, KTV, bowling, board games, mahjong, courts, claw machine, wishing well, piano, restaurant).
 - Latte art game redrawn as a real cafe counter (linen mat, saucer and cup, steam, milk pitcher that pours, order ticket).

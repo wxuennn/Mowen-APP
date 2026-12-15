@@ -5,7 +5,7 @@
 function pfs(){S.pfs=S.pfs||{};return S.pfs}
 function pfsStarter(){S.pfs={};S.pets.forEach(function(p){S.pfs[p.t+"0"]=(S.pfs[p.t+"0"]||0)+3});setTimeout(function(){save(["pet"]);toast("🎁 送你们一些起步粮食，以后要去宠物用品店买")},600)}
 function pfCount(t){var n=0;for(var i=0;i<3;i++)n+=pfs()[t+i]||0;return n}
-Object.defineProperty(SHM.petshop,"it",{configurable:true,get:function(){petFix();var seen={},out=[];S.pets.forEach(function(p){if(seen[p.t])return;seen[p.t]=1;var F=PF2[p.t]||PF2.cat;F.forEach(function(f,i){out.push({n:f[1]+"（"+(PTY[p.t]||PTY.cat).n+"）",e:f[0],cost:PFP[i],pf:p.t+i})})});if(!out.length)out.push({n:"先领养一只小伙伴吧",e:"🐾",cost:0,pf:"none"});return out},set:function(){}});
+Object.defineProperty(SHM.petshop,"it",{configurable:true,get:function(){petFix();var seen={},out=[];S.pets.forEach(function(p){if(seen[p.t])return;seen[p.t]=1;var F=PF2[p.t]||PF2.cat,nm=S.pets.filter(function(q){return q.t==p.t}).map(function(q){return q.n}).join("、");F.forEach(function(f,i){out.push({n:f[1]+" · "+(PTY[p.t]||PTY.cat).e+nm,e:f[0],cost:PFP[i],pf:p.t+i})})});if(!out.length)out.push({n:"先领养一只小伙伴吧",e:"🐾",cost:0,pf:"none"});return out},set:function(){}});
 function goTo(x,y,a,label){if(G)return;closeOv();if(sc!="w"){setScene("w");P.x=450;P.y=470}tgt={x:x,y:y,a:a||null};camFree=null;toast("🚶 "+(label||"走过去…"))}
 function goShop(id){var h=SHM[id];if(h)goTo(h.x,h.y+70,"s:"+id,"去"+h.e+h.n)}
 function petNeedFood(){petFix();return S.pets.filter(function(p){return hunger(p)<.4&&pfCount(p.t)==0})}
