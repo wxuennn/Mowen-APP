@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v176
+- In-shop games use the whole area between the header and the bottom frame: whack-a-mole holes are spread over the full field, flower pairs cards grow and are centered, the gift-pushing board can grow to 72px cells, and the restaurant order menu and candlelight dinner now sit below the header instead of under it.
+
 ## v175
 - In-shop games get one coherent frame: a title row, a framed shop-window picture, the score row and a counter lip, all tinted in the shop's own colours, with the play area starting below that.
 - Fixed the shop-window scene leaking its clip into the header, which hid the title ribbon, score pills and frame in the KTV, whack-a-mole and coin-wish games; the room skin now rebalances canvas state after every game draw.
