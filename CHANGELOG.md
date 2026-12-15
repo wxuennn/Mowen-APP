@@ -2,6 +2,11 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v180
+- Only one window at a time: opening any modal closes the crop/plot popup, emoji bar and decorate mode; crop/plot popups no longer open over a modal or a running game.
+- Late modals, partner requests and embrace invites that arrive during a mini-game are deferred and replayed afterwards (stale ones dropped); starting a game hides or declines a pending request banner.
+- The decorate toggle is ignored while a modal is open.
+
 ## v179
 - Copying the room code or the problem report now falls back to a hidden text field when the browser refuses clipboard access, and only says "copied" when it really worked (before, a refused write showed "copied" anyway and logged an unhandled error).
 - Damaged farm plots or crops this version does not know (for example planted by a partner on a newer version) are ignored when syncing, so they can no longer break the world rendering every frame.
