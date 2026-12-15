@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v181
+- Fix: tapping a field plot while standing right next to it (after closing its menu) did nothing because the tap hit the player; plot taps now take priority and open the menu at once when already in range.
+
 ## v180
 - Only one window at a time: opening any modal closes the crop/plot popup, emoji bar and decorate mode; crop/plot popups no longer open over a modal or a running game.
 - Late modals, partner requests and embrace invites that arrive during a mini-game are deferred and replayed afterwards (stale ones dropped); starting a game hides or declines a pending request banner.
