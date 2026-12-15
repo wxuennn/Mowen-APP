@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v172
+- Gift pushing board is centered vertically below the shop panorama.
+
 ## v171
 - Tea shop lists stock the same way as the pet supply shop ("cost - stock"); pet food items now show which of your pets each food is for.
 
