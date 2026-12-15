@@ -2,6 +2,9 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v169
+- Growth tea is now a bag item: buy any number at the tea shop (12 coins), the bag shows the count, and tapping a growing plot offers "use tea" which skips 25% of that crop's growth time. The old timed x2 boost and 30 minute cap are gone.
+
 ## v168
 - Ice cream stacking: removed the cherry, faster falling, camera keeps more space between the stack and the next scoop, landing in the exact center scores +3 instead of +1; how-to added.
 
