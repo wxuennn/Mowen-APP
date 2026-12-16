@@ -2,6 +2,13 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v185
+- Scoring and difficulty pass, checked with bots (idle play, random taps and drags, perfect-play oracles for piano and gem cutting): star thresholds retuned in the new `src/38z-score-tuning.js` so random play no longer earns 3 stars (claw, ice, ring toss, kite, golf, bubble match, dog run, fishing, archery, bowling, scratch cards, pet play) and 3 stars stay reachable where the score is capped (pet spa max 64, gift wrapping, cake decorating, latte art).
+- Fishing: idling no longer catches fish (the fish wanders higher and the line slips faster).
+- Claw machine: the grab radius now scales with the prize spacing, so narrow phones are no longer easier than wide screens.
+- Work-game pay rebalanced so random play is not a money printer: ice-cream stack pays 3 coins per layer after the second, latte art pays 0.6 coin per point, bread catching 1.5 per point.
+- Added `tests/profile-scores.js`.
+
 ## v184
 - Fix: tapping the piano before the song notes were ready threw an error; the sky no longer throws on a frame with a non-finite camera value.
 - Added stress tests for orders and the warehouse, farming, shop jobs and rapid game start/close chains (`tests/stress-*.js`).
