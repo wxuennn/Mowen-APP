@@ -35,7 +35,7 @@ function skyCol(h){for(var i=1;i<SKY.length;i++)if(h<=SKY[i][0]){var a=SKY[i-1],
 function weatherK(){return MYW=="storm"?.7:MYW=="rain"?.5:MYW=="cloud"?.25:0}
 /* Daily sky: the date seeds one special feature (rainbow, cotton-candy sky, birds, light rays, balloons by day; shooting stars, aurora, milky way, big moon by night) and dusk always glows. */
 var SKX=240,YT=Y0-SKX;
-function skyX(t,h,wk,night){var ds=hash("sky"+iso()),k=ds%6,H=-YT,W2=WX,i,sm=function(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},cx=cam.x*.92+(W/Z)*(.3+((ds>>>3)%40)/100),hz=-18;g.save();
+function skyX(t,h,wk,night){if(!isFinite(cam.x)||!isFinite(W/Z))return;var ds=hash("sky"+iso()),k=ds%6,H=-YT,W2=WX,i,sm=function(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},cx=cam.x*.92+(W/Z)*(.3+((ds>>>3)%40)/100),hz=-18;g.save();
 if(!night&&wk<.5&&h>=7&&h<=17.8){var fd=sm(7,9,h)*(1-sm(16,17.8,h))*(1-wk*2);
  var AR=afterRain();if((k==0||AR)&&fd>0){var R=Math.min(H*.8,(W/Z)*.42),T2=Math.max(34,R*.16),rg=g.createRadialGradient(cx,hz,R-T2,cx,hz,R);[[0,"#b7a2f2"],[.17,"#93a8f4"],[.34,"#8fd0f3"],[.5,"#aae8b4"],[.67,"#fff0a4"],[.83,"#ffd0a0"],[1,"#ffa3a6"]].forEach(function(q){rg.addColorStop(q[0],q[1])});
 g.globalAlpha=.1*fd;g.strokeStyle="#fff";g.lineWidth=T2*2.2;g.beginPath();g.arc(cx,hz,R-T2/2,Math.PI,0);g.stroke();

@@ -87,6 +87,10 @@ node tests/flow-duo.js        # mocked partner: draw-and-guess sync, werewolf gu
 node tests/screenshots-ui.js  # screenshots of each screen
 node tests/stress-monkey.js 390x780 300   # random taps, rapid taps and invariant checks (coins, inventory, plots)
 node tests/stress-exclusive.js            # popups never open on top of each other
+node tests/stress-orders.js               # orders, warehouse, ships (random operations with invariants)
+node tests/stress-farm.js                 # planting, watering, harvesting, levelling
+node tests/stress-jobs.js                 # shop jobs: start, collect, double collect
+node tests/stress-games.js 390 780        # start, interact with, interrupt and close random games
 ```
 
 Other flow tests (`tests/flow-*.js`: bag, orders, shared warehouse, interiors, pets, costumes, sports, path, seats, layout, migrate, time travel) are listed in `.github/workflows/test.yml`, which also runs the build check and the Firestore rules tests.

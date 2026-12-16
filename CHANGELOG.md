@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v184
+- Fix: tapping the piano before the song notes were ready threw an error; the sky no longer throws on a frame with a non-finite camera value.
+- Added stress tests for orders and the warehouse, farming, shop jobs and rapid game start/close chains (`tests/stress-*.js`).
+
 ## v183
 - Challenges window: finished challenges and passed level rewards are removed; it shows the next 5 level rewards, the 5 closest or claimable challenges (the rest folded away) and the next 2 locked ones.
 - Windows are more even in length: shops list only the next 2 locked jobs, the collection book uses tabs, the ledger folds its savings goal.
