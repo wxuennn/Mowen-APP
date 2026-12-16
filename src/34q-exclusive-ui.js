@@ -22,3 +22,6 @@ document.addEventListener("pointerdown",function(e){var t=e.target;if(!t||!t.clo
 /* the decorate toggle does nothing while a popup is open */
 var _bld=$("bld");if(_bld&&_bld.onclick){var _bo=_bld.onclick;_bld.onclick=function(e){if(ovOpen())return;return _bo.call(this,e)}}
 })();
+
+/* ---- generic tab bars inside windows: <button data-tab="k"> shows the k-th .tabpane ---- */
+document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("[data-tab]");if(!b)return;var box=b.closest("#box");if(!box)return;var k=+b.getAttribute("data-tab"),ps=box.querySelectorAll(".tabpane"),bs=box.querySelectorAll("[data-tab]");for(var i=0;i<ps.length;i++)ps[i].style.display=i==k?"":"none";for(var j=0;j<bs.length;j++)bs[j].classList[+bs[j].getAttribute("data-tab")==k?"add":"remove"]("on");try{snd("tap")}catch(x){}});

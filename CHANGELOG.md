@@ -2,6 +2,10 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v183
+- Challenges window: finished challenges and passed level rewards are removed; it shows the next 5 level rewards, the 5 closest or claimable challenges (the rest folded away) and the next 2 locked ones.
+- Windows are more even in length: shops list only the next 2 locked jobs, the collection book uses tabs, the ledger folds its savings goal.
+
 ## v182
 - Docs refreshed to match the game: README feature counts (44 crops, 60 shops, 102 game modes), a game catalog rebuilt per shop, farming levels and growth tea, entry fees and work-game coin rules, parallel jobs, the one-window-at-a-time rule, and new screenshots.
 - Added the stress tests (random taps and exclusive-popup checks) to `tests/` and the touch flow test to CI.
