@@ -1,3 +1,8 @@
+## v191
+- fix(landscape): memory pads no longer overlap, puzzle/pairs/lost-pet grids use the full short-screen height, puzzle target picture and label sit beside the board
+- fix(game-lift): the strip under non-shop games is a soft colour wash instead of a smeared copy of the bottom pixels
+- feat(popups): challenges list shows 3 upcoming level rewards, 4 active challenges and 1 locked one; phone home shows at most 4 daily items
+
 ## v190
 - fix(game-lift): forward real pointer events when no scaling is applied; landscape and short screens no longer swallow taps
 - feat(game-lift): the strip under lifted games now shows the shop's own floor, counter lip and sparkles instead of an empty band
