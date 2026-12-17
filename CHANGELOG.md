@@ -1,3 +1,10 @@
+## v190
+- fix(game-lift): forward real pointer events when no scaling is applied; landscape and short screens no longer swallow taps
+- feat(game-lift): the strip under lifted games now shows the shop's own floor, counter lip and sparkles instead of an empty band
+- fix(landscape): short screens (height under 560) skip the shop header panorama and the lift, so games get the full area
+- feat(maze): random maze size per run (7x11, 9x13, 11x15 with matching time), wider light radius, landscape layout with the control pad on the right
+- test: add tests/flow-lift-touch.js (real taps under the lift at four viewports)
+
 ## v189
 - fix(game-lift): re-apply the lift scale on every game start so later games are no longer drawn unlifted with low controls
 - feat(difficulty): ramp speed/difficulty inside latte, ringtoss, claw, bowling, wishing pool and lost-pet (fewer tries per round)

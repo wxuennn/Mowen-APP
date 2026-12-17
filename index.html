@@ -134,6 +134,7 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 .maze-pad{position:fixed;z-index:28;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:160px;height:112px;display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:8px;pointer-events:none}
 .maze-key{pointer-events:auto;border:1.5px solid rgba(255,255,255,.9);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,249,200,.94));box-shadow:0 4px 14px rgba(28,72,32,.3);color:#2f7a3a;font:800 16px sans-serif;touch-action:manipulation}
 .maze-key:active{transform:scale(.9);background:#ffe28a}.maze-up{grid-column:2;grid-row:1}.maze-left{grid-column:1;grid-row:2}.maze-down{grid-column:2;grid-row:2}.maze-right{grid-column:3;grid-row:2}
+@media (orientation:landscape) and (max-height:560px){.maze-pad{left:auto;right:22px;bottom:50%;transform:translateY(50%)}}
 @media (min-width:700px){.maze-pad{width:144px;height:96px;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:6px;bottom:48px}.maze-key{border-radius:13px}}
 </style>
 <style>
@@ -2949,14 +2950,14 @@ function mazePad(on){
 function genMaze(G){var N=CW*CH,wl=[],vis=[],i;for(i=0;i<N;i++){wl.push(15);vis.push(0)}var st=[0];vis[0]=1;var DX=[0,1,0,-1],DY=[-1,0,1,0];while(st.length){var c0=st[st.length-1],x=c0%CW,y=Math.floor(c0/CW),nb=[];for(var d=0;d<4;d++){var nx=x+DX[d],ny=y+DY[d];if(nx>=0&&ny>=0&&nx<CW&&ny<CH&&!vis[ny*CW+nx])nb.push(d)}if(!nb.length){st.pop();continue}var d2=nb[Math.floor(G.rnd()*nb.length)],n2=(y+DY[d2])*CW+x+DX[d2];wl[c0]&=~(1<<d2);wl[n2]&=~(1<<((d2+2)%4));vis[n2]=1;st.push(n2)}
 /* open a few extra walls so there are loops */for(i=0;i<10;i++){var cx=1+Math.floor(G.rnd()*(CW-2)),cy=1+Math.floor(G.rnd()*(CH-2)),dd=Math.floor(G.rnd()*4),c1=cy*CW+cx,c2=(cy+DY[dd])*CW+cx+DX[dd];wl[c1]&=~(1<<dd);wl[c2]&=~(1<<((dd+2)%4))}return wl}
 function path(G,a,b){var q=[a],prev={},DX=[0,1,0,-1],DY=[-1,0,1,0];prev[a]=-1;while(q.length){var c0=q.shift();if(c0==b)break;var x=c0%CW,y=Math.floor(c0/CW);for(var d=0;d<4;d++){if(G.wl[c0]&(1<<d))continue;var n=(y+DY[d])*CW+x+DX[d];if(prev[n]===undefined){prev[n]=c0;q.push(n)}}}if(prev[b]===undefined)return[];var p=[],c=b;while(c!=a){p.unshift(c);c=prev[c]}return p}
-function geo(G){var cs=Math.min((G.w-24)/CW,(G.h-250)/CH);return{cs:cs,ox:(G.w-cs*CW)/2,oy:92}}
+function geo(G){if(G.w>G.h*1.2&&G.h<560){var c2=Math.min((G.w-260)/CW,(G.h-76)/CH);return{cs:c2,ox:Math.max(14,(G.w-200-c2*CW)/2),oy:58}}var cs=Math.min((G.w-24)/CW,(G.h-250)/CH);return{cs:cs,ox:(G.w-cs*CW)/2,oy:92}}
 var DX=[0,1,0,-1],DY=[-1,0,1,0];
-function reveal(G){var x=G.pos%CW,y=Math.floor(G.pos/CW);for(var j=-2;j<=2;j++)for(var i=-2;i<=2;i++){var nx=x+i,ny=y+j;if(nx<0||ny<0||nx>=CW||ny>=CH)continue;if(i*i+j*j<=5)G.sn[ny*CW+nx]=1}}
+function reveal(G){var x=G.pos%CW,y=Math.floor(G.pos/CW);for(var j=-2;j<=2;j++)for(var i=-2;i<=2;i++){var nx=x+i,ny=y+j;if(nx<0||ny<0||nx>=CW||ny>=CH)continue;if(i*i+j*j<=8)G.sn[ny*CW+nx]=1}}
 function mv(G,d){if(G.fin||G.ps<1||d<0)return false;if(G.wl[G.pos]&(1<<d)){G.bump=.2;return false}var x=G.pos%CW,y=Math.floor(G.pos/CW);G.from=G.pos;G.pos=(y+DY[d])*CW+x+DX[d];G.ps=0;G.dir=d;G.tr[G.from]=1;reveal(G);snd("tap");return true}
 function aimDir(G){var g=geo(G),px=g.ox+(G.pos%CW+.5)*g.cs,py=g.oy+(Math.floor(G.pos/CW)+.5)*g.cs,dx=G.px-px,dy=G.py-py,m=g.cs*.35;if(Math.abs(dx)<m&&Math.abs(dy)<m)return[-1,-1];var hx=dx>0?1:3,hy=dy>0?2:0;return Math.abs(dx)>=Math.abs(dy)?[hx,Math.abs(dy)>m?hy:-1]:[hy,Math.abs(dx)>m?hx:-1]}
 function go(G){var a=aimDir(G);if(!mv(G,a[0])&&a[1]>=0)mv(G,a[1])}
-function mk(duo){return{n:duo?"迷宫竞速":"迷宫寻宝",e:"🌿",again:duo?0:1,st:[18,30],how:["迷宫里很黑，只能看到小人身边的几格","按住屏幕往想去的方向拖，小人就一格一格地走（电脑用方向键 / WASD）","走错了是死路就退回来，脚印会帮你记住走过的地方","找到 3 颗 ⭐（每颗 4 分），再走到右下角的出口大门，越快奖励越多"],
-init:function(G){mazePad(1);G.wl=genMaze(G);G.pos=0;G.from=0;G.ps=1;G.f=0;G.dur=90;G.st=[];G.sn={};G.tr={};var used={0:1},k=0;while(G.st.length<3&&k<200){k++;var c=Math.floor(G.rnd()*CW*CH);if(!used[c]&&c>CW*3){used[c]=1;G.st.push({c:c,g:0})}}G.ex=CW*CH-1;G.got=0;G.fin=0;G.ft=0;G.px=0;G.py=0;G.dn=0;G.cd=0;G.dir=2;G.bump=0;reveal(G)},
+function mk(duo){return{n:duo?"迷宫竞速":"迷宫寻宝",e:"🌿",again:duo?0:1,st:[18,30],how:["迷宫里很黑，只能看到小人身边的几格；每次的迷宫大小和路线都不一样","按住屏幕往想去的方向拖，小人就一格一格地走（电脑用方向键 / WASD）","走错了是死路就退回来，脚印会帮你记住走过的地方","找到 3 颗 ⭐（每颗 4 分），再走到右下角的出口大门，越快奖励越多"],
+init:function(G){mazePad(1);var SZ=[[7,11,70],[9,13,90],[11,15,110]][Math.floor(G.rnd()*3)];CW=SZ[0];CH=SZ[1];G.mw=CW;G.mh=CH;G.wl=genMaze(G);G.pos=0;G.from=0;G.ps=1;G.f=0;G.dur=SZ[2];G.st=[];G.sn={};G.tr={};var used={0:1},k=0;while(G.st.length<3&&k<200){k++;var c=Math.floor(G.rnd()*CW*CH);if(!used[c]&&c>CW*3){used[c]=1;G.st.push({c:c,g:0})}}G.ex=CW*CH-1;G.got=0;G.fin=0;G.ft=0;G.px=0;G.py=0;G.dn=0;G.cd=0;G.dir=2;G.bump=0;reveal(G)},
 tap:function(G,x,y){G.dn=1;G.px=x;G.py=y;G.cd=0;go(G)},
 move:function(G,x,y){if(G.dn){G.px=x;G.py=y}},
 up:function(G){G.dn=0},
@@ -2969,11 +2970,11 @@ c.font=Math.round(cs*.7)+"px serif";c.textAlign="center";c.textBaseline="middle"
 var ex=G.ex;c.globalAlpha=!G.sn[ex]?0:G.got>=3?1:.55;c.fillText("🚪",g.ox+(ex%CW+.5)*cs,g.oy+(Math.floor(ex/CW)+.5)*cs);c.globalAlpha=1;c.textBaseline="alphabetic";
 for(i=0;i<CW*CH;i++){if(G.tr[i]){c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.arc(g.ox+(i%CW+.5)*cs,g.oy+(Math.floor(i/CW)+.5)*cs,cs*.09,0,7);c.fill()}}
 var fx=G.from%CW,fy=Math.floor(G.from/CW),cx=G.pos%CW,cy=Math.floor(G.pos/CW),px=g.ox+(fx+(cx-fx)*G.ps+.5)*cs,py=g.oy+(fy+(cy-fy)*G.ps+.5)*cs;if(G.bump>0)px+=Math.sin(G.bump*60)*2;c.save();c.translate(px,py+cs*.32);var sc2=cs/62;c.scale(sc2,sc2);person(0,0,LK,G.ps<1?1:0,t,"");c.restore();
-var rad=cs*2.9,fg=c.createRadialGradient(px,py,cs*1.1,px,py,rad);fg.addColorStop(0,"rgba(16,36,24,0)");fg.addColorStop(1,"rgba(16,36,24,.55)");
-for(i=0;i<CW*CH;i++){var cx2=g.ox+(i%CW)*cs,cy2=g.oy+Math.floor(i/CW)*cs;if(!G.sn[i]){c.fillStyle="#16301f";c.fillRect(cx2-3,cy2-3,cs+6,cs+6)}else{var d2=Math.hypot(cx2+cs/2-px,cy2+cs/2-py);if(d2>cs*2.3){c.fillStyle="rgba(16,36,24,.42)";c.fillRect(cx2,cy2,cs,cs)}}}
+var rad=cs*3.4,fg=c.createRadialGradient(px,py,cs*1.1,px,py,rad);fg.addColorStop(0,"rgba(16,36,24,0)");fg.addColorStop(1,"rgba(16,36,24,.55)");
+for(i=0;i<CW*CH;i++){var cx2=g.ox+(i%CW)*cs,cy2=g.oy+Math.floor(i/CW)*cs;if(!G.sn[i]){c.fillStyle="#16301f";c.fillRect(cx2-3,cy2-3,cs+6,cs+6)}else{var d2=Math.hypot(cx2+cs/2-px,cy2+cs/2-py);if(d2>cs*2.9){c.fillStyle="rgba(16,36,24,.42)";c.fillRect(cx2,cy2,cs,cs)}}}
 if(G.dn&&G.ps>=1){var a2=aimDir(G)[0];if(a2>=0){c.fillStyle="rgba(255,255,255,.85)";c.font="bold "+Math.round(cs*.5)+"px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText(["▲","▶","▼","◀"][a2],px+DX[a2]*cs*.78,py+DY[a2]*cs*.78);c.textBaseline="alphabetic"}}
 if(G.msg>0){rr(c,w/2-110,h-150,220,34,17,"rgba(255,255,255,.92)");c.fillStyle="#6b3f3a";c.font="bold 14px sans-serif";c.textAlign="center";c.fillText("先找齐 3 颗 ⭐ 再来出口哦",w/2,h-128)}
-var pg=duo?pgm():null;ghud(c,G,duo?"我 "+G.score+" · TA "+(pg?pg.sc||0:0):"⭐ "+G.got+"/3 · "+G.score+" 分","剩 "+Math.max(0,Math.ceil(G.dur-Math.max(0,G.t)))+"s");c.fillStyle="#fff";c.font="12px sans-serif";c.textAlign="center";c.fillText("按住往想去的方向拖 · 电脑可用方向键",w/2,h-60)},
+var pg=duo?pgm():null;ghud(c,G,duo?"我 "+G.score+" · TA "+(pg?pg.sc||0:0):"⭐ "+G.got+"/3 · "+G.score+" 分","剩 "+Math.max(0,Math.ceil(G.dur-Math.max(0,G.t)))+"s");},
 fin:function(G){var duo=G.duo,p=duo?pgm():null,ps=p?p.sc||0:0,tot=G.score+ps,ln=[G.fin==1?"走出了迷宫！":"时间到，没能走出来","拿到 ⭐ "+G.got+"/3"];if(duo)return{title:"🌿 迷宫结束",lines:["队伍总分 "+tot+"（你 "+G.score+" · TA "+ps+"）"].concat(ln),coins:Math.min(40,tot)+8,sweet:6,xp:3};return{title:G.fin==1?"🌿 走出迷宫":"🌿 差一点点",lines:["总分 "+G.score].concat(ln),coins:Math.min(30,G.score),sweet:0,xp:2}}}}
 function pop(G,G2,c){var g=geo(G);G.pops.push({t:G.t,x:g.ox+(c%CW+.5)*g.cs,y:g.oy+(Math.floor(c/CW)+.5)*g.cs-16,s:"+4"})}
 GAMES.maze=mk(0);GAMES.mazed=mk(1);GAMES.maze.geo=geo;
@@ -3230,19 +3231,19 @@ gmLoop=function(now){try{if(canPause()&&G.def.endless){if(G.lt==null)G.lt=G.t;el
  var OFF=document.createElement('canvas'),off=OFF.getContext('2d'),s=1,L=0,H=0,W=0,SPK=[];
  function fit(){s=(H-L)/H;OFF.width=Math.round(W*dpr);OFF.height=Math.round(H*dpr);off.setTransform(dpr,0,0,dpr,0,0)}
  var _loop=gmLoop;gmLoop=function(now){var live=!window.NOLIFT&&!!(G&&G.w&&G.h&&$('gm').style.display=='block');if(!live){s=1;L=0;return _loop(now)}
-  W=G.w;H=G.h+(G.dy||0);L=Math.max(0,Math.min(112,Math.round(H*.125)));
+  W=G.w;H=G.h+(G.dy||0);L=H<560?0:Math.max(0,Math.min(112,Math.round(H*.125)));
   s=(H-L)/H;if(OFF.width!=Math.round(W*dpr)||OFF.height!=Math.round(H*dpr))fit();
   var main=gx;gx=off;try{_loop(now)}finally{gx=main}
   if(!G||G.w!=W||G.h+(G.dy||0)!=H)return;
   main.setTransform(dpr,0,0,dpr,0,0);var sh=Math.round(H*s);
-  try{main.save();var eh=Math.max(1,Math.round(2*dpr));main.drawImage(OFF,0,OFF.height-eh,OFF.width,eh,0,sh-1,W,L+1);var gr=main.createLinearGradient(0,sh,0,H);gr.addColorStop(0,'rgba(30,14,24,.10)');gr.addColorStop(1,'rgba(30,14,24,.32)');main.fillStyle=gr;main.fillRect(0,sh,W,L);main.drawImage(OFF,0,0,OFF.width,OFF.height,0,0,W,sh);main.restore();
+  try{main.save();var eh=Math.max(1,Math.round(2*dpr));main.drawImage(OFF,0,OFF.height-eh,OFF.width,eh,0,sh-1,W,L+1);var sid=window.GSHOP&&GSHOP[G.id],F=sid&&window.GFLOOR&&GFLOOR.FL[sid];if(F){main.save();main.beginPath();main.rect(0,sh,W,L);main.clip();GFLOOR.floor(main,W,sh,L,F,performance.now()/1000);var lg=main.createLinearGradient(0,sh,0,sh+14);lg.addColorStop(0,'rgba(0,0,0,.28)');lg.addColorStop(1,'rgba(0,0,0,0)');main.fillStyle=lg;main.fillRect(0,sh,W,14);main.fillStyle=F[3];main.fillRect(0,sh,W,4);main.fillStyle='rgba(255,255,255,.35)';main.fillRect(0,sh+4,W,1.5);main.restore()}else{var gr=main.createLinearGradient(0,sh,0,H);gr.addColorStop(0,'rgba(30,14,24,.10)');gr.addColorStop(1,'rgba(30,14,24,.32)');main.fillStyle=gr;main.fillRect(0,sh,W,L);}main.drawImage(OFF,0,0,OFF.width,OFF.height,0,0,W,sh);main.restore();
   var tt=performance.now()/1000;if(!SPK.length)for(var i=0;i<9;i++)SPK.push({x:Math.random(),p:Math.random()*6.28,sp:.25+Math.random()*.4});
-  main.save();main.fillStyle='rgba(255,232,170,.9)';main.font='11px sans-serif';main.textAlign='center';
+  main.save();main.fillStyle=F?'rgba(255,255,255,.55)':'rgba(255,232,170,.9)';main.font='11px sans-serif';main.textAlign='center';
   SPK.forEach(function(k){var a=Math.max(0,Math.sin(tt*k.sp*2+k.p));if(a<.05)return;main.globalAlpha=a*.8;main.fillText(a>.7?'✦':'·',(k.x*W+(tt*6*(k.sp%1)+k.p)%W)%W,sh+L*.55+Math.sin(tt*1.3+k.p)*L*.25)});main.restore()}catch(e){}
  };
  var _down=$('gc').onpointerdown,_move=$('gc').onpointermove;
- $('gc').onpointerdown=function(e){if(_down&&s<1)_down.call(this,{clientX:e.clientX/s,clientY:e.clientY/s})};
- $('gc').onpointermove=function(e){if(_move&&s<1)_move.call(this,{clientX:e.clientX/s,clientY:e.clientY/s})};
+ $('gc').onpointerdown=function(e){if(_down)_down.call(this,s<1?{clientX:e.clientX/s,clientY:e.clientY/s}:e)};
+ $('gc').onpointermove=function(e){if(_move)_move.call(this,s<1?{clientX:e.clientX/s,clientY:e.clientY/s}:e)};
 })();
 /* ===== Scratch cards ===== */
 GAMES.scratch={n:"幸运刮刮乐",e:"🎟️",again:1,st:[8,22],SY:["🍀","🍓","🌸","🌟","💎"],PV:[3,5,8,12,25],
@@ -4195,7 +4196,8 @@ function RG(w){var ww=Math.min(w-24,400),s=ww/680;return{s:s,ww:ww,x0:(w-ww)/2,h
 /* run a scene draw and undo any save() it leaves open, so its clip/transform cannot leak into what is drawn next */
 function safeDraw(c,fn){var d=0,os=c.save,orr=c.restore;c.save=function(){d++;return os.call(c)};c.restore=function(){d--;return orr.call(c)};try{fn()}catch(e){}while(d>0){orr.call(c);d--}delete c.save;delete c.restore}
 function hexA(h,a,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=k||255;return"rgb("+Math.round(r+(m-r)*a)+","+Math.round(g+(m-g)*a)+","+Math.round(b+(m-b)*a)+")"}
-function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),fy=g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
+function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),fy=innerHeight<560?0:g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
+ if(top&&innerHeight<560)return;
  if(!top){c.fillStyle=F[0];c.fillRect(0,0,w,h);floor(c,w,fy+2,h-fy-2,F,t);return}
  /* header band in the shop's own colour: title row, framed shop window, score row, counter lip */
  var b1=dk?"#2a1a42":hexA(F[3],.78),b2=dk?"#1a0f2c":hexA(F[3],.6),bg=c.createLinearGradient(0,0,0,fy);bg.addColorStop(0,b1);bg.addColorStop(1,b2);c.fillStyle=bg;c.fillRect(0,0,w,fy);
@@ -4209,13 +4211,14 @@ function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a8
  /* counter lip + soft shadow onto the play area */
  c.fillStyle=F[3];c.fillRect(0,fy-6,w,8);c.fillStyle="rgba(255,255,255,.4)";c.fillRect(0,fy-6,w,2);c.fillStyle="rgba(0,0,0,.2)";c.fillRect(0,fy+2,w,2);
  var sh=c.createLinearGradient(0,fy+4,0,fy+26);sh.addColorStop(0,"rgba(0,0,0,.22)");sh.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=sh;c.fillRect(0,fy+4,w,22)}
+window.GFLOOR={FL:FL,floor:floor};
 var NOSHIFT={mj1:1,mjd1:1,mj4:1,mjd4:1};
 /* games whose content is small for the play area are drawn zoomed around the area's centre; touch input is mapped back */
 var ZOOM={petspa:1.15};
 function zoom(D,k){var od=D.draw,ot=D.tap,om=D.move,ou=D.up;D.draw=function(c,w,h,t,G){c.save();c.translate(w/2,h/2);c.scale(k,k);c.translate(-w/2,-h/2);try{return od.call(this,c,w,h,t,G)}finally{c.restore()}};
  var mp=function(f){return f?function(G,x,y){return f.call(this,G,G.w/2+(x-G.w/2)/k,G.h/2+(y-G.h/2)/k)}:f};D.tap=mp(ot);D.move=mp(om)}
 function wrap(id,sid){var D=GAMES[id];if(!D||D.__room||!D.draw)return;D.__room=1;if(ZOOM[id])zoom(D,ZOOM[id]);var od=D.draw,sh=!NOSHIFT[id];
- if(sh){var oi=D.init,ot=D.tap,om=D.move;D.init=function(G){G.dy=RG(G.w).dy;G.h-=G.dy;return oi&&oi.apply(this,arguments)};if(ot)D.tap=function(G,x,y){return ot.call(this,G,x,y-(G.dy||0))};if(om)D.move=function(G,x,y){return om.call(this,G,x,y-(G.dy||0))}}
+ if(sh){var oi=D.init,ot=D.tap,om=D.move;D.init=function(G){G.dy=innerHeight<560?0:RG(G.w).dy;G.h-=G.dy;return oi&&oi.apply(this,arguments)};if(ot)D.tap=function(G,x,y){return ot.call(this,G,x,y-(G.dy||0))};if(om)D.move=function(G,x,y){return om.call(this,G,x,y-(G.dy||0))}}
  D.draw=function(c,w,h,t,G){var dy=sh?(G.dy||0):0,H=dy?G.h:h,fh=dy?H+dy:h,done=false,of=c.fillRect;
   roomBg(c,w,fh,t,sid,0);
   c.fillRect=function(x,y,ww,hh){if(!done&&x<=0&&y<=0&&ww>=w-1&&hh>=H-1){done=true;return}return of.apply(this,arguments)};
@@ -4415,7 +4418,7 @@ var T={petspa:[40,60],latte:[26,42],giftwrap:[20,34],cakedeco:[36,66],arch:[32,5
 Object.keys(T).forEach(function(id){[id,id+"d"].forEach(function(k){var d=GAMES[k];if(d&&d.st)d.st=T[id].slice()})})
 })();
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=189;
+var APPV=190;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function inG(){try{return !!(typeof G!="undefined"&&G)||ovMode=="game"}catch(e){return false}}function chk(){if(shown||!/^https?:/.test(location.protocol)||inG())return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){try{clearTimeout(dqt);if(ref)save(["coins","xp","dq","ac","wk","q"])}catch(e){}setTimeout(function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()},700)};document.body.appendChild(b)}).catch(function(){})}setInterval(function(){var u=document.getElementById("upd");if(u)u.style.display=inG()?"none":""},800);setTimeout(chk,2000);setInterval(chk,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",chk)})();

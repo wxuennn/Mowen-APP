@@ -37,6 +37,7 @@ jobs:
           node tests/flow-migrate.js
           node tests/flow-pets.js
           node tests/flow-touch.js
+          node tests/flow-lift-touch.js
       - name: Smoke test every mini-game
         run: node tests/smoke-games.js
 

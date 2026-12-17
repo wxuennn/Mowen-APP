@@ -20,7 +20,8 @@ function RG(w){var ww=Math.min(w-24,400),s=ww/680;return{s:s,ww:ww,x0:(w-ww)/2,h
 /* run a scene draw and undo any save() it leaves open, so its clip/transform cannot leak into what is drawn next */
 function safeDraw(c,fn){var d=0,os=c.save,orr=c.restore;c.save=function(){d++;return os.call(c)};c.restore=function(){d--;return orr.call(c)};try{fn()}catch(e){}while(d>0){orr.call(c);d--}delete c.save;delete c.restore}
 function hexA(h,a,k){var n=parseInt(h.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=k||255;return"rgb("+Math.round(r+(m-r)*a)+","+Math.round(g+(m-g)*a)+","+Math.round(b+(m-b)*a)+")"}
-function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),fy=g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
+function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a87a50"],g=RG(w),fy=innerHeight<560?0:g.fy,dk={night:1,ktv:1,jewel:1,wish:1}[sid];
+ if(top&&innerHeight<560)return;
  if(!top){c.fillStyle=F[0];c.fillRect(0,0,w,h);floor(c,w,fy+2,h-fy-2,F,t);return}
  /* header band in the shop's own colour: title row, framed shop window, score row, counter lip */
  var b1=dk?"#2a1a42":hexA(F[3],.78),b2=dk?"#1a0f2c":hexA(F[3],.6),bg=c.createLinearGradient(0,0,0,fy);bg.addColorStop(0,b1);bg.addColorStop(1,b2);c.fillStyle=bg;c.fillRect(0,0,w,fy);
@@ -34,13 +35,14 @@ function roomBg(c,w,h,t,sid,top){var F=FL[sid]||["#f4e2c8","#d8b890","wood","#a8
  /* counter lip + soft shadow onto the play area */
  c.fillStyle=F[3];c.fillRect(0,fy-6,w,8);c.fillStyle="rgba(255,255,255,.4)";c.fillRect(0,fy-6,w,2);c.fillStyle="rgba(0,0,0,.2)";c.fillRect(0,fy+2,w,2);
  var sh=c.createLinearGradient(0,fy+4,0,fy+26);sh.addColorStop(0,"rgba(0,0,0,.22)");sh.addColorStop(1,"rgba(0,0,0,0)");c.fillStyle=sh;c.fillRect(0,fy+4,w,22)}
+window.GFLOOR={FL:FL,floor:floor};
 var NOSHIFT={mj1:1,mjd1:1,mj4:1,mjd4:1};
 /* games whose content is small for the play area are drawn zoomed around the area's centre; touch input is mapped back */
 var ZOOM={petspa:1.15};
 function zoom(D,k){var od=D.draw,ot=D.tap,om=D.move,ou=D.up;D.draw=function(c,w,h,t,G){c.save();c.translate(w/2,h/2);c.scale(k,k);c.translate(-w/2,-h/2);try{return od.call(this,c,w,h,t,G)}finally{c.restore()}};
  var mp=function(f){return f?function(G,x,y){return f.call(this,G,G.w/2+(x-G.w/2)/k,G.h/2+(y-G.h/2)/k)}:f};D.tap=mp(ot);D.move=mp(om)}
 function wrap(id,sid){var D=GAMES[id];if(!D||D.__room||!D.draw)return;D.__room=1;if(ZOOM[id])zoom(D,ZOOM[id]);var od=D.draw,sh=!NOSHIFT[id];
- if(sh){var oi=D.init,ot=D.tap,om=D.move;D.init=function(G){G.dy=RG(G.w).dy;G.h-=G.dy;return oi&&oi.apply(this,arguments)};if(ot)D.tap=function(G,x,y){return ot.call(this,G,x,y-(G.dy||0))};if(om)D.move=function(G,x,y){return om.call(this,G,x,y-(G.dy||0))}}
+ if(sh){var oi=D.init,ot=D.tap,om=D.move;D.init=function(G){G.dy=innerHeight<560?0:RG(G.w).dy;G.h-=G.dy;return oi&&oi.apply(this,arguments)};if(ot)D.tap=function(G,x,y){return ot.call(this,G,x,y-(G.dy||0))};if(om)D.move=function(G,x,y){return om.call(this,G,x,y-(G.dy||0))}}
  D.draw=function(c,w,h,t,G){var dy=sh?(G.dy||0):0,H=dy?G.h:h,fh=dy?H+dy:h,done=false,of=c.fillRect;
   roomBg(c,w,fh,t,sid,0);
   c.fillRect=function(x,y,ww,hh){if(!done&&x<=0&&y<=0&&ww>=w-1&&hh>=H-1){done=true;return}return of.apply(this,arguments)};
