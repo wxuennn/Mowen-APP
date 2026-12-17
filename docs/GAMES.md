@@ -6,10 +6,11 @@ The map has **60 shops** and **102 playable game modes** (solo, duo and film var
 
 - Every game has an entry fee: 5 coins solo, 8 coins duo, 12 coins for the long scene activities (cinema, ferris wheel, concerts and similar). Playing with a pet is free.
 - Coins come from **work**: shop jobs, farm harvests, and the work games (latte art, catch the bread, memory bouquet, ice-cream stack, bubble-tea making), which pay coins. All other mini-games turn their score into **closeness** (affection) instead; a duo game gives x2. The closeness bonus of one game has a 10-minute cooldown.
-- Beating your own record adds a bonus, and every game shows 1–3 stars.
+- Beating your own record adds a bonus, and every game shows 1–3 stars; the result card tells you how many points are left for the next star, and the how-to card remembers your best score and how often you played.
+- Every day one solo game is the **daily featured game**: its closeness is doubled (also shown on the today board).
 - Joint decisions (spending a shared item, starting a duo game) need the partner to accept.
 - Duo games wait for both players and publish the result together; a pause menu on the close button lets you continue, restart, finish with the score, or quit.
-- Endless arcade games (whack-a-mole, catch, lantern, kite, marshmallow, piano, gem cutting, mini golf, boat surf) have no countdown, 3 lives, and get harder over time.
+- Endless arcade games (whack-a-mole, catch, lantern, kite, marshmallow, piano, gem cutting, mini golf, boat surf) have no countdown, 3 lives, and get harder over time. A solo game pauses itself when the app goes to the background, and an endless game pauses after 12 seconds without a tap, so nothing is lost while you are away.
 
 ## Shops
 

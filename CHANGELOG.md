@@ -2,6 +2,17 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v186
+- Duo games show their real timer: swing (40 s), pet fetch (30 s), star race and dragon boat (30 s) used to count down from 60/45 s and end early, so the clock now matches the end.
+- Scene games (films, ferris wheel, dinner and so on) no longer show the closing "— 完 —" curtain while they count down; they show "💗 即将开始" instead.
+- Every duo game has a how-to card: the 7 that had none (dining, swing, shared board, mind-reading quiz, star race, dragon boat, archery duel) got one, shown during the countdown like solo games.
+- 24 duo games got story lines, so the ribbon narration and the closing line in the result work for two players too.
+- Result card: tells you how many points are left for the next star, shows "第 N 次挑战"; the how-to card shows your best score and play count (and the three-star goal on a first play).
+- New: daily featured mini-game. One solo game per day gives double closeness; the today board lists it with a "go there" button and the game cards say so.
+- New: a soft ripple marks every tap in every mini-game; solo games pause themselves when the app goes to the background, and endless games pause after 12 s without a tap.
+- Fix: on narrow screens the mind-reading quiz title overlapped the top bar and the dining order label overlapped the coin total.
+- Added `tests/flow-daily-game.js`.
+
 ## v185
 - Scoring and difficulty pass, checked with bots (idle play, random taps and drags, perfect-play oracles for piano and gem cutting): star thresholds retuned in the new `src/38z-score-tuning.js` so random play no longer earns 3 stars (claw, ice, ring toss, kite, golf, bubble match, dog run, fishing, archery, bowling, scratch cards, pet play) and 3 stars stay reachable where the score is capped (pet spa max 64, gift wrapping, cake decorating, latte art).
 - Fishing: idling no longer catches fish (the fish wanders higher and the line slips faster).

@@ -29,7 +29,8 @@ Artifact version: <https://claude.ai/artifact/24Y9dPvfcNG3rCyKsyxQeY> (requires 
 - 🌱 **Farming**: 44 crops over levels 1–50, watering, growth tea, level rewards and titles, growth continues offline
 - 🏠 **Home**: modern warm-wood style, furniture placement, wallpaper and flooring
 - 🎡 **Park and shops**: 60 shops, parallel part-time jobs, shared warehouse, ship and dock orders, treats
-- 🎮 **102 game modes**: solo and duo, played inside the shop that hosts them, high scores, star ratings, partner visible in real time
+- 🎮 **102 game modes**: solo and duo, played inside the shop that hosts them, how-to card before every game, high scores, star ratings, next-star goal after each round, partner visible in real time
+- 🌟 **Daily featured mini-game**: one solo game a day gives double closeness (shown on the today board)
 - 💞 **Couple interactions**: hugs and kisses (partner must accept), "miss you", emotes, partner location and status
 - 📱 **Our phone**: ledger, mailbox (time capsule), daily question, anniversaries, album, weekly recap, wish list, love journal
 - 🐾 **Pets** (adopt, feed, dress up, play), **boutique outfits**, **background music**, **sky and weather**, **minimap**, **adjustable display size**
