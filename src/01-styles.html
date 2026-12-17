@@ -127,8 +127,13 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 @media (min-width:900px) and (min-height:1000px){#box{max-height:min(860px,calc(100dvh - 80px))}}
 @media (max-height:520px){#ov{padding:8px 12px}#box{padding:10px 12px;max-height:calc(100dvh - 16px);max-width:min(560px,94vw);border-radius:18px}#box>b:first-of-type,#box>h3:first-of-type,#box>h2:first-of-type{font-size:15px}#box .sub{font-size:12px}#box .app{padding:8px 2px}#box .app b{font-size:22px}}
 #box .ch,#box .btn{min-height:32px}
+.maze-pad{position:fixed;z-index:28;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:160px;height:112px;display:none;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:8px;pointer-events:none}
+.maze-key{pointer-events:auto;border:1.5px solid rgba(255,255,255,.9);border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(231,249,200,.94));box-shadow:0 4px 14px rgba(28,72,32,.3);color:#2f7a3a;font:800 16px sans-serif;touch-action:manipulation}
+.maze-key:active{transform:scale(.9);background:#ffe28a}.maze-up{grid-column:2;grid-row:1}.maze-left{grid-column:1;grid-row:2}.maze-down{grid-column:2;grid-row:2}.maze-right{grid-column:3;grid-row:2}
+@media (min-width:700px){.maze-pad{width:144px;height:96px;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:6px;bottom:48px}.maze-key{border-radius:13px}}
 </style>
 <style>
 .emg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}.emo{border:1px solid rgba(226,176,140,.4);background:linear-gradient(180deg,#fff,#fff4ea);border-radius:16px;font-size:26px;padding:8px 0;box-shadow:0 3px 8px rgba(160,100,70,.12);transition:transform .15s}.emo:active,.emo.emp{transform:scale(1.35) rotate(-6deg)}
 </style>
 <style>#top #who{width:96px}@media (max-width:360px){#top .hp{width:64px;font-size:12px;padding:0 4px}#top #who{width:88px}}</style>
+<style>#gres{max-height:min(560px,calc(100dvh - 88px));overflow:auto;overscroll-behavior:contain}#gres .card2{max-width:100%}@media (max-height:520px){#gres{max-height:calc(100dvh - 28px);padding:12px;border-radius:18px}}@media (min-width:900px){#gres{max-height:min(620px,calc(100dvh - 96px))}}</style>

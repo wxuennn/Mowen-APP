@@ -1,3 +1,10 @@
+## v188
+- Maze games now have a large, thumb-friendly four-way control pad on touch devices; the pad stays above the toast area and disappears when the game closes.
+- Solo mini-games receive a fresh run seed and expose a variant marker for replayable random layouts, while duo invitations keep their shared seed.
+- Every farm level now has a distinct named perk, shown in the level reward preview; perks provide small, approachable experience bonuses and milestone rewards remain generous.
+- Result windows are capped and internally scrollable on short screens so buttons remain reachable without stretching the dialog to the screen edges.
+- Added release validation for the updated economy and all registered mini-game startup paths.
+
 # Changelog
 
 (In-game text is Chinese; this changelog is in English.)

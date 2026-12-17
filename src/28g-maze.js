@@ -1,6 +1,16 @@
 /* ---- Hedge maze (v164): fog of war, you steer one cell at a time (drag / swipe / arrow keys), find the stars and the gate yourself ---- */
 (function(){
-var CW=9,CH=13;
+var CW=9,CH=13,MPAD=null;
+function mazePad(on){
+ if(!MPAD){
+  MPAD=document.createElement("div");MPAD.className="maze-pad";MPAD.setAttribute("aria-label","迷宫方向控制");
+  [["上","ArrowUp","maze-up"],["左","ArrowLeft","maze-left"],["下","ArrowDown","maze-down"],["右","ArrowRight","maze-right"]].forEach(function(a){
+   var b=document.createElement("button");b.type="button";b.className="maze-key "+a[2];b.textContent=a[0];b.setAttribute("aria-label","向"+a[0]+"移动");
+   b.onpointerdown=function(e){e.preventDefault();e.stopPropagation();if(G&&/^maze/.test(G.id)&&G.def.key)G.def.key(G,a[1]);};MPAD.appendChild(b);
+  });document.body.appendChild(MPAD);
+ }
+ MPAD.style.display=on?"grid":"none";
+}
 function genMaze(G){var N=CW*CH,wl=[],vis=[],i;for(i=0;i<N;i++){wl.push(15);vis.push(0)}var st=[0];vis[0]=1;var DX=[0,1,0,-1],DY=[-1,0,1,0];while(st.length){var c0=st[st.length-1],x=c0%CW,y=Math.floor(c0/CW),nb=[];for(var d=0;d<4;d++){var nx=x+DX[d],ny=y+DY[d];if(nx>=0&&ny>=0&&nx<CW&&ny<CH&&!vis[ny*CW+nx])nb.push(d)}if(!nb.length){st.pop();continue}var d2=nb[Math.floor(G.rnd()*nb.length)],n2=(y+DY[d2])*CW+x+DX[d2];wl[c0]&=~(1<<d2);wl[n2]&=~(1<<((d2+2)%4));vis[n2]=1;st.push(n2)}
 /* open a few extra walls so there are loops */for(i=0;i<10;i++){var cx=1+Math.floor(G.rnd()*(CW-2)),cy=1+Math.floor(G.rnd()*(CH-2)),dd=Math.floor(G.rnd()*4),c1=cy*CW+cx,c2=(cy+DY[dd])*CW+cx+DX[dd];wl[c1]&=~(1<<dd);wl[c2]&=~(1<<((dd+2)%4))}return wl}
 function path(G,a,b){var q=[a],prev={},DX=[0,1,0,-1],DY=[-1,0,1,0];prev[a]=-1;while(q.length){var c0=q.shift();if(c0==b)break;var x=c0%CW,y=Math.floor(c0/CW);for(var d=0;d<4;d++){if(G.wl[c0]&(1<<d))continue;var n=(y+DY[d])*CW+x+DX[d];if(prev[n]===undefined){prev[n]=c0;q.push(n)}}}if(prev[b]===undefined)return[];var p=[],c=b;while(c!=a){p.unshift(c);c=prev[c]}return p}
@@ -11,7 +21,7 @@ function mv(G,d){if(G.fin||G.ps<1||d<0)return false;if(G.wl[G.pos]&(1<<d)){G.bum
 function aimDir(G){var g=geo(G),px=g.ox+(G.pos%CW+.5)*g.cs,py=g.oy+(Math.floor(G.pos/CW)+.5)*g.cs,dx=G.px-px,dy=G.py-py,m=g.cs*.35;if(Math.abs(dx)<m&&Math.abs(dy)<m)return[-1,-1];var hx=dx>0?1:3,hy=dy>0?2:0;return Math.abs(dx)>=Math.abs(dy)?[hx,Math.abs(dy)>m?hy:-1]:[hy,Math.abs(dx)>m?hx:-1]}
 function go(G){var a=aimDir(G);if(!mv(G,a[0])&&a[1]>=0)mv(G,a[1])}
 function mk(duo){return{n:duo?"迷宫竞速":"迷宫寻宝",e:"🌿",again:duo?0:1,st:[18,30],how:["迷宫里很黑，只能看到小人身边的几格","按住屏幕往想去的方向拖，小人就一格一格地走（电脑用方向键 / WASD）","走错了是死路就退回来，脚印会帮你记住走过的地方","找到 3 颗 ⭐（每颗 4 分），再走到右下角的出口大门，越快奖励越多"],
-init:function(G){G.wl=genMaze(G);G.pos=0;G.from=0;G.ps=1;G.f=0;G.dur=90;G.st=[];G.sn={};G.tr={};var used={0:1},k=0;while(G.st.length<3&&k<200){k++;var c=Math.floor(G.rnd()*CW*CH);if(!used[c]&&c>CW*3){used[c]=1;G.st.push({c:c,g:0})}}G.ex=CW*CH-1;G.got=0;G.fin=0;G.ft=0;G.px=0;G.py=0;G.dn=0;G.cd=0;G.dir=2;G.bump=0;reveal(G)},
+init:function(G){mazePad(1);G.wl=genMaze(G);G.pos=0;G.from=0;G.ps=1;G.f=0;G.dur=90;G.st=[];G.sn={};G.tr={};var used={0:1},k=0;while(G.st.length<3&&k<200){k++;var c=Math.floor(G.rnd()*CW*CH);if(!used[c]&&c>CW*3){used[c]=1;G.st.push({c:c,g:0})}}G.ex=CW*CH-1;G.got=0;G.fin=0;G.ft=0;G.px=0;G.py=0;G.dn=0;G.cd=0;G.dir=2;G.bump=0;reveal(G)},
 tap:function(G,x,y){G.dn=1;G.px=x;G.py=y;G.cd=0;go(G)},
 move:function(G,x,y){if(G.dn){G.px=x;G.py=y}},
 up:function(G){G.dn=0},
@@ -31,4 +41,6 @@ if(G.msg>0){rr(c,w/2-110,h-150,220,34,17,"rgba(255,255,255,.92)");c.fillStyle="#
 var pg=duo?pgm():null;ghud(c,G,duo?"我 "+G.score+" · TA "+(pg?pg.sc||0:0):"⭐ "+G.got+"/3 · "+G.score+" 分","剩 "+Math.max(0,Math.ceil(G.dur-Math.max(0,G.t)))+"s");c.fillStyle="#fff";c.font="12px sans-serif";c.textAlign="center";c.fillText("按住往想去的方向拖 · 电脑可用方向键",w/2,h-60)},
 fin:function(G){var duo=G.duo,p=duo?pgm():null,ps=p?p.sc||0:0,tot=G.score+ps,ln=[G.fin==1?"走出了迷宫！":"时间到，没能走出来","拿到 ⭐ "+G.got+"/3"];if(duo)return{title:"🌿 迷宫结束",lines:["队伍总分 "+tot+"（你 "+G.score+" · TA "+ps+"）"].concat(ln),coins:Math.min(40,tot)+8,sweet:6,xp:3};return{title:G.fin==1?"🌿 走出迷宫":"🌿 差一点点",lines:["总分 "+G.score].concat(ln),coins:Math.min(30,G.score),sweet:0,xp:2}}}}
 function pop(G,G2,c){var g=geo(G);G.pops.push({t:G.t,x:g.ox+(c%CW+.5)*g.cs,y:g.oy+(Math.floor(c/CW)+.5)*g.cs-16,s:"+4"})}
-GAMES.maze=mk(0);GAMES.mazed=mk(1);GAMES.maze.geo=geo})();
+GAMES.maze=mk(0);GAMES.mazed=mk(1);GAMES.maze.geo=geo;
+var mazeClose=gmClose;gmClose=function(q){mazePad(0);return mazeClose(q)};
+})();
