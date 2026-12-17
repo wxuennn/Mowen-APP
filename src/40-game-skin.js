@@ -65,7 +65,7 @@ function skinRibbon(c,w,G){var D=G.def,txt=(D.e&&D.n.indexOf(D.e)<0?D.e+" ":"")+
  c.setLineDash([3,3]);c.strokeStyle="rgba(255,255,255,.8)";c.lineWidth=1;c.beginPath();c.moveTo(x+8,y+4);c.lineTo(x+tw-8,y+4);c.moveTo(x+8,y+24);c.lineTo(x+tw-8,y+24);c.stroke();c.setLineDash([]);
  c.fillStyle="#fff";c.textAlign="center";c.fillText(txt,w/2,y+19);c.restore()}
 /* story lines replace the ribbon title for a moment, so they never cover the playfield */
-function skinMsg(G){var S=STORY[G.id];if(!S||G.duo||G.xpre)return null;var st=G.def.st;if(!st)return null;var lv=[Math.ceil(st[0]*.4),st[0],st[1]];if(G.skL===undefined)G.skL=-1;for(var i=2;i>=0;i--)if(G.score>=lv[i]&&i>G.skL){G.skL=i;G.skT=G.t;G.skM=S.c+" "+S.m[i];break}if(G.skM&&G.t-G.skT<2.8)return G.skM;return null}
+function skinMsg(G){var S=STORY[G.id];if(!S||G.xpre||G.ended)return null;var st=G.def.st;if(!st)return null;var lv=[Math.ceil(st[0]*.4),st[0],st[1]];if(G.skL===undefined)G.skL=-1;for(var i=2;i>=0;i--)if(G.score>=lv[i]&&i>G.skL){G.skL=i;G.skT=G.t;G.skM=S.c+" "+S.m[i];break}if(G.skM&&G.t-G.skT<2.8)return G.skM;return null}
 function skinStory(){}
 (function(){Object.keys(GAMES).forEach(function(id){var D=GAMES[id];if(!D||D.__sk||SKIN_NO[id])return;D.__sk=1;var od=D.draw;if(od)D.draw=function(c,w,h,t,G){od.call(D,c,w,h,t,G);c.save();skinFrame(c,w,h,t);c.restore();skinStory(c,w,h,G)};
  var of=D.fin;var S=STORY[id];if(of&&S)D.fin=function(G){var r=of.call(D,G);try{if(r&&r.lines&&!G.duo&&G.score>0)r.lines.unshift("📖 "+S.e)}catch(e){}return r}})})();
@@ -73,3 +73,50 @@ function skinStory(){}
 var _gs0=gmStart;gmStart=function(){var r=_gs0.apply(this,arguments);try{var q=$("gq"),sl=G&&!G.duo;q.textContent="";q.classList.toggle("pz",!!sl)}catch(e){}return r};
 
 var _gpre=gmPre;gmPre=function(){_gpre();try{var S=STORY[G.id];if(S&&!G.duo&&G.xpre!=3){var e=$("gres");e.innerHTML=e.innerHTML.replace("</b>",'</b><div style="margin:6px 0 2px;font-size:13px;color:#8a5a4a;line-height:1.5">'+S.c+" "+S.i+"</div>")}}catch(x){}};
+
+/* ---- Duo games: missing guides, plus story lines so every duo game gets the same ribbon narration as solo games ---- */
+(function(){
+var HOW={
+ order:["每人从菜单里最多点 5 道菜，点「确认点单」后等 TA 点好","上菜后点盘子喂 TA，每盘吃 3 口得 1 分","两个人点了一样的菜会额外加分，看看你们的口味有多像"],
+ swing:["在秋千荡到最高处时点屏幕，秋千会越荡越高","两个人荡得一样高、一样快的时候，默契值会上升","坚持 40 秒，默契值越高奖励越多"],
+ draw:["这是你们共用的画板，两个人画的内容会实时出现","先选颜色和粗细，再用手指出画，TA 那边马上就能看到","画完了点「✅」结束，一起完成一幅作品"],
+ quiz:["每一题先选出你自己的答案，再猜 TA 会选哪一个","两个人都答好后揭晓，猜对了得 1 分默契","一共 5 题，看看你们有多心有灵犀"],
+ race:["夜空里会一颗颗落下星星，趁它亮着快点它","落下的 0.6 秒内点到 3 分，1.2 秒内 2 分，再晚只有 1 分","30 秒内和 TA 比一比谁抢到的星星多"],
+ boatg:["鼓点响起时，船底的金色圆环会不断收紧","圆环收到最小的时候点屏幕，跟着鼓点一起划桨","越准划得越快，完美 +3 分还能连击，30 秒冲过终点"],
+ archd:["两个人轮流射箭，每人 6 支箭，比一比谁的总分高","靶子在上下移动，瞄准线也在动，看准时机点击射箭","红心 10 分，越往外分越低"]
+};
+Object.keys(HOW).forEach(function(id){var D=GAMES[id];if(D&&!D.how)D.how=HOW[id]});
+
+var S=typeof STORY!="undefined"?STORY:null;if(!S)return;
+var ADD={
+ race:{c:"⭐",i:"小镇的夜空下起了星星雨，和 TA 比一比谁抢得多！",m:["第一颗星星收入囊中！","越抢越顺手！","TA 开始着急啦！"],e:"星星雨停了，你们把抢到的星星装进了口袋。"},
+ boatg:{c:"🐉",i:"龙舟要靠两个人的节奏，鼓点响起的瞬间一起划！",m:["桨声整齐了！","船越来越快了！","岸边的人在欢呼！"],e:"冲过终点线，龙舟慢慢靠岸。"},
+ order:{c:"🍽️",i:"纪念日晚餐，两个人各点最多 5 道菜，上菜后互相喂饭。",m:["菜单翻到第二页…","你们的口味越来越像了。","桌上的菜都快被吃光了。"],e:"服务员收走了最后一只盘子。"},
+ swing:{c:"🌳",i:"公园里的老秋千，在荡到最高处时点一下，和 TA 荡得一样高默契值就会上涨。",m:["秋千荡高了一点点。","风从耳边吹过。","两个秋千的影子叠在了一起。"],e:"夕阳把秋千的影子拉得很长。"},
+ draw:{c:"🎨",i:"画室的黑板是你们共用的，两个人画的东西会实时出现。",m:["第一笔落在画板上。","画面越来越热闹了。","这幅画值得收藏起来。"],e:"画好的作品被小心收进了相册。"},
+ quiz:{c:"💭",i:"心有灵犀问答：先说出自己的答案，再猜 TA 会怎么选。",m:["第一题答对了！","你们想得越来越一样。","简直就像同一个人！"],e:"五道题答完，你们相视一笑。"},
+ archd:{c:"🏹",i:"两个人轮流射箭，比一比谁射得更准。",m:["第一箭上靶了！","手感来了！","靶心被你射穿了！"],e:"比赛结束，裁判在靶子上画了一圈。"},
+ hoopd:{c:"🏀",i:"两个人轮流投篮，每人 10 球，比一比谁投得准。",m:["第一球空心入网！","手感火热！","全场都在为你们欢呼。"],e:"球馆的灯一盏盏熄灭了。"},
+ bowld:{c:"🎳",i:"保龄球对决，两个人轮流投球比总分。",m:["漂亮的第一球。","瓶子倒得噼里啪啦。","全中！灯光为你闪烁。"],e:"店员送来两张「全场最佳」贴纸。"},
+ puzzled:{c:"🧩",i:"拼图比赛开始了，看谁先把图案拼完整。",m:["边框拼好了。","图案渐渐清晰了。","原来是小镇的老照片！"],e:"两个人同时按下了最后一块拼图。"},
+ cakedecod:{c:"🍰",i:"裱花比拼：两个人轮流做蛋糕，谁做得又快又好？",m:["第一朵奶油花开了。","蛋糕越来越好看。","插上蜡烛，许个愿吧。"],e:"评委给两份蛋糕都打了满分。"},
+ giftwrapd:{c:"🎁",i:"礼物包装赛，看谁包得又快又漂亮。",m:["包装纸裁好了。","蝴蝶结很漂亮。","这份礼物让人舍不得拆。"],e:"礼物被悄悄放到了门口。"},
+ coinwishd:{c:"🪙",i:"一起在许愿池边投硬币，愿望会被听见。",m:["第一枚落水了。","水面泛起了光。","愿望被听见啦。"],e:"池底的硬币闪了一下。"},
+ inflated:{c:"🎈",i:"气球比赛：看谁的气球吹得大又不会爆。",m:["第一个气球飘起来了。","房间越来越热闹。","整个屋顶都是气球！"],e:"小寿星推开门，被惊喜吓了一跳。"},
+ shelved:{c:"📚",i:"整理书架比拼，看谁归位得又快又准。",m:["一排整齐了。","书店恢复了模样。","老板泡了杯茶谢你们。"],e:"最后一本书轻轻插进了缝隙。"},
+ nailsd:{c:"💅",i:"美甲比拼：按色卡给客人涂指甲，看谁涂得又快又准。",m:["底色上好了。","亮片闪起来了。","满手都是小宇宙。"],e:"晒完手后，两个人都笑了。"},
+ gemcutd:{c:"💎",i:"宝石切割赛：两个人一起切原石，看谁的切面更漂亮。",m:["第一刀很稳。","棱面开始闪光。","一颗完美的宝石诞生了。"],e:"宝石被放进了你们的收藏盒。"},
+ dolphind:{c:"🐬",i:"海豚表演赛：两个人轮流指挥海豚跳圈。",m:["第一个圈跳过了！","观众开始欢呼。","海豚向观众鞠躬。"],e:"演出结束，海豚给你溅了一身水。"},
+ bbqd:{c:"🍢",i:"烤串大作战：两个人比赛谁烤得最好。",m:["香味出来了。","摊前排起了队。","收摊时锅里一串不剩。"],e:"最后一串被你们分着吃了。"},
+ mazed:{c:"🌿",i:"迷宫竞速：和 TA 同时出发，看谁先找到星星走出迷宫。",m:["拿到第一颗星！","星光指引着方向。","出口亮起来了！"],e:"迷宫的大门在你们身后合上了。"},
+ boatrund:{c:"⛵",i:"小船竞渡：和 TA 比一比谁冲得更远。",m:["出港了。","浪越来越高！","灯塔就在前面！"],e:"靠岸时，天边出现了彩虹。"},
+ lostpetd:{c:"🔎",i:"一起找宠物：两个人轮流翻找灌木丛，别让 TA 先找到。",m:["发现了第一个线索。","铃铛声近了。","它在花丛里睡着了！"],e:"小宠物被送回了家，邻居送来一篮苹果。"},
+ gsokod:{c:"📦",i:"搬礼物竞赛：看谁先把礼物推到目标点。",m:["第一个箱子到位。","越来越顺手了。","全部送达！"],e:"仓库重新整齐了。"},
+ ktvd:{c:"🎤",i:"KTV 对唱，跟着音符条一起唱出这首歌。",m:["开嗓成功。","高音上去啦！","全场都在跟着合唱！"],e:"唱完后，你们是今晚的麦霸。"},
+ mj1:{c:"🀄",i:"麻将组队局，两个人轮流摸牌打牌，凑成胡牌。",m:["第一组顺子成了！","牌越来越顺了。","胡牌了！"],e:"牌局结束，大家约定下次再来。"},
+ mjd1:{c:"🀄",i:"麻将组队局，两个人轮流摸牌打牌，凑成胡牌。",m:["第一组顺子成了！","牌越来越顺了。","胡牌了！"],e:"牌局结束，大家约定下次再来。"},
+ mj4:{c:"🀄",i:"东风局麻将，四小局比总点数。",m:["第一局坐庄。","手气不错！","东风局打完，点数领先！"],e:"牌局结束，大家约定下次再来。"},
+ mjd4:{c:"🀄",i:"东风局麻将，四小局比总点数。",m:["第一局坐庄。","手气不错！","东风局打完，点数领先！"],e:"牌局结束，大家约定下次再来。"}
+};
+Object.keys(ADD).forEach(function(id){if(GAMES[id]&&!S[id])S[id]=ADD[id]});
+})();

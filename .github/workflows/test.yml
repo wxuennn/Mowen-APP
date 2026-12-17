@@ -21,6 +21,7 @@ jobs:
           node tests/flow-logic.js
           node tests/flow-duo.js
           node tests/flow-daily.js
+          node tests/flow-daily-game.js
           node tests/flow-timetravel.js
           node tests/flow-orders.js
           node tests/flow-layout.js

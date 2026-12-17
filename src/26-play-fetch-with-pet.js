@@ -1,5 +1,5 @@
 /* ---- Play fetch with pet ---- */
-GAMES.petplay={n:"陪宠物玩",e:"🎾",dur:45,again:1,st:[8,16],how:["点击草地，把球丢出去","宠物会跑去把球叼回来，叼回来得 1 分","金色的球一次得 3 分；宠物越玩越兴奋，跑得越快"],
+GAMES.petplay={n:"陪宠物玩",e:"🎾",dur:30,again:1,st:[8,16],how:["点击草地，把球丢出去","宠物会跑去把球叼回来，叼回来得 1 分","金色的球一次得 3 分；宠物越玩越兴奋，跑得越快"],
 init:function(G){G.px=G.w/2+26;G.py=G.h*.82;G.pet={x:G.w/2+60,y:G.h*.82,st:"idle",f:-1,sp:200};G.ball=null;G.gold=0;G.cat=0;G.idle=0},
 tap:function(G,x,y){if(G.ball||G.pet.st!="idle"||G.t>=30)return;y=Math.max(G.h*.3,Math.min(G.h*.72,y));x=Math.max(30,Math.min(G.w-30,x));var gd=Math.random()<.18;G.ball={x0:G.w/2,y0:G.h*.8,x1:x,y1:y,t:0,d:.55,x:G.w/2,y:G.h*.8,gold:gd,fly:1};snd("tap");buz()},
 step:function(G,dt){var pt=G.pet,b=G.ball;if(b&&b.fly){b.t+=dt;var k=Math.min(1,b.t/b.d);b.x=b.x0+(b.x1-b.x0)*k;b.y=b.y0+(b.y1-b.y0)*k-Math.sin(k*Math.PI)*90;if(k>=1){b.fly=0;b.x=b.x1;b.y=b.y1;pt.st="chase";snd("pop")}}
@@ -11,5 +11,5 @@ var pt=G.pet,T=S.pet||{t:"cat",n:"团子"};c.save();c.translate(G.w/2-20,G.h*.84
 var b=G.ball;if(b){if(b.fly){blob(c,b.x,b.y1+4,10,4,"rgba(0,0,0,.2)")}blob(c,b.x,b.y+(b.fly?0:6),9,9,b.gold?"#ffd36e":"#7ad06a");c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=1.5;c.beginPath();c.arc(b.x,b.y+(b.fly?0:6),6,.3,2.4);c.stroke()}
 c.save();c.translate(pt.x,pt.y);c.scale(2.3,2.3);petDraw(0,0,T.t,t,pt.st=="idle"?0:1,pt.f,false,{hp:pt.hp&&G.t-pt.hp<1.2?G.t-pt.hp:0});c.restore();c.font="13px sans-serif";c.textAlign="center";c.fillStyle="rgba(60,40,30,.7)";c.fillText(T.n,pt.x,pt.y+18);
 if(pt.st=="idle"&&G.t>0&&G.t<5){rr(c,w*.12,h*.2,w*.76,36,18,"rgba(255,255,255,.88)");c.fillStyle="#6b3f3a";c.font="bold 14px sans-serif";c.fillText("点一下草地，把球丢出去 🎾",w/2,h*.2+23)}
-ghud(c,G,"接到 "+G.cat+" 次","剩 "+Math.max(0,Math.ceil(45-Math.max(0,G.t)))+"s")},
+ghud(c,G,"接到 "+G.cat+" 次","剩 "+Math.max(0,Math.ceil(G.dur-Math.max(0,G.t)))+"s")},
 fin:function(G){var T=S.pet||{n:"团子"};if(S.pet){S.pet.love=(S.pet.love||0)+Math.min(8,G.cat);save(["pet"])}qc("feed",0);return{title:"🎾 玩得真开心",lines:[T.n+" 一共接回了 "+G.cat+" 次球"],coins:Math.min(25,G.cat*2),sweet:2,xp:2}}};
