@@ -1,3 +1,7 @@
+## v189
+- fix(game-lift): re-apply the lift scale on every game start so later games are no longer drawn unlifted with low controls
+- feat(difficulty): ramp speed/difficulty inside latte, ringtoss, claw, bowling, wishing pool and lost-pet (fewer tries per round)
+
 ## v188
 - Maze games now have a large, thumb-friendly four-way control pad on touch devices; the pad stays above the toast area and disappears when the game closes.
 - Solo mini-games receive a fresh run seed and expose a variant marker for replayable random layouts, while duo invitations keep their shared seed.

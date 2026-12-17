@@ -64,7 +64,7 @@ function mkBowl(duo){return{n:duo?"保龄球对决":"保龄球",e:"🎳",again:d
 init:function(G){G.fr=0;G.rl=0;G.pins=[1,1,1,1,1,1,1,1,1,1];G.ph="aim";G.aim=0;G.cv=0;G.ball=null;G.wait=0;G.hist=[];G.et=0},
 pub:function(G){return{}},
 tap:function(G){if(G.ph=="aim"){G.aim=G.cur;G.ph="curve";snd("harvest")}else if(G.ph=="curve"){G.cv=G.cur;G.ph="roll";G.ball={t:0,dur:1};snd("harvest")}},
-step:function(G,dt){if(G.t<0)return;if(G.ph=="aim")G.cur=Math.sin(G.t*1.5)*2;else if(G.ph=="curve")G.cur=Math.sin(G.t*2.3)*1.2;
+step:function(G,dt){if(G.t<0)return;if(G.ph=="aim")G.cur=Math.sin(G.t*1.5*(1+G.fr*.12))*2;else if(G.ph=="curve")G.cur=Math.sin(G.t*2.3*(1+G.fr*.12))*1.2;
 if(G.ph=="roll"){G.ball.t+=dt;if(G.ball.t>=G.ball.dur){var ex=G.aim+G.cv*1.5,down=[],i,j;if(Math.abs(ex)<2.3)for(i=0;i<10;i++){if(!G.pins[i])continue;var q=pinXY(i);if(Math.abs(q[0]-ex)<.5)down.push(i)}
 var ax2=Math.abs(ex),cp=ax2<.55?.62:ax2<1.1?.38:ax2<1.7?.16:.05,passes=ax2<1.1?2:1;for(var pass=0;pass<passes;pass++){var add=[];down.forEach(function(a){for(j=0;j<10;j++){if(!G.pins[j]||down.indexOf(j)>=0||add.indexOf(j)>=0)continue;var A=pinXY(a),B=pinXY(j);if(Math.hypot(A[0]-B[0],A[1]-B[1])<1.05&&G.rnd()<cp)add.push(j)}});down=down.concat(add)}
 down.forEach(function(i){G.pins[i]=0});G.hit=down.length;G.score+=down.length;var left=G.pins.reduce(function(a,b){return a+b},0);G.pops.push({t:G.t,x:G.w/2,y:G.h*.3,s:left==0&&G.rl==0?"全中！ +10":left==0?"补中！ +5":down.length?"击倒 "+down.length:"洗沟了"});if(left==0){G.score+=G.rl==0?10:5;snd("win");fxp(G,G.w/2,G.h*.3,"#ffd36e",20)}else snd(down.length?"coin":"err");G.ph="settle";G.wait=1.2;G.left=left}}

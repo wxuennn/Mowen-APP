@@ -7,7 +7,7 @@
  function fit(){s=(H-L)/H;OFF.width=Math.round(W*dpr);OFF.height=Math.round(H*dpr);off.setTransform(dpr,0,0,dpr,0,0)}
  var _loop=gmLoop;gmLoop=function(now){var live=!window.NOLIFT&&!!(G&&G.w&&G.h&&$('gm').style.display=='block');if(!live){s=1;L=0;return _loop(now)}
   W=G.w;H=G.h+(G.dy||0);L=Math.max(0,Math.min(112,Math.round(H*.125)));
-  if(OFF.width!=Math.round(W*dpr)||OFF.height!=Math.round(H*dpr))fit();
+  s=(H-L)/H;if(OFF.width!=Math.round(W*dpr)||OFF.height!=Math.round(H*dpr))fit();
   var main=gx;gx=off;try{_loop(now)}finally{gx=main}
   if(!G||G.w!=W||G.h+(G.dy||0)!=H)return;
   main.setTransform(dpr,0,0,dpr,0,0);var sh=Math.round(H*s);
