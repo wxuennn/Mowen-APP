@@ -122,6 +122,13 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 @media (max-width:340px){.dk{width:40px;height:44px}#dock{grid-template-columns:repeat(2,40px)}.lgr{gap:3px}.lgd{font-size:9px}.lgd i{font-size:16px}}
 </style>
 <style>
+/* v187: keep windows a comfortable size on every screen (not edge-to-edge on big displays) */
+@media (min-width:900px){#box{max-height:min(720px,calc(100dvh - 56px))}}
+@media (min-width:900px) and (min-height:1000px){#box{max-height:min(860px,calc(100dvh - 80px))}}
+@media (max-height:520px){#ov{padding:8px 12px}#box{padding:10px 12px;max-height:calc(100dvh - 16px);max-width:min(560px,94vw);border-radius:18px}#box>b:first-of-type,#box>h3:first-of-type,#box>h2:first-of-type{font-size:15px}#box .sub{font-size:12px}#box .app{padding:8px 2px}#box .app b{font-size:22px}}
+#box .ch,#box .btn{min-height:32px}
+</style>
+<style>
 .emg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}.emo{border:1px solid rgba(226,176,140,.4);background:linear-gradient(180deg,#fff,#fff4ea);border-radius:16px;font-size:26px;padding:8px 0;box-shadow:0 3px 8px rgba(160,100,70,.12);transition:transform .15s}.emo:active,.emo.emp{transform:scale(1.35) rotate(-6deg)}
 </style>
 <style>#top #who{width:96px}@media (max-width:360px){#top .hp{width:64px;font-size:12px;padding:0 4px}#top #who{width:88px}}</style>

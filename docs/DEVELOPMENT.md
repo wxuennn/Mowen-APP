@@ -70,7 +70,8 @@ GAMES.mygame = {
 3. Call `gmFinish(G)` when it ends; track points in `G.score`, spawn particles with `fxp(G,x,y,color)`, play a cue with `snd("coin")`.
 4. To play it inside the shop (shop-window panorama at the top, score row, play area below), add `mygame:"shopid"` to `MAP` in `src/34p-room-skin.js`; use `NOSHIFT` for full-screen board games and `ZOOM` to enlarge a game inside its area. Work games that should pay coins go into `WORKG` (every other game turns coins into closeness) and games that cost nothing into `GMFREE` (`src/21f-game-fee.js`).
 5. Do not draw emoji with a translucent `fillStyle` (the engine compensates, but an opaque style is safer).
-6. Avoid these names for custom `G` fields: `last t w h score pops par ended rnd def id duo`.
+6. `src/28p-game-lift.js` draws every game into an offscreen buffer and blits it ~12% smaller with a soft strip at the bottom, so bottom-edge controls sit higher; taps are remapped automatically. Layout your game against `G.w`/`G.h` as usual.
+7. Avoid these names for custom `G` fields: `last t w h score pops par ended rnd def id duo`.
 
 ## One window at a time
 
@@ -82,6 +83,8 @@ GAMES.mygame = {
 npm i playwright && npx playwright install chromium
 node tests/smoke-games.js     # starts every mini-game and checks for page errors
 node tests/audit-shots.js out # dev helper: screenshots every game (how-to card, start, idle, after play) into out/
+node tests/audit-devices.js out # dev helper: opens every window and 30 games on 11 device sizes and reports size/overflow/small targets
+node tests/flow-economy.js     # crops, shop jobs, XP curve, level rewards and challenges progress consistently
 node tests/flow-logic.js      # farming / jobs / interaction requests
 node tests/flow-touch.js      # real touch on plots and doors
 node tests/flow-duo.js        # mocked partner: draw-and-guess sync, werewolf guest, encryption

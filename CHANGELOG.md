@@ -2,6 +2,12 @@
 
 (In-game text is Chinese; this changelog is in English.)
 
+## v187
+- Every mini-game now renders slightly smaller above a soft strip at the bottom edge, so controls that sat on the very bottom (boba, cake decor, gift wrap, nails, ordering, latte, claw, draw, ludo and the rest) move up into the easy-to-reach thumb zone. Touch positions are remapped, so hit areas stay exactly on what you see.
+- Popups are sized per device: on tablets and desktops windows no longer stretch almost full-screen (capped at 720 px, 860 px on tall tablets, 520 px wide on large monitors); on phones held sideways windows use the extra width; on small screens titles and text are compact. Buttons in popups are at least 32 px tall.
+- Economy is now consistent: every crop earns at least as much per hour as all earlier crops (no more "level up, earn less"), level-up coin rewards never drop from one level to the next, and a shop product can no longer be locked for orders after its job has unlocked.
+- New test `tests/flow-economy.js` (in CI) checks crops, shop jobs, XP curve, level rewards and challenges for consistency; `tests/audit-devices.js` is a device-matrix screenshot audit helper.
+
 ## v186
 - Duo games show their real timer: swing (40 s), pet fetch (30 s), star race and dragon boat (30 s) used to count down from 60/45 s and end early, so the clock now matches the end.
 - Scene games (films, ferris wheel, dinner and so on) no longer show the closing "— 完 —" curtain while they count down; they show "💗 即将开始" instead.

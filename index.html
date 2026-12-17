@@ -126,6 +126,13 @@ button{transition:transform .08s,filter .08s}button:active:not(:disabled){transf
 @media (max-width:340px){.dk{width:40px;height:44px}#dock{grid-template-columns:repeat(2,40px)}.lgr{gap:3px}.lgd{font-size:9px}.lgd i{font-size:16px}}
 </style>
 <style>
+/* v187: keep windows a comfortable size on every screen (not edge-to-edge on big displays) */
+@media (min-width:900px){#box{max-height:min(720px,calc(100dvh - 56px))}}
+@media (min-width:900px) and (min-height:1000px){#box{max-height:min(860px,calc(100dvh - 80px))}}
+@media (max-height:520px){#ov{padding:8px 12px}#box{padding:10px 12px;max-height:calc(100dvh - 16px);max-width:min(560px,94vw);border-radius:18px}#box>b:first-of-type,#box>h3:first-of-type,#box>h2:first-of-type{font-size:15px}#box .sub{font-size:12px}#box .app{padding:8px 2px}#box .app b{font-size:22px}}
+#box .ch,#box .btn{min-height:32px}
+</style>
+<style>
 .emg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}.emo{border:1px solid rgba(226,176,140,.4);background:linear-gradient(180deg,#fff,#fff4ea);border-radius:16px;font-size:26px;padding:8px 0;box-shadow:0 3px 8px rgba(160,100,70,.12);transition:transform .15s}.emo:active,.emo.emp{transform:scale(1.35) rotate(-6deg)}
 </style>
 <style>#top #who{width:96px}@media (max-width:360px){#top .hp{width:64px;font-size:12px;padding:0 4px}#top #who{width:88px}}</style>
@@ -3198,6 +3205,28 @@ document.addEventListener("visibilitychange",function(){try{if(document.hidden&&
 var _loop=gmLoop;
 gmLoop=function(now){try{if(canPause()&&G.def.endless){if(G.lt==null)G.lt=G.t;else if(G.t-G.lt>12){gmPauseMenu();toast("🎮 好久没操作啦，游戏已暂停")}}}catch(e){}return _loop(now)};
 })();
+// Lift mini-game content off the bottom edge: games draw into an offscreen buffer and are
+// blitted slightly smaller, leaving a soft strip at the very bottom. This moves controls that
+// sit near the bottom edge up to a comfortable thumb zone on every device. Pointer input is
+// remapped with the same scale factor so hit areas stay aligned (shop games keep their dy shift).
+(function(){
+ var OFF=document.createElement('canvas'),off=OFF.getContext('2d'),s=1,L=0,H=0,W=0,SPK=[];
+ function fit(){s=(H-L)/H;OFF.width=Math.round(W*dpr);OFF.height=Math.round(H*dpr);off.setTransform(dpr,0,0,dpr,0,0)}
+ var _loop=gmLoop;gmLoop=function(now){var live=!window.NOLIFT&&!!(G&&G.w&&G.h&&$('gm').style.display=='block');if(!live){s=1;L=0;return _loop(now)}
+  W=G.w;H=G.h+(G.dy||0);L=Math.max(0,Math.min(112,Math.round(H*.125)));
+  if(OFF.width!=Math.round(W*dpr)||OFF.height!=Math.round(H*dpr))fit();
+  var main=gx;gx=off;try{_loop(now)}finally{gx=main}
+  if(!G||G.w!=W||G.h+(G.dy||0)!=H)return;
+  main.setTransform(dpr,0,0,dpr,0,0);var sh=Math.round(H*s);
+  try{main.save();var eh=Math.max(1,Math.round(2*dpr));main.drawImage(OFF,0,OFF.height-eh,OFF.width,eh,0,sh-1,W,L+1);var gr=main.createLinearGradient(0,sh,0,H);gr.addColorStop(0,'rgba(30,14,24,.10)');gr.addColorStop(1,'rgba(30,14,24,.32)');main.fillStyle=gr;main.fillRect(0,sh,W,L);main.drawImage(OFF,0,0,OFF.width,OFF.height,0,0,W,sh);main.restore();
+  var tt=performance.now()/1000;if(!SPK.length)for(var i=0;i<9;i++)SPK.push({x:Math.random(),p:Math.random()*6.28,sp:.25+Math.random()*.4});
+  main.save();main.fillStyle='rgba(255,232,170,.9)';main.font='11px sans-serif';main.textAlign='center';
+  SPK.forEach(function(k){var a=Math.max(0,Math.sin(tt*k.sp*2+k.p));if(a<.05)return;main.globalAlpha=a*.8;main.fillText(a>.7?'✦':'·',(k.x*W+(tt*6*(k.sp%1)+k.p)%W)%W,sh+L*.55+Math.sin(tt*1.3+k.p)*L*.25)});main.restore()}catch(e){}
+ };
+ var _down=$('gc').onpointerdown,_move=$('gc').onpointermove;
+ $('gc').onpointerdown=function(e){if(_down&&s<1)_down.call(this,{clientX:e.clientX/s,clientY:e.clientY/s})};
+ $('gc').onpointermove=function(e){if(_move&&s<1)_move.call(this,{clientX:e.clientX/s,clientY:e.clientY/s})};
+})();
 /* ===== Scratch cards ===== */
 GAMES.scratch={n:"幸运刮刮乐",e:"🎟️",again:1,st:[8,22],SY:["🍀","🍓","🌸","🌟","💎"],PV:[3,5,8,12,25],
 mk:function(G){var w=Math.min(G.w-44,340),h=Math.round(w*.74),m=document.createElement("canvas");m.width=w;m.height=h;var c=m.getContext("2d"),i,gr=c.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#c9ced8");gr.addColorStop(.45,"#f6f8fc");gr.addColorStop(1,"#aab1be");c.fillStyle=gr;c.fillRect(0,0,w,h);for(i=0;i<220;i++){c.fillStyle="rgba(255,255,255,"+(.25+Math.random()*.4)+")";c.fillRect(Math.random()*w,Math.random()*h,2,2)}c.strokeStyle="rgba(120,130,150,.25)";c.lineWidth=2;for(i=-h;i<w;i+=22){c.beginPath();c.moveTo(i,0);c.lineTo(i+h,h);c.stroke()}c.fillStyle="#7d8698";c.font="bold 20px sans-serif";c.textAlign="center";c.fillText("✨ 用手指刮开 ✨",w/2,h/2+34);
@@ -4006,7 +4035,7 @@ window.TM=TM;
 /* crops: id, name, emoji, seed cost, goods value, grow time (ms), unlock level */
 [["grape","葡萄","🍇",35,120,300000,8],["peach","水蜜桃","🍑",40,140,360000,9],["cherry","樱桃","🍒",45,160,420000,10],["pine","菠萝","🍍",50,185,480000,11],["mango","芒果","🥭",55,210,540000,12],["pear","梨","🍐",60,235,600000,13],["lemon","柠檬","🍋",60,250,600000,14],["eggp","茄子","🍆",70,290,720000,15],["pepper","辣椒","🌶️",75,320,780000,16],["avo","牛油果","🥑",85,370,840000,17],["brocc","西兰花","🥦",90,400,900000,18],["mush","蘑菇","🍄",100,450,960000,19],["kiwi","猕猴桃","🥝",110,500,1020000,20],["peanut","花生","🥜",120,550,1080000,21],["chest","板栗","🌰",130,600,1140000,22],["apple","苹果","🍎",140,660,1200000,23],["olive","橄榄","🫒",150,720,1260000,24],["bean","红豆","🫘",165,800,1320000,25],["gapple","青苹果","🍏",180,880,1380000,26],["melon2","哈密瓜","🍈",195,960,1440000,27],["tang","橘子","🍊",210,1040,1500000,28],["cuc","黄瓜","🥒",225,1120,1560000,29],["lotus","莲花","🪷",250,1300,1800000,30],["tulip","郁金香","🌷",270,1450,1900000,32],["hibis","木槿花","🌺",300,1650,2000000,34],["sakura","樱花枝","🌸",330,1850,2100000,36],["rose","玫瑰","🌹",360,2100,2200000,38],["bqt","花束草","💐",400,2400,2400000,40],["clov","四叶草","🍀",450,2800,2600000,42],["hya","风信子","🪻",500,3200,2800000,44],["star","星星果","🌟",600,4000,3000000,46],["cact","仙人果","🌵",700,5000,3300000,48],["goldr","金稻穗","🌾",800,6500,3600000,50]].forEach(function(a){if(!CR[a[0]])CR[a[0]]={n:a[1],e:a[2],seed:a[3],sell:a[4],ms:a[5],lv:a[6]}});
 /* later crops must pay at least as well per hour as earlier ones (otherwise levelling up would be a downgrade) */
-Object.keys(CR).forEach(function(k){var c=CR[k];if(c.lv>=8&&c.lv<=29){var ph=1300+20*(c.lv-8),need=Math.round(c.seed+ph*c.ms/36e5);if(c.sell<need)c.sell=need}});
+Object.keys(CR).map(function(k){return CR[k]}).sort(function(a,b){return a.lv-b.lv}).forEach(function(c,i,a){var best=0;a.slice(0,i).forEach(function(q){best=Math.max(best,(q.sell-q.seed)/q.ms)});if(i&&(c.sell-c.seed)/c.ms<best){c.sell=Math.round(c.seed+best*c.ms)}});
 /* the growth tea and shop jobs get pricier / better paid with level, like everything else */
 var oIc=icost;icost=function(h,it){var c=oIc(h,it);return it.bf?Math.max(1,Math.round(c*(1+.12*(LVL()-1)))):c};
 /* closeness helper (no daily caps) */
@@ -4021,10 +4050,12 @@ plotInfo=function(i){var p=S.plots[i];if(!p.c)return;var c=CR[p.c],pr=prog(p),te
 
 /* ---- advanced shop jobs unlock with level: [shop, product id, name, emoji, sell value, unlock level] ---- */
 [["cafe","pour","手冲单品","🫖",70,8],["boat","bigfish","海钓大鱼","🐠",55,5],["flower","basket","花篮","🧺",80,6],["bakery","baguette","法式长棍","🥖",70,7],["ice","sundae","圣代塔","🍨",85,9],["bento","sushi","豪华寿司","🍣",95,10],["boba","taro","芋泥波波","🥤",110,12],["noodle","beefnood","牛肉面","🍲",125,14],["choco","fountain","巧克力喷泉","⛲",150,16],["flower","rosetower","玫瑰花塔","🌹",220,25],["bakery","tier3","三层蛋糕","🍰",200,22],["cafe","coldbrew","冰酿冷萃","🧊",160,20],["cafe","estate","庄园限定咖啡","🏆",400,35],["bakery","wedding","婚礼蛋糕","🎂",700,40],["choco","goldchoc","黄金巧克力","🥇",900,45],["noodle","michelin","星级套餐","🍽️",1400,50]].forEach(function(a){var h=SHM[a[0]];if(!h||PRD[a[1]])return;PRD[a[1]]={n:a[2],e:a[3],sell:a[4],lv:a[5]};var gain=Math.round(a[4]*1.85);h.it.push({n:a[2],e:a[3],ms:Math.round(gain/4500*3600)*1000,gain:gain,pr:a[1],lv:a[5]})});
+/* a product can never be "locked" for orders after the job that makes it is already unlocked */
+Object.keys(SHM).forEach(function(k){(SHM[k].it||[]).forEach(function(i){if(i.pr&&PRD[i.pr])PRD[i.pr].lv=Math.min(PRD[i.pr].lv||1,i.lv||1)})});
 /* ---- titles and level rewards ---- */
 window.TITLES=[[1,"新手农夫"],[5,"勤劳农夫"],[10,"小镇能手"],[15,"田园达人"],[20,"丰收行家"],[30,"农场主"],[40,"传奇农场主"],[50,"茉温之星"]];
 window.lvTitle=function(l){var t="";TITLES.forEach(function(q){if(l>=q[0])t=q[1]});return t};
-window.lvReward=function(l){var c=20+8*l,sw=0,tx=[];if(l%10==0){c+=500+l*20;sw=10}else if(l%5==0){c+=150+l*10;sw=5}var un=Object.keys(CR).filter(function(k){return CR[k].lv==l}).map(function(k){return CR[k].e+CR[k].n});TITLES.forEach(function(q){if(q[0]==l&&l>1)tx.push("称号「"+q[1]+"」")});if(un.length)tx.push("解锁 "+un.join(""));tx.push("仓库 +6 格");if(sw)tx.push("亲密值 +"+sw);return{c:c,sw:sw,t:tx.join(" · ")}};
+window.lvReward=function(l){var c=20+8*l,sw=0,tx=[];if(l>=50){c+=3000;sw=10}else if(l%10==0){c+=800+l*20;sw=10}else if(l%5==0){c+=500+l*32;sw=5}var un=Object.keys(CR).filter(function(k){return CR[k].lv==l}).map(function(k){return CR[k].e+CR[k].n});TITLES.forEach(function(q){if(q[0]==l&&l>1)tx.push("称号「"+q[1]+"」")});if(un.length)tx.push("解锁 "+un.join(""));tx.push("仓库 +6 格");if(sw)tx.push("亲密值 +"+sw);return{c:c,sw:sw,t:tx.join(" · ")}};
 function grantLv(){var lv=LVL(),last=MYAC.lvc==null?(lv>1?1:lv):MYAC.lvc;if(lv<=last){if(MYAC.lvc==null){MYAC.lvc=lv}return}var tot=0,sw=0;for(var l=last+1;l<=lv;l++){var r=lvReward(l);tot+=r.c;sw+=r.sw}MYAC.lvc=lv;S.coins+=tot;if(sw)addSweet(sw);snd("coin");save(["coins","ac"]);toast("🎁 Lv."+lv+" 等级奖励 +"+tot+"🪙"+(sw?" · 亲密值 +"+sw:""))}
 var oAdd=addXP;addXP=function(n){oAdd(n);try{if(typeof MYAC!="undefined"&&MYAC&&XPT>0)grantLv()}catch(e){}};
 /* ---- level-gated challenges ---- */
@@ -4364,7 +4395,7 @@ var T={petspa:[40,60],latte:[26,42],giftwrap:[20,34],cakedeco:[36,66],arch:[32,5
 Object.keys(T).forEach(function(id){[id,id+"d"].forEach(function(k){var d=GAMES[k];if(d&&d.st)d.st=T[id].slice()})})
 })();
 </script><script>document.addEventListener("contextmenu",function(e){var t=e.target;if(!(t&&(t.tagName=="INPUT"||t.tagName=="TEXTAREA")))e.preventDefault()});document.addEventListener("selectstart",function(e){var t=e.target&&e.target.nodeType==1?e.target:e.target&&e.target.parentElement;if(t&&!(t.closest&&t.closest("input,textarea,.chb,[style*=\"user-select:text\"]")))e.preventDefault()});
-var APPV=186;
+var APPV=187;
 /* The problem report empties itself: entries from an older version or older than a day are dropped. */
 function errTidy(){try{var lim=Date.now()-864e5,keep=ERL.filter(function(l){var t=Date.parse(String(l).slice(0,24));return t>lim});if(localStorage.getItem("kgerrv")!=String(APPV)){keep=[];localStorage.setItem("kgerrv",String(APPV))}if(keep.length!=ERL.length){ERL.length=0;keep.forEach(function(l){ERL.push(l)});localStorage.setItem("kgerr",JSON.stringify(ERL))}}catch(e){}}errTidy();setInterval(errTidy,600000);
 (function(){var shown=0;function inG(){try{return !!(typeof G!="undefined"&&G)||ovMode=="game"}catch(e){return false}}function chk(){if(shown||!/^https?:/.test(location.protocol)||inG())return;fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!(j.v>APPV)||shown)return;shown=1;var b=document.createElement("div");b.id="upd";b.innerHTML='<span>🆕 有新版本啦！请更新，不然怕你们的数据没有被记录到</span><button>立即更新</button>';b.querySelector("button").onclick=function(){try{clearTimeout(dqt);if(ref)save(["coins","xp","dq","ac","wk","q"])}catch(e){}setTimeout(function(){location.href=location.pathname+"?v="+j.v+"&t="+Date.now()},700)};document.body.appendChild(b)}).catch(function(){})}setInterval(function(){var u=document.getElementById("upd");if(u)u.style.display=inG()?"none":""},800);setTimeout(chk,2000);setInterval(chk,30000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});addEventListener("focus",chk);addEventListener("online",chk);addEventListener("pageshow",chk)})();
